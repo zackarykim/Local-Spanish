@@ -207,6 +207,24 @@ fun LearnScreen(onOpenMistakes: () -> Unit = {}, onOpenSettings: () -> Unit = {}
     val replayTick = state.replayTick
     val playbackSpeed = state.playbackSpeed
 
+    // If the bundled on-device recognizer fails, fall back once per item to the
+    // system dictation dialog (which works on this device) so voice input never
+    // dead-ends. Only speech-related errors trigger this.
+    var autoDictationKey by remember { mutableStateOf<String?>(null) }
+    val speechIssue = state.shadowingError
+        ?: state.microError
+        ?: state.error?.takeIf { message ->
+            listOf("recogniz", "speech", "microphone", "dictation", "model").any { message.contains(it, ignoreCase = true) }
+        }
+    LaunchedEffect(speechIssue, itemCardId) {
+        val issue = speechIssue ?: return@LaunchedEffect
+        val card = itemCardId ?: return@LaunchedEffect
+        val key = "$card|$issue"
+        if (autoDictationKey == key) return@LaunchedEffect
+        autoDictationKey = key
+        phoneDictation()
+    }
+
     LaunchedEffect(itemCardId, replayTick, playbackSpeed, state.sessionCompleted) {
         if (item != null && !state.sessionCompleted) {
             audioPlayer.stop()

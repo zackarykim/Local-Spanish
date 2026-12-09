@@ -353,14 +353,25 @@ open class LocalAiRuntime(
     private suspend fun transcribeSamplesOnOwner(samples: FloatArray, sampleRate: Int): String {
         if (samples.isEmpty()) return ""
         if (sampleRate <= 0) throw LocalAiException("Invalid audio sample rate: $sampleRate")
-        val prepared = com.localspanish.accelerator.speech.SpeechInputDiagnostics
-            .prepareForRecognition(samples, sampleRate)
+        val diagnostics = com.localspanish.accelerator.speech.SpeechInputDiagnostics
+        // Sherpa feature config is 16 kHz mono for Whisper and Parakeet.
+        val at16k = if (sampleRate == 16000) samples.copyOf() else resampleTo16kMono(samples, sampleRate)
+        val trimmed = diagnostics.trimSilence(at16k, sampleRate = 16000).let { if (it.isEmpty()) at16k else it }
+        val capped = if (trimmed.size > MAX_ASR_SAMPLES) trimmed.copyOf(MAX_ASR_SAMPLES) else trimmed
         val recognizer = ensureAsrOnOwner()
+        val first = decodeAsrOnOwner(recognizer, diagnostics.prepareForRecognition(capped, 16000))
+        if (first.isNotBlank()) return first
+        // One retry with the raw clip: heavy gain can hurt some models, and short
+        // phrases sometimes decode only from unmodified audio.
+        return decodeAsrOnOwner(recognizer, capped)
+    }
+
+    private fun decodeAsrOnOwner(recognizer: SafeAsrRecognizer, waveform: FloatArray): String {
         nativeBreadcrumb("ASR_CREATE_STREAM")
         val stream = recognizer.createStream()
         try {
             nativeBreadcrumb("ASR_ACCEPT_WAVEFORM")
-            stream.acceptWaveform(prepared, sampleRate)
+            stream.acceptWaveform(waveform, 16000)
             nativeBreadcrumb("ASR_DECODE")
             recognizer.decode(stream)
             return recognizer.getResult(stream).text.trim()
@@ -993,6 +1004,9 @@ $schemaInstructions
 
         /** Small on-device models often return 4-5 turns; 4 still makes a complete mini-dialogue. */
         private const val MIN_PODCAST_SEGMENTS = 4
+
+        /** ASR decode cap: 30 s at 16 kHz keeps worst-case latency bounded. */
+        private const val MAX_ASR_SAMPLES = 16_000 * 30
         private const val SENTENCE_SCHEMA_REMINDER =
             "Reply ONLY with valid JSON, no <think> tags: {\"sentences\":[{\"spanish\":\"...\",\"english\":\"...\",\"grammarNote\":\"...\",\"knownRatioPercent\":90,\"targetWordUsed\":true}]}. Required fields are spanish and english strings."
 

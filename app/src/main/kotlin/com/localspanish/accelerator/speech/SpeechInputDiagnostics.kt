@@ -69,12 +69,40 @@ object SpeechInputDiagnostics {
         val p = peak(samples)
         if (p < 0.002f) return samples // genuine silence: report it, don't amplify noise
         val gain = if (p < 0.45f) (0.9f / p).coerceAtMost(12f) else 1f
-        val minSamples = (sampleRate * 0.7f).toInt()
+        // Whisper needs roughly a second of frames; 0.7 s clips often decode to "".
+        val minSamples = (sampleRate * 1.0f).toInt()
         val targetSize = maxOf(samples.size, minSamples)
         val out = FloatArray(targetSize)
         for (i in samples.indices) {
             out[i] = (samples[i] * gain).coerceIn(-1f, 1f)
         }
         return out
+    }
+
+    /**
+     * Removes near-silent lead-in and tail so the recognizer focuses on speech
+     * instead of noise. Returns an empty array when nothing crosses the
+     * threshold (the caller then decides whether to keep the original).
+     */
+    fun trimSilence(
+        samples: FloatArray,
+        sampleRate: Int,
+        threshold: Float = 0.005f,
+        paddingMs: Int = 120
+    ): FloatArray {
+        if (samples.isEmpty() || sampleRate <= 0) return FloatArray(0)
+        var first = -1
+        var last = -1
+        for (i in samples.indices) {
+            if (abs(samples[i]) >= threshold) {
+                if (first < 0) first = i
+                last = i
+            }
+        }
+        if (first < 0 || last < first) return FloatArray(0)
+        val padding = (sampleRate * paddingMs / 1000).coerceAtLeast(0)
+        val start = (first - padding).coerceAtLeast(0)
+        val end = (last + padding).coerceAtMost(samples.lastIndex)
+        return samples.copyOfRange(start, end + 1)
     }
 }
