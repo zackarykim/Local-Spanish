@@ -47,8 +47,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -424,15 +428,20 @@ private fun LessonContent(
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            ItemCard(state = state, item = item, onReplay = onReplay, onToggleSlowMode = onToggleSlowMode)
+            ItemCard(
+                state = state,
+                item = item,
+                onReplay = onReplay,
+                onToggleSlowMode = onToggleSlowMode,
+                onRevealSpanish = onRevealSpanish,
+                onRevealEnglish = onRevealEnglish
+            )
 
             when (state.currentStage) {
                 LessonPlanner.LessonStage.BLIND_LISTENING -> BlindListeningPanel(
                     state = state,
                     onRate = onRate,
-                    onAlreadyKnown = onAlreadyKnown,
-                    onRevealSpanish = onRevealSpanish,
-                    onRevealEnglish = onRevealEnglish
+                    onAlreadyKnown = onAlreadyKnown
                 )
                 LessonPlanner.LessonStage.SHADOWING -> ShadowingPanel(
                     state = state,
@@ -474,12 +483,7 @@ private fun LessonContent(
 
 @Composable
 private fun LessonHud(state: LearnUiState) {
-    val stageLabel = when (state.currentStage) {
-        LessonPlanner.LessonStage.BLIND_LISTENING -> "Listen"
-        LessonPlanner.LessonStage.SHADOWING -> "Speak"
-        LessonPlanner.LessonStage.CLOZE_RECALL -> "Fill the blank"
-        LessonPlanner.LessonStage.MICRO_RESPONSE -> "Real reply"
-    }
+    val stageLabel = stageTitle(state.currentStage)
     val itemNumber = state.currentItemNumber.coerceIn(1, LessonPlanner.ITEMS_PER_SESSION)
     val progress = itemNumber.toFloat() / LessonPlanner.ITEMS_PER_SESSION.toFloat()
 
@@ -515,40 +519,90 @@ private fun ItemCard(
     state: LearnUiState,
     item: LessonItem,
     onReplay: () -> Unit,
-    onToggleSlowMode: () -> Unit
+    onToggleSlowMode: () -> Unit,
+    onRevealSpanish: () -> Unit,
+    onRevealEnglish: () -> Unit
 ) {
-    TactileCard(accent = AccentPrimary, modifier = Modifier.fillMaxWidth()) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val blind = state.currentStage == LessonPlanner.LessonStage.BLIND_LISTENING
+    val showSpanish = !blind || state.revealSpanish
+    val showEnglish = !blind || state.revealEnglish
+
+    TactileCard(accent = AccentSecondary, modifier = Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    item.targetWord.spanish,
-                    color = TextPrimary,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(item.targetWord.english, color = TextSecondary, style = MaterialTheme.typography.bodyMedium)
+                Surface(color = AccentPrimary.copy(alpha = 0.16f), shape = RoundedCornerShape(999.dp)) {
+                    Text(
+                        "${item.targetWord.spanish} · ${item.targetWord.english}",
+                        color = AccentPrimary,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
+                }
+                Text(stageTitle(state.currentStage), color = MutedText, style = MaterialTheme.typography.bodySmall)
             }
 
-            // Blind listening keeps the reveal flow (that's the exercise); every
-            // other stage always shows the Spanish sentence + English translation.
-            val alwaysShow = state.currentStage != LessonPlanner.LessonStage.BLIND_LISTENING
-            if (alwaysShow || state.revealSpanish) {
-                Text(item.spanishText, color = TextPrimary, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-            }
-            if (alwaysShow || state.revealEnglish) {
-                Text(item.englishText, color = TextSecondary, style = MaterialTheme.typography.bodyMedium)
+            if (showSpanish) {
+                // Big, readable sentence with the target word highlighted so
+                // the learner can always see what is being said.
+                Text(
+                    text = highlightTarget(item.spanishText, item.targetWord.spanish),
+                    color = TextPrimary,
+                    fontSize = 22.sp,
+                    lineHeight = 30.sp,
+                    fontWeight = FontWeight.Medium
+                )
+                if (showEnglish) {
+                    Text(item.englishText, color = TextSecondary, style = MaterialTheme.typography.bodyMedium)
+                }
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 14.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text("🔊", fontSize = 36.sp)
+                    Text(
+                        "Listen first. Reveal the Spanish or English whenever you need it.",
+                        color = TextSecondary,
+                        style = MaterialTheme.typography.bodySmall,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                OutlinedButton(onClick = onReplay, modifier = Modifier.heightIn(min = 44.dp)) { Text("Replay") }
-                OutlinedButton(onClick = onToggleSlowMode, modifier = Modifier.heightIn(min = 44.dp)) {
-                    Text(if (state.slowMode) "Normal speed" else "Slow")
+                TactileButton(
+                    onClick = onReplay,
+                    accent = AccentSecondary,
+                    accentLip = AccentSecondaryLip,
+                    contentColor = CanvasBackground,
+                    minHeight = 46.dp,
+                    modifier = Modifier.weight(1f)
+                ) { Text("▶ Play sentence", fontWeight = FontWeight.Bold) }
+                TactileButton(
+                    onClick = onToggleSlowMode,
+                    accent = SurfaceContainerHigh,
+                    accentLip = BottomLip,
+                    contentColor = TextPrimary,
+                    minHeight = 46.dp,
+                    modifier = Modifier.weight(1f)
+                ) { Text(if (state.slowMode) "Normal speed" else "Slow 0.75×") }
+            }
+
+            if (blind && (!state.revealSpanish || !state.revealEnglish)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    if (!state.revealSpanish) {
+                        OutlinedButton(onClick = onRevealSpanish, modifier = Modifier.weight(1f).heightIn(min = 44.dp)) { Text("Reveal Spanish") }
+                    }
+                    if (!state.revealEnglish) {
+                        OutlinedButton(onClick = onRevealEnglish, modifier = Modifier.weight(1f).heightIn(min = 44.dp)) { Text("Reveal English") }
+                    }
                 }
-                Text("🔊", fontSize = 18.sp)
             }
 
             if (!item.grammarNote.isBlank()) {
@@ -559,15 +613,44 @@ private fun ItemCard(
     }
 }
 
+private fun stageTitle(stage: LessonPlanner.LessonStage): String = when (stage) {
+    LessonPlanner.LessonStage.BLIND_LISTENING -> "Listen"
+    LessonPlanner.LessonStage.SHADOWING -> "Speak"
+    LessonPlanner.LessonStage.CLOZE_RECALL -> "Fill the blank"
+    LessonPlanner.LessonStage.MICRO_RESPONSE -> "Real reply"
+}
+
+/** Highlights every occurrence of [target] inside [sentence] with the accent color. */
+private fun highlightTarget(sentence: String, target: String): AnnotatedString = buildAnnotatedString {
+    val cleanTarget = target.trim()
+    if (cleanTarget.isEmpty()) {
+        append(sentence)
+        return@buildAnnotatedString
+    }
+    val lowerSentence = sentence.lowercase()
+    val lowerTarget = cleanTarget.lowercase()
+    var index = 0
+    while (index < sentence.length) {
+        val found = lowerSentence.indexOf(lowerTarget, index)
+        if (found < 0) {
+            append(sentence.substring(index))
+            break
+        }
+        if (found > index) append(sentence.substring(index, found))
+        withStyle(SpanStyle(color = AccentPrimary, fontWeight = FontWeight.Bold)) {
+            append(sentence.substring(found, (found + cleanTarget.length).coerceAtMost(sentence.length)))
+        }
+        index = found + cleanTarget.length
+    }
+}
+
 // ───────────────────────────── Stage 1: Listen ─────────────────────────────
 
 @Composable
 private fun BlindListeningPanel(
     state: LearnUiState,
     onRate: (FsrsRating) -> Unit,
-    onAlreadyKnown: () -> Unit,
-    onRevealSpanish: () -> Unit,
-    onRevealEnglish: () -> Unit
+    onAlreadyKnown: () -> Unit
 ) {
     StageCard(title = "Listen and understand", accent = AccentSecondary) {
         Text(
@@ -575,10 +658,6 @@ private fun BlindListeningPanel(
             color = TextSecondary,
             style = MaterialTheme.typography.bodySmall
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (!state.revealSpanish) OutlinedButton(onClick = onRevealSpanish, modifier = Modifier.heightIn(min = 44.dp)) { Text("Show Spanish") }
-            if (!state.revealEnglish) OutlinedButton(onClick = onRevealEnglish, modifier = Modifier.heightIn(min = 44.dp)) { Text("Show English") }
-        }
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp)

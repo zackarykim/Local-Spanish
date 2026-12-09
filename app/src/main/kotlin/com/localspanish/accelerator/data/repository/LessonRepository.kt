@@ -45,17 +45,13 @@ class LessonRepository(private val database: AppDatabase) {
         val itemsPerSession = LessonPlanner.ITEMS_PER_SESSION
         val unitTotal = unitCount.coerceIn(1, 12)
 
-        val allWords = wordDao.getAll()
+        val allWords = wordDao.getAll().sortedBy { it.rank }
+        if (allWords.isEmpty()) return emptyList()
         val allWordsById = allWords.associateBy { it.id }
-        val validTargetIds = (sentenceDao.getUnused(240) + sentenceDao.getRecent(240))
+        val validTargetIds = (sentenceDao.getUnused(480) + sentenceDao.getRecent(480))
             .filter { it.spanishText.isNotBlank() && it.englishText.isNotBlank() }
             .map { it.targetWordId }
             .toSet()
-        val preferredWords = wordDao.getDueOrNew(System.currentTimeMillis(), unitTotal * itemsPerSession)
-        val preferredIds = preferredWords.map { it.id }.toSet()
-        val validWords = allWords.filter { it.id in validTargetIds }
-        val orderedWords = (preferredWords.filter { it.id in validTargetIds } + validWords + preferredWords + allWords)
-            .distinctBy { it.id }
 
         val titles = listOf(
             "Everyday basics",
@@ -72,15 +68,17 @@ class LessonRepository(private val database: AppDatabase) {
             "Real-world review"
         )
 
+        // Units are stable rank-ordered chunks of the lexicon: a word always
+        // belongs to the same unit, so progress accumulates across sessions.
+        // (Ordering by due/new reshuffled after every lesson, which is why a
+        // completed lesson never showed as completed.)
         return (0 until unitTotal).map { unitIndex ->
-            val chunk = orderedWords.drop(unitIndex * itemsPerSession).take(itemsPerSession).ifEmpty {
-                orderedWords.take(itemsPerSession)
-            }
-            val chunkWords = chunk.ifEmpty { allWords.drop(unitIndex * itemsPerSession).take(itemsPerSession) }
-            val wordStates = chunkWords.mapNotNull { allWordsById[it.id]?.fsrsState ?: it.fsrsState }
+            val chunkWords = allWords.drop(unitIndex * itemsPerSession).take(itemsPerSession)
+            val hasSentenceCoverage = chunkWords.any { it.id in validTargetIds }
+            val displayWords = chunkWords.filter { it.id in validTargetIds }.ifEmpty { chunkWords }
             val completedCount = chunkWords.count { (allWordsById[it.id] ?: it).fsrsState != FsrsState.NEW }
             val masteredCount = chunkWords.count { (allWordsById[it.id] ?: it).fsrsState == FsrsState.MASTERED }
-            val focusWords = chunkWords.take(4).map { it.spanish }.ifEmpty { listOf("Everyday Spanish") }
+            val focusWords = displayWords.take(4).map { it.spanish }.ifEmpty { listOf("Everyday Spanish") }
             val title = titles.getOrElse(unitIndex) { "Lesson ${unitIndex + 1}" }
             val focus = when (unitIndex) {
                 0 -> "Core vocabulary + natural recasts"
@@ -94,7 +92,7 @@ class LessonRepository(private val database: AppDatabase) {
                 targetVocabularyCount = chunkWords.size.coerceAtLeast(1),
                 completedCount = completedCount,
                 masteredCount = masteredCount,
-                completed = chunkWords.isNotEmpty() && completedCount == chunkWords.size,
+                completed = chunkWords.isNotEmpty() && hasSentenceCoverage && completedCount == chunkWords.size,
                 focusWords = focusWords
             )
         }
