@@ -56,8 +56,8 @@ object LlmOutputParser {
                 "male", "m", "man", "speaker_male", "speaker2", "host_male" -> "male"
                 else -> throw MalformedAiOutputException("segments[$index].speaker must be 'female' or 'male'")
             }
-            val spanishText = JsonPayload.requireString(item, "spanishText").trim()
-            val englishText = JsonPayload.requireString(item, "englishText").trim()
+            val spanishText = sanitizePodcastLine(JsonPayload.requireString(item, "spanishText"))
+            val englishText = sanitizePodcastLine(JsonPayload.requireString(item, "englishText"))
             val startMs = JsonPayload.optionalNumber(item, "startMs")?.toLong()
             val endMs = JsonPayload.optionalNumber(item, "endMs")?.toLong()
             if (startMs != null && startMs < 0) throw MalformedAiOutputException("startMs must be non-negative")
@@ -76,9 +76,10 @@ object LlmOutputParser {
             )
         }
 
-        val estimatedDurationMinutes = JsonPayload.optionalNumber(root, "estimatedDurationMinutes")?.also { value ->
-            if (value < 2.5 || value > 3.5) throw MalformedAiOutputException("estimatedDurationMinutes must be between 2.5 and 3.5")
-        }
+        // Duration is optional metadata: accept plausible values, otherwise drop
+        // it rather than failing an otherwise good long script.
+        val estimatedDurationMinutes = JsonPayload.optionalNumber(root, "estimatedDurationMinutes")
+            ?.takeIf { it in 1.0..12.0 }
         val knownRatioPercent = JsonPayload.optionalNumber(root, "knownRatioPercent")?.let { value ->
             if (value < 0.0 || value > 100.0) throw MalformedAiOutputException("knownRatioPercent out of range")
             value.roundToInt()
@@ -124,6 +125,20 @@ object LlmOutputParser {
         }
         return kept
     }
+
+    /**
+     * Guardrail for podcast lines: strips speaker prefixes, markdown, stage
+     * directions like "[música]" or "(risas)", and clamps runaway text.
+     */
+    private fun sanitizePodcastLine(raw: String): String =
+        raw.trim()
+            .replace(Regex("^\\s*(female|male|speaker\\s*[12]|host\\s*[12]|mujer|hombre)\\s*[:\\-]\\s*", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("\\[[^\\]]*\\]"), " ")
+            .replace(Regex("\\([^)]*\\)"), " ")
+            .replace(Regex("\\*+"), "")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+            .take(400)
 
     private fun normalizePodcastLine(text: String): String =
         text.lowercase()

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -73,6 +74,7 @@ import com.localspanish.accelerator.models.NetworkType
 import com.localspanish.accelerator.models.RamStatus
 import com.localspanish.accelerator.SpanishAcceleratorApp
 import com.localspanish.accelerator.domain.ai.AiResult
+import com.localspanish.accelerator.speech.SpanishTtsVoiceSelector
 import com.localspanish.accelerator.speech.SpanishVoicePreferences
 import com.localspanish.accelerator.speech.synthesizeWithAndroidSystemTts
 import com.localspanish.accelerator.ui.theme.AmberAccent
@@ -479,6 +481,10 @@ private fun SpanishTutorVoiceCard() {
                 onClick = { chooseEngine(SpanishVoicePreferences.ENGINE_SHERPA) }
             )
 
+            if (engine == SpanishVoicePreferences.ENGINE_ANDROID) {
+                AndroidVoicePicker()
+            }
+
             Button(
                 onClick = {
                     if (busy) return@Button
@@ -552,6 +558,93 @@ private fun VoiceOptionRow(
                 Text(subtitle, color = MutedText, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
+    }
+}
+
+/**
+ * Lists the offline Spanish voices installed for the Android TTS engine so the
+ * learner can pick a different voice than the automatic "best" one.
+ */
+@Composable
+private fun AndroidVoicePicker() {
+    val context = LocalContext.current
+    val engineHolder = remember { arrayOfNulls<android.speech.tts.TextToSpeech>(1) }
+    var voices by remember { mutableStateOf<List<android.speech.tts.Voice>>(emptyList()) }
+    var engineReady by remember { mutableStateOf(false) }
+    var selectedName by remember { mutableStateOf(SpanishVoicePreferences.androidVoiceName(context)) }
+    var status by remember { mutableStateOf<String?>(null) }
+
+    DisposableEffect(Unit) {
+        val tts = android.speech.tts.TextToSpeech(context.applicationContext) { initStatus ->
+            if (initStatus == android.speech.tts.TextToSpeech.SUCCESS) {
+                val engine = engineHolder[0]
+                if (engine != null) {
+                    voices = runCatching {
+                        engine.voices.orEmpty()
+                            .filter { voice ->
+                                voice != null &&
+                                    voice.locale.language.equals("es", ignoreCase = true) &&
+                                    !voice.isNetworkConnectionRequired
+                            }
+                            .sortedByDescending { SpanishTtsVoiceSelector.scoreVoice(it) }
+                    }.getOrDefault(emptyList())
+                }
+                engineReady = true
+            } else {
+                status = "Android TTS engine unavailable."
+                engineReady = true
+            }
+        }
+        engineHolder[0] = tts
+        onDispose { runCatching { tts.shutdown() } }
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("Installed offline Spanish voices", color = OffWhiteText, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        when {
+            !engineReady -> Text("Scanning installed voices…", color = MutedText, style = MaterialTheme.typography.bodySmall)
+            voices.isEmpty() -> Text(
+                "No offline Spanish voices found. Install one in Android Settings → Text-to-speech, or use the Sherpa voice.",
+                color = MutedText,
+                style = MaterialTheme.typography.bodySmall
+            )
+            else -> voices.take(6).forEach { voice ->
+                val name = voice.name
+                val isSelected = selectedName != null && name.equals(selectedName, ignoreCase = true)
+                Surface(
+                    color = if (isSelected) EmeraldAccent.copy(alpha = 0.12f) else SurfaceContainerHigh,
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, if (isSelected) EmeraldAccent else OutlineSubtle),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(name, color = if (isSelected) EmeraldAccent else OffWhiteText, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(
+                                "${voice.locale} · quality ${voice.quality} · ${SpanishTtsVoiceSelector.describeVoice(voice)}",
+                                color = MutedText,
+                                style = MaterialTheme.typography.bodySmall,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                SpanishVoicePreferences.setAndroidVoiceName(context, name)
+                                selectedName = name
+                                status = "Using $name for Learn, Podcasts, and Converse."
+                            },
+                            modifier = Modifier.heightIn(min = 40.dp)
+                        ) { Text(if (isSelected) "Selected" else "Use") }
+                    }
+                }
+            }
+        }
+        status?.let { Text(it, color = MutedText, style = MaterialTheme.typography.bodySmall) }
     }
 }
 

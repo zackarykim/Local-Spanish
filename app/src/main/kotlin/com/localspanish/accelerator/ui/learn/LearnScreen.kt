@@ -238,7 +238,12 @@ fun LearnScreen(onOpenMistakes: () -> Unit = {}, onOpenSettings: () -> Unit = {}
                 filePath = item.audioWavPath,
                 speed = playbackSpeed,
                 spokenText = item.spanishText,
-                onError = { message -> viewModel.reportAudioError(message) }
+                onCompletion = { viewModel.revealSpanish() },
+                onError = { message ->
+                    viewModel.reportAudioError(message)
+                    // If audio failed, still show the Spanish so the lesson is not blind.
+                    viewModel.revealSpanish()
+                }
             )
         } else {
             audioPlayer.stop()

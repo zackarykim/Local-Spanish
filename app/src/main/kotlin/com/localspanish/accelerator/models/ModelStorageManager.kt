@@ -341,10 +341,23 @@ class ModelStorageManager(private val context: Context) {
         }
 
         // Whisper layout: encoder + decoder + tokens. Prefer int8 quantized sherpa-onnx releases.
-        val encoderCandidates = onnxFiles.filter { it.name.contains("encoder", ignoreCase = true) }
-        for (encoder in encoderCandidates.sortedWith(compareByDescending<File> { it.name.contains("int8", ignoreCase = true) }.thenBy { it.absolutePath })) {
+        val encoderCandidates = onnxFiles
+            .filter { it.name.contains("encoder", ignoreCase = true) }
+            .sortedWith(compareByDescending<File> { it.name.contains("int8", ignoreCase = true) }.thenBy { it.absolutePath })
+        for (encoder in encoderCandidates) {
             val dir = encoder.parentFile ?: continue
-            val decoder = findOnnxInDir(dir, "decoder") ?: findOnnxInDir(dir.parentFile, "decoder") ?: continue
+            // Pair the decoder from the SAME model family (matching name prefix)
+            // when possible: a mismatched encoder/decoder silently decodes to "".
+            val family = encoder.name.substringBeforeLast('-', encoder.name.substringBefore(".onnx", encoder.name))
+                .lowercase()
+            val decoderCandidates = listOfNotNull(dir, dir.parentFile)
+                .filter { it.isDirectory }
+                .flatMap { d -> d.listFiles { f -> f.isFile && f.name.endsWith(".onnx", ignoreCase = true) }.orEmpty().toList() }
+                .filter { it.name.contains("decoder", ignoreCase = true) }
+            val decoder = decoderCandidates.firstOrNull { family.isNotBlank() && it.name.lowercase().startsWith(family) }
+                ?: decoderCandidates.firstOrNull { it.name.contains("int8", ignoreCase = true) }
+                ?: decoderCandidates.firstOrNull()
+                ?: continue
             val tokens = findTokensIn(dir) ?: findTokensIn(dir.parentFile) ?: continue
             return AsrModel(
                 type = AsrModelType.WHISPER,

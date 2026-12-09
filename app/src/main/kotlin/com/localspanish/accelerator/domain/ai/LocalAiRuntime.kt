@@ -113,7 +113,7 @@ open class LocalAiRuntime(
                 prompt = prompt,
                 schemaInstructions = PODCAST_SCHEMA_REMINDER,
                 // Podcast scripts are long-form; never reuse the short tutor cap.
-                maxOutputToken = 768,
+                maxOutputToken = 1536,
                 validator = { raw ->
                     val parsed = LlmOutputParser.parsePodcastScript(raw)
                     // Small on-device models often return 4-5 turns. Four is
@@ -150,7 +150,7 @@ open class LocalAiRuntime(
         val words = (focusWords + knownWords)
             .distinctBy { it.spanish.lowercase() }
             .filter { it.spanish.isNotBlank() && it.english.isNotBlank() }
-            .take(3)
+            .take(5)
 
         val built = mutableListOf<PodcastSegmentDto>()
         built += PodcastSegmentDto(
@@ -363,7 +363,15 @@ open class LocalAiRuntime(
         if (first.isNotBlank()) return first
         // One retry with the raw clip: heavy gain can hurt some models, and short
         // phrases sometimes decode only from unmodified audio.
-        return decodeAsrOnOwner(recognizer, capped)
+        val second = decodeAsrOnOwner(recognizer, capped)
+        if (second.isNotBlank()) return second
+        // Whisper often needs more tail padding than the clip provides;
+        // retry once with 1.5s of silence appended before giving up.
+        if (activeAsrModel?.type == AsrModelType.WHISPER) {
+            val padded = FloatArray(capped.size + 24_000).also { capped.copyInto(it) }
+            return decodeAsrOnOwner(recognizer, padded)
+        }
+        return second
     }
 
     private fun decodeAsrOnOwner(recognizer: SafeAsrRecognizer, waveform: FloatArray): String {
@@ -825,15 +833,16 @@ $schemaInstructions
                     whisper = OfflineWhisperModelConfig(
                         encoder = requireReadableFile(model.encoder, "Whisper encoder").absolutePath,
                         decoder = requireReadableFile(model.decoder, "Whisper decoder").absolutePath,
-                        language = "es",
+                        // English-only checkpoints (*.en*) need "en"; multilingual
+                        // models transcribe Spanish with "es".
+                        language = whisperLanguageFor(model),
                         task = "transcribe",
                         tailPaddings = 1000
                     ),
                     tokens = requireReadableFile(model.tokens, "Whisper tokens").absolutePath,
                     numThreads = 4,
                     debug = false,
-                    provider = "cpu",
-                    modelType = "whisper"
+                    provider = "cpu"
                 ),
                 decodingMethod = "greedy_search"
             )
@@ -849,6 +858,14 @@ $schemaInstructions
         safeAsr = wrapped
         activeAsrModel = model
         return wrapped
+    }
+
+    private fun whisperLanguageFor(model: AsrModel): String {
+        // English-only Whisper checkpoints are named like "whisper-tiny.en-encoder.onnx".
+        val names = listOfNotNull(model.encoder?.name, model.decoder?.name, model.tokens.name)
+            .joinToString(" ")
+            .lowercase()
+        return if (Regex("(^|[._-])en([._-]|$)").containsMatchIn(names)) "en" else "es"
     }
 
     private fun ensureVadOnOwner(): SafeVad {
@@ -1012,7 +1029,7 @@ $schemaInstructions
 
         private const val PODCAST_SCHEMA_REMINDER =
             "Reply ONLY with valid JSON, no <think> tags: {\"title\":\"...\",\"topicTag\":\"...\",\"estimatedDurationMinutes\":3.0,\"knownRatioPercent\":88,\"segments\":[{\"speaker\":\"female\",\"spanishText\":\"...\",\"englishText\":\"...\"}]}. " +
-                "segments must contain 10-14 alternating female/male turns, each 15-22 Spanish words. Every turn must answer or react to the previous turn and stay in the same everyday scene; never list vocabulary words."
+                "segments must contain 14-20 alternating female/male turns, each 18-28 Spanish words. Every turn must answer or react to the previous turn and stay in the same everyday scene; never list vocabulary words."
 
         private const val TUTOR_SCHEMA_REMINDER =
             "Reply ONLY with valid JSON, no <think> tags: {\"replySpanish\":\"...\",\"correctionSpanish\":null,\"explanationShort\":null,\"englishGloss\":null}. replySpanish must have 1-2 sentences."

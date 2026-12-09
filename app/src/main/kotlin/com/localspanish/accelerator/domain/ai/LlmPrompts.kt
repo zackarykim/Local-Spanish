@@ -75,7 +75,7 @@ The "sentences" array must contain exactly $count items. Required per item: "spa
         val focusCsv = focusWords.take(8).joinToString(", ") { "${it.spanish}=${it.english}" }.ifBlank { "(choose from known words)" }
         val topic = topicHint?.trim()?.takeIf { it.isNotEmpty() } ?: PODCAST_SCENARIOS.random()
         return """
-Write a complete 2.5-3.5 minute offline Spanish podcast script. Two speakers alternate naturally: "female" and "male". It must be ONE simple everyday scene with a clear beginning, middle, and wrap-up. Two friendly hosts act out the scene and react to each other, like a tiny radio story for adult learners.
+Write a complete 4-6 minute offline Spanish podcast script. Two speakers alternate naturally: "female" and "male". It must be ONE simple everyday scene with a clear beginning, middle, and wrap-up. Two friendly hosts act out the scene and react to each other, like a tiny radio story for adult learners.
 
 TOPIC_HINT (stay on this ONE situation the whole episode):
 $topic
@@ -95,11 +95,12 @@ COHERENCE RULES (most important):
 - Re-read each turn before writing the next: it must make sense with the one before.
 
 LENGTH AND STRUCTURE (strict):
-- 10 to 14 alternating dialogue segments (4 is the absolute minimum for very small models).
-- Each segment is 15 to 22 Spanish words, a real conversational turn, never a one-word or one-line reply.
+- 14 to 20 alternating dialogue segments (4 is the absolute minimum for very small models).
+- Each segment is 18 to 28 Spanish words, a real conversational turn, never a one-word or one-line reply.
+- The first 2-3 turns set up the situation; the middle develops it with at least one small problem, question, or discovery; the last 2-3 turns resolve it and say goodbye.
 - Alternate speaker labels strictly: "female", then "male", then "female", and so on.
 - Every Spanish segment needs an accurate concise English gloss.
-- estimatedDurationMinutes should be between 2.5 and 3.5.
+- estimatedDurationMinutes should be between 4.0 and 6.0.
 - Title and topicTag are short plain strings.
 - knownRatioPercent should be an integer estimate from 85 to 92.
 
