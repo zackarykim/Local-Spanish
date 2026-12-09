@@ -128,18 +128,6 @@ fun LearnScreen(onOpenMistakes: () -> Unit = {}, onOpenSettings: () -> Unit = {}
             LessonPlanner.LessonStage.BLIND_LISTENING -> Unit
         }
     }
-    val phoneDictation: () -> Unit = {
-        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "es-MX")
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "es-MX")
-            putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, "es-MX")
-            putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
-            putExtra(RecognizerIntent.EXTRA_PROMPT, "Habla en español")
-        }
-        runCatching { speechRecognizerLauncher.launch(intent) }
-            .onFailure { viewModel.reportSpeechError("Phone dictation unavailable on this device. Type the answer instead.") }
-    }
 
     LaunchedEffect(lessonRequested, state.itemIndex, state.sessionCompleted, state.sessionSummary?.sessionId) {
         try {
@@ -168,8 +156,38 @@ fun LearnScreen(onOpenMistakes: () -> Unit = {}, onOpenSettings: () -> Unit = {}
     var microphoneGranted by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
     }
+    var pendingMicAction by remember { mutableStateOf<(() -> Unit)?>(null) }
     val micPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         microphoneGranted = granted
+        val action = pendingMicAction
+        pendingMicAction = null
+        if (granted) {
+            action?.invoke()
+        } else {
+            viewModel.reportSpeechError("Microphone permission denied. Enable it in Settings to use dictation or speak.")
+        }
+    }
+    // Launch system dictation, requesting RECORD_AUDIO first if needed.
+    val phoneDictation: () -> Unit = {
+        val launchDictation: () -> Unit = {
+            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, "es-MX")
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "es-MX")
+                putExtra(RecognizerIntent.EXTRA_PROMPT, "Habla en español")
+            }
+            val resolver = context.packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
+            if (resolver == null) {
+                viewModel.reportSpeechError("Phone dictation is not available on this device. Type the answer instead.")
+            } else {
+                runCatching { speechRecognizerLauncher.launch(intent) }
+                    .onFailure { viewModel.reportSpeechError("Phone dictation could not open. Type the answer instead.") }
+            }
+        }
+        if (microphoneGranted) launchDictation() else {
+            pendingMicAction = launchDictation
+            micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
     }
 
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -497,10 +515,13 @@ private fun ItemCard(
                 Text(item.targetWord.english, color = TextSecondary, style = MaterialTheme.typography.bodyMedium)
             }
 
-            if (state.revealSpanish) {
+            // Blind listening keeps the reveal flow (that's the exercise); every
+            // other stage always shows the Spanish sentence + English translation.
+            val alwaysShow = state.currentStage != LessonPlanner.LessonStage.BLIND_LISTENING
+            if (alwaysShow || state.revealSpanish) {
                 Text(item.spanishText, color = TextPrimary, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
             }
-            if (state.revealEnglish) {
+            if (alwaysShow || state.revealEnglish) {
                 Text(item.englishText, color = TextSecondary, style = MaterialTheme.typography.bodyMedium)
             }
 
@@ -638,10 +659,8 @@ private fun ShadowingPanel(
                 ) { Text("Continue", fontWeight = FontWeight.Bold) }
             }
         }
-        state.shadowingError?.let { error ->
-            FeedbackText(error, DangerRed)
-            OutlinedButton(onClick = onPhoneDictation, modifier = Modifier.heightIn(min = 44.dp)) { Text("Use phone dictation") }
-        }
+        state.shadowingError?.let { error -> FeedbackText(error, DangerRed) }
+        OutlinedButton(onClick = onPhoneDictation, modifier = Modifier.heightIn(min = 44.dp)) { Text("Use phone dictation") }
     }
 }
 
@@ -723,8 +742,9 @@ private fun ClozePanel(
         }
 
         if (!state.error.isNullOrBlank()) {
-            OutlinedButton(onClick = onPhoneDictation, modifier = Modifier.heightIn(min = 44.dp)) { Text("Use phone dictation") }
+            FeedbackText(state.error ?: "", DangerRed)
         }
+        OutlinedButton(onClick = onPhoneDictation, modifier = Modifier.heightIn(min = 44.dp)) { Text("Use phone dictation") }
     }
 }
 
@@ -802,8 +822,8 @@ private fun MicroResponsePanel(
 
         if (!state.microError.isNullOrBlank()) {
             FeedbackText(state.microError ?: "", DangerRed)
-            OutlinedButton(onClick = onPhoneDictation, modifier = Modifier.heightIn(min = 44.dp)) { Text("Use phone dictation") }
         }
+        OutlinedButton(onClick = onPhoneDictation, modifier = Modifier.heightIn(min = 44.dp)) { Text("Use phone dictation") }
     }
 }
 

@@ -53,6 +53,19 @@ The "sentences" array must contain exactly $count items. Required per item: "spa
 """.trimIndent()
     }
 
+    private val PODCAST_SCENARIOS = listOf(
+        "ordering breakfast at a small café before work",
+        "buying fruit and vegetables at a neighborhood market",
+        "asking a neighbor for help with a lost package",
+        "making weekend plans with a friend",
+        "explaining a simple task to a new coworker",
+        "checking into a hotel after a long trip",
+        "asking a pharmacist about a minor cold",
+        "planning a birthday dinner with family",
+        "getting directions to the train station",
+        "returning a shirt at a clothing store"
+    )
+
     fun podcastScript(
         focusWords: List<WordEntity>,
         knownWords: List<WordEntity>,
@@ -60,23 +73,30 @@ The "sentences" array must contain exactly $count items. Required per item: "spa
     ): String {
         val knownCsv = knownWordCsv(focusWords + knownWords, limit = 80)
         val focusCsv = focusWords.take(8).joinToString(", ") { "${it.spanish}=${it.english}" }.ifBlank { "(choose from known words)" }
-        val topic = topicHint?.trim()?.takeIf { it.isNotEmpty() } ?: "everyday life"
+        val topic = topicHint?.trim()?.takeIf { it.isNotEmpty() } ?: PODCAST_SCENARIOS.random()
         return """
-Write a complete 2.5-3.5 minute offline Spanish podcast script. Two speakers alternate naturally: "female" and "male". It must be an everyday dialogue or short story with a clear beginning, middle, and wrap-up, not surreal, shocking, childish, or made-up news. Use natural adult Spanish, short spoken sentences, smooth transitions, and no stage directions.
+Write a complete 2.5-3.5 minute offline Spanish podcast script. Two speakers alternate naturally: "female" and "male". It must be ONE simple everyday scene with a clear beginning, middle, and wrap-up. Two friendly hosts act out the scene and react to each other, like a tiny radio story for adult learners.
 
-TOPIC_HINT:
+TOPIC_HINT (stay on this ONE situation the whole episode):
 $topic
 
-FOCUS_WORDS (include all naturally if possible):
+FOCUS_WORDS (use each one inside a natural sentence about the situation; never list them):
 $focusCsv
 
 KNOWN_WORDS_CSV (85-92% of words should come from known words plus focus words; introduce few unknown words):
 $knownCsv
 
+COHERENCE RULES (most important):
+- Every turn must directly answer or react to the PREVIOUS turn: question -> answer, statement -> reaction, problem -> solution.
+- Keep the same place, the same two people, and the same situation from the first line to the last. Do not jump to a new topic.
+- Never say "la palabra X significa Y" and never read a vocabulary list. Use the words naturally.
+- Concrete and warm: mention what they see, want, need, or decide. No surreal events, no shocking news, no invented facts about real people or politics.
+- If something goes wrong in the scene (a small problem), explain and resolve it in the last two turns.
+- Re-read each turn before writing the next: it must make sense with the one before.
+
 LENGTH AND STRUCTURE (strict):
-- Exactly 10 to 14 alternating dialogue segments, never fewer than 10.
+- 10 to 14 alternating dialogue segments (4 is the absolute minimum for very small models).
 - Each segment is 15 to 22 Spanish words, a real conversational turn, never a one-word or one-line reply.
-- Segment 1-3 set up the situation (beginning). The middle develops the conversation or mini-story with at least one small problem or discovery. The final 2 segments resolve it and wrap up warmly.
 - Alternate speaker labels strictly: "female", then "male", then "female", and so on.
 - Every Spanish segment needs an accurate concise English gloss.
 - estimatedDurationMinutes should be between 2.5 and 3.5.

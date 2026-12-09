@@ -70,6 +70,10 @@ import com.localspanish.accelerator.ui.theme.OutlineSubtle
 import com.localspanish.accelerator.ui.theme.TextPrimary
 import com.localspanish.accelerator.ui.theme.TextSecondary
 import com.localspanish.accelerator.ui.theme.ThumbZoneMinHeight
+import com.localspanish.accelerator.updates.UpdateAvailableDialog
+import com.localspanish.accelerator.updates.UpdateCheckResult
+import com.localspanish.accelerator.updates.UpdateChecker
+import com.localspanish.accelerator.updates.UpdateInfo
 import com.localspanish.accelerator.work.SentenceBufferScheduler
 import kotlinx.coroutines.launch
 import java.io.File
@@ -101,6 +105,16 @@ fun SpanishAcceleratorRoot() {
     val mistakeReviewRepository = remember { MistakeReviewRepository(db, app.container.localAiRuntime) }
     val mistakeAudioPlayer = remember { SentenceAudioPlayer() }
     DisposableEffect(Unit) { onDispose { mistakeAudioPlayer.close() } }
+
+    // GitHub update check: silent when offline, a prompt when a newer release exists.
+    var availableUpdate by remember { mutableStateOf<UpdateInfo?>(null) }
+    LaunchedEffect(Unit) {
+        val current = UpdateChecker.currentVersionName(context)
+        when (val result = UpdateChecker.checkForUpdate(current)) {
+            is UpdateCheckResult.UpdateAvailable -> availableUpdate = result.info
+            else -> Unit
+        }
+    }
 
     LaunchedEffect(modelDownloadState.scanRevision, selectedTab) {
         localAiReady = runCatching { app.container.modelStorageManager.allModelsReady() }.getOrDefault(false)
@@ -173,6 +187,10 @@ fun SpanishAcceleratorRoot() {
             },
             onMarkResolved = { id -> scope.launch { mistakeReviewRepository.markResolved(id) } }
         )
+    }
+
+    availableUpdate?.let { info ->
+        UpdateAvailableDialog(info = info, onDismiss = { availableUpdate = null })
     }
 }
 

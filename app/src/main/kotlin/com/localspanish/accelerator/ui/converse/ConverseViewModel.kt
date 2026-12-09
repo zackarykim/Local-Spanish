@@ -53,6 +53,7 @@ class ConverseViewModel(app: SpanishAcceleratorApp) : ViewModel() {
     fun replayLastReply() = controller.replayLastReply()
     fun onTapToInterruptOrSend() = controller.onTapToInterruptOrSend()
     fun sendCurrentTurn() = controller.sendCurrentTurn()
+    fun sendTextTurn(text: String) = controller.sendTextTurn(text)
     fun setScenario(scenario: ConverseScenario) = controller.setScenario(scenario)
     suspend fun endCall(): ConverseCallSummary = controller.endCall()
     fun close() = controller.close()

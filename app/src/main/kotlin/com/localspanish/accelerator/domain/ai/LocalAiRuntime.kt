@@ -137,58 +137,64 @@ open class LocalAiRuntime(
 
     /**
      * Deterministic multi-turn Spanish dialogue used when the LLM returns a
-     * script with too few turns (or fails). Keeps episode generation working
-     * offline on very small models.
+     * script with too few turns (or fails). It is a coherent market-scene
+     * conversation that practices the learner's words, so episodes stay
+     * listenable instead of becoming random word lists.
      */
     private fun fallbackPodcastScript(
         focusWords: List<WordEntity>,
         knownWords: List<WordEntity>,
         topicHint: String?
     ): PodcastScriptDto {
-        val words = (focusWords + knownWords).distinctBy { it.spanish.lowercase() }
-        val usable = words.filter { it.spanish.isNotBlank() }
-        fun wordAt(index: Int): WordEntity? = usable.getOrNull(index % usable.size.coerceAtLeast(1))
-        val topic = topicHint?.trim().takeUnless { it.isNullOrEmpty() } ?: "la vida diaria"
+        val topic = topicHint?.trim().takeUnless { it.isNullOrEmpty() } ?: "el mercado"
+        val words = (focusWords + knownWords)
+            .distinctBy { it.spanish.lowercase() }
+            .filter { it.spanish.isNotBlank() && it.english.isNotBlank() }
+            .take(3)
 
         val built = mutableListOf<PodcastSegmentDto>()
         built += PodcastSegmentDto(
             speaker = "female",
-            spanishText = "¡Hola! Bienvenidos a nuestro podcast de español sobre $topic.",
-            englishText = "Hello! Welcome to our Spanish podcast about $topic."
+            spanishText = "¡Hola! Bienvenidos a nuestro podcast de español. Hoy caminamos por $topic y practicamos palabras útiles.",
+            englishText = "Hello! Welcome to our Spanish podcast. Today we walk around $topic and practice useful words."
         )
         built += PodcastSegmentDto(
             speaker = "male",
-            spanishText = "Hoy practicamos palabras útiles y hablamos con calma.",
-            englishText = "Today we practice useful words and speak calmly."
+            spanishText = "¡Qué buen día! Hay mucha gente y muchas cosas interesantes para ver.",
+            englishText = "What a nice day! There are many people and many interesting things to see."
         )
-        usable.take(6).forEachIndexed { index, word ->
-            val speaker = if (index % 2 == 0) "female" else "male"
+
+        words.forEachIndexed { index, word ->
+            val speakerA = if (index % 2 == 0) "female" else "male"
+            val speakerB = if (speakerA == "female") "male" else "female"
+            val article = if (word.pos.startsWith("v")) "" else "el/la "
             built += PodcastSegmentDto(
-                speaker = speaker,
-                spanishText = "La palabra ${word.spanish}. ${word.spanish.replaceFirstChar { it.uppercase() }} significa ${word.english}.",
-                englishText = "The word ${word.spanish}. ${word.spanish.replaceFirstChar { it.uppercase() }} means ${word.english}."
+                speaker = speakerA,
+                spanishText = "Mira, aquí está ${word.spanish}. ¿Cómo lo usarías tú en una frase?",
+                englishText = "Look, here is ${word.english}. How would you use it in a sentence?"
             )
-            val response = if (speaker == "female") "male" else "female"
             built += PodcastSegmentDto(
-                speaker = response,
-                spanishText = "¡Muy bien! Repite conmigo: ${word.spanish}.",
-                englishText = "Very good! Repeat with me: ${word.spanish}."
+                speaker = speakerB,
+                spanishText = "Yo diría: «Necesito ${article}${word.spanish} hoy». Es ${word.english}, ¿verdad?",
+                englishText = "I would say: “I need ${word.english} today.” It is ${word.english}, right?"
             )
-        }
-        val anchor = wordAt(0)
-        if (anchor != null) {
             built += PodcastSegmentDto(
-                speaker = "female",
-                spanishText = "Recuerda: ${anchor.spanish} quiere decir ${anchor.english}. Nos vemos en el próximo episodio.",
-                englishText = "Remember: ${anchor.spanish} means ${anchor.english}. See you in the next episode."
-            )
-        } else {
-            built += PodcastSegmentDto(
-                speaker = "female",
-                spanishText = "Nos vemos en el próximo episodio. ¡Hasta luego!",
-                englishText = "See you in the next episode. See you later!"
+                speaker = speakerA,
+                spanishText = "¡Exacto! Y con más confianza: «Disculpe, ¿tiene ${word.spanish}?». Así suena natural.",
+                englishText = "Exactly! And more confidently: “Excuse me, do you have ${word.english}?” That sounds natural."
             )
         }
+
+        built += PodcastSegmentDto(
+            speaker = "male",
+            spanishText = "¡Muy bien! Así se aprende: escuchando, repitiendo y sin tener miedo de equivocarse.",
+            englishText = "Very good! That's how you learn: listening, repeating, and without being afraid of making mistakes."
+        )
+        built += PodcastSegmentDto(
+            speaker = "female",
+            spanishText = "Recuerda practicar un poco cada día. ¡Nos vemos en el próximo episodio!",
+            englishText = "Remember to practice a little every day. See you in the next episode!"
+        )
         return PodcastScriptDto(
             title = "Práctica de español · $topic",
             topicTag = topic.take(40),
@@ -992,7 +998,7 @@ $schemaInstructions
 
         private const val PODCAST_SCHEMA_REMINDER =
             "Reply ONLY with valid JSON, no <think> tags: {\"title\":\"...\",\"topicTag\":\"...\",\"estimatedDurationMinutes\":3.0,\"knownRatioPercent\":88,\"segments\":[{\"speaker\":\"female\",\"spanishText\":\"...\",\"englishText\":\"...\"}]}. " +
-                "segments must contain 10-14 alternating female/male turns, each 15-22 Spanish words."
+                "segments must contain 10-14 alternating female/male turns, each 15-22 Spanish words. Every turn must answer or react to the previous turn and stay in the same everyday scene; never list vocabulary words."
 
         private const val TUTOR_SCHEMA_REMINDER =
             "Reply ONLY with valid JSON, no <think> tags: {\"replySpanish\":\"...\",\"correctionSpanish\":null,\"explanationShort\":null,\"englishGloss\":null}. replySpanish must have 1-2 sentences."

@@ -1,7 +1,10 @@
 package com.localspanish.accelerator.ui.converse
 
 import android.Manifest
+import android.app.Activity
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.RepeatMode
@@ -38,6 +41,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -122,7 +126,9 @@ fun ConverseScreen(
     var callSummary by remember { mutableStateOf<ConverseCallSummary?>(null) }
     var showCallSummary by remember { mutableStateOf(false) }
     var missingModels by remember { mutableStateOf<List<String>>(emptyList()) }
+    var missingVoiceModels by remember { mutableStateOf<List<String>>(emptyList()) }
     var modelCheckCompleted by remember { mutableStateOf(false) }
+    var typedTurn by remember { mutableStateOf("") }
 
     fun requestMicIfNeeded(onGranted: () -> Unit) {
         if (microphoneGranted) onGranted() else {
@@ -131,17 +137,49 @@ fun ConverseScreen(
         }
     }
 
+    // Phone dictation: fills the text box so the turn can be edited and sent
+    // even when the bundled ASR/VAD models are missing.
+    val dictationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode != Activity.RESULT_OK) return@rememberLauncherForActivityResult
+        val transcript = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.trim().orEmpty()
+        if (transcript.isBlank()) {
+            viewModel.reportError("Phone dictation returned no words. Type your turn instead.")
+        } else {
+            typedTurn = transcript
+        }
+    }
+    fun launchDictation() {
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "es-MX")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "es-MX")
+            putExtra(RecognizerIntent.EXTRA_PROMPT, "Habla en español")
+        }
+        val resolver = context.packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
+        if (resolver == null) {
+            viewModel.reportError("Phone dictation is not available on this device. Type your turn instead.")
+        } else {
+            runCatching { dictationLauncher.launch(intent) }
+                .onFailure { viewModel.reportError("Phone dictation could not open. Type your turn instead.") }
+        }
+    }
+
     LaunchedEffect(Unit) {
         val missingKinds = try {
-            app.container.modelStorageManager.missingRequired(
-                setOf(ModelKind.LLM, ModelKind.TTS, ModelKind.ASR, ModelKind.VAD)
-            )
+            app.container.modelStorageManager.missingRequired(setOf(ModelKind.LLM, ModelKind.TTS))
         } catch (t: kotlinx.coroutines.CancellationException) {
             throw t
         } catch (_: Throwable) {
-            listOf(ModelKind.LLM, ModelKind.TTS, ModelKind.ASR, ModelKind.VAD)
+            listOf(ModelKind.LLM, ModelKind.TTS)
         }
         missingModels = missingKinds.map { it.title }
+        missingVoiceModels = try {
+            app.container.modelStorageManager.missingRequired(setOf(ModelKind.ASR, ModelKind.VAD)).map { it.title }
+        } catch (t: kotlinx.coroutines.CancellationException) {
+            throw t
+        } catch (_: Throwable) {
+            emptyList()
+        }
         modelCheckCompleted = true
     }
 
@@ -204,6 +242,17 @@ fun ConverseScreen(
 
             ConverseOrb(phase = state.phase, modifier = Modifier.weight(1f).fillMaxWidth())
 
+            if (missingVoiceModels.isNotEmpty()) {
+                Surface(color = AmberAccent.copy(alpha = 0.12f), shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, AmberAccent.copy(alpha = 0.45f)), modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        "Voice input needs ${missingVoiceModels.joinToString(", ")}. You can still type your turn or use phone dictation.",
+                        color = AmberAccent,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
+                    )
+                }
+            }
+
             // Always-visible turn status: what the tutor heard, what phase
             // we're in, and a retry path. Never a silent "Listening" screen.
             Surface(
@@ -263,6 +312,36 @@ fun ConverseScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        // Typed / dictated turn: keeps Converse working even if
+                        // the mic or on-device ASR is unavailable.
+                        OutlinedTextField(
+                            value = typedTurn,
+                            onValueChange = { typedTurn = it.take(300) },
+                            label = { Text("Type your Spanish turn") },
+                            placeholder = { Text("Hola, ¿cómo estás?") },
+                            minLines = 1,
+                            maxLines = 3,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(7.dp), modifier = Modifier.fillMaxWidth()) {
+                            OutlinedButton(
+                                onClick = { requestMicIfNeeded { launchDictation() } },
+                                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                            ) { Text("Dictation", maxLines = 1) }
+                            TactileButton(
+                                onClick = {
+                                    val text = typedTurn.trim()
+                                    typedTurn = ""
+                                    viewModel.sendTextTurn(text)
+                                },
+                                enabled = typedTurn.isNotBlank(),
+                                accent = AccentSecondary,
+                                accentLip = AccentSecondaryLip,
+                                contentColor = Color(0xFF07130E),
+                                minHeight = 48.dp,
+                                modifier = Modifier.weight(1f)
+                            ) { Text("Send turn", fontWeight = FontWeight.Bold, maxLines = 1) }
+                        }
                         if (state.phase == ConversePhase.PAUSED) {
                             TactileButton(
                                 onClick = { requestMicIfNeeded { viewModel.resume() } },

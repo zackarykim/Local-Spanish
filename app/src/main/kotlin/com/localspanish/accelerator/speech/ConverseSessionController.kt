@@ -105,6 +105,7 @@ class ConverseSessionController(
     private val closed = AtomicBoolean(false)
     @Volatile private var active = false
     @Volatile private var micRunning = false
+    @Volatile private var turnInProgress = false
     @Volatile private var recorder: AudioRecord? = null
     @Volatile private var micJob: Job? = null
     private var sessionId: String = UUID.randomUUID().toString()
@@ -206,7 +207,39 @@ class ConverseSessionController(
     /** Manual "Done speaking / Send turn" trigger from UI. */
     fun sendCurrentTurn() = sendEarly()
 
+    /**
+     * Text/dictation turn: lets Converse stay functional even when the mic or
+     * on-device ASR is unavailable. Runs the same tutor-reply + TTS pipeline.
+     */
+    fun sendTextTurn(text: String) {
+        val clean = text.trim()
+        if (!active || clean.isEmpty() || closed.get()) return
+        if (turnInProgress) {
+            _state.update { it.copy(error = "Tutor is still replying. Wait a moment, then send again.") }
+            return
+        }
+        val interruptedMicJob = micJob
+        micJob = null
+        interruptedMicJob?.cancel()
+        micRunning = false
+        stopMic()
+        clearCurrentTurnSamples()
+        scope.launch {
+            try {
+                handleUserTranscript(clean.take(400), fromText = true)
+            } catch (t: CancellationException) {
+                throw t
+            } catch (t: Throwable) {
+                recoverConversationFailure(t, "ConverseSessionController.sendTextTurn")
+            }
+        }
+    }
+
     private suspend fun sendEarlyInternal() {
+        if (turnInProgress) {
+            _state.update { it.copy(error = "Tutor is still replying. Wait a moment, then send again.") }
+            return
+        }
         val interruptedMicJob = micJob
         micJob = null
         interruptedMicJob?.cancel()
@@ -357,7 +390,7 @@ class ConverseSessionController(
 
     @SuppressLint("MissingPermission") // Caller checks/requests RECORD_AUDIO before starting.
     private fun startMicLoop() {
-        if (micJob?.isActive == true || !active || _state.value.muted || closed.get()) return
+        if (micJob?.isActive == true || micRunning || !active || _state.value.muted || closed.get()) return
 
         val minBuffer = AudioRecord.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         if (minBuffer <= 0) {
@@ -405,6 +438,10 @@ class ConverseSessionController(
         var speechMsInTurn = 0L
         var silenceSinceSpeechMs = 0L
         var turnMs = 0L
+        // Batch ~100ms of audio per VAD IPC call instead of one call per
+        // 32ms window; keeps the loop responsive with small on-device models.
+        val vadBuffer = ArrayList<Float>(WINDOW_SIZE * 4)
+        var vadBufferMs = 0L
         try {
             while (micRunning && scope.isActive && active) {
                 val read = audioRecord.read(shortWindow, 0, shortWindow.size)
@@ -423,6 +460,8 @@ class ConverseSessionController(
                     speechMsInTurn = 0L
                     silenceSinceSpeechMs = 0L
                     turnMs = 0L
+                    vadBuffer.clear()
+                    vadBufferMs = 0L
                     continue
                 }
 
@@ -442,13 +481,22 @@ class ConverseSessionController(
                     silenceSinceSpeechMs += chunkMs
                 }
 
-                val poppedSegments = when (val result = runtime.acceptVadWaveform(chunk)) {
-                    is AiResult.Success -> result.value
-                    is AiResult.Failure -> {
-                        recordCrash(LocalAiException(result.message, result.cause), "ConverseSessionController.acceptVadWaveform")
-                        // Don't hard-fail the turn on VAD hiccup; fall back to energy/silence commit.
-                        emptyList()
+                for (sample in chunk) vadBuffer.add(sample)
+                vadBufferMs += chunkMs
+                val poppedSegments = if (vadBufferMs >= VAD_BATCH_MS) {
+                    val batch = FloatArray(vadBuffer.size) { vadBuffer[it] }
+                    vadBuffer.clear()
+                    vadBufferMs = 0L
+                    when (val result = runtime.acceptVadWaveform(batch)) {
+                        is AiResult.Success -> result.value
+                        is AiResult.Failure -> {
+                            recordCrash(LocalAiException(result.message, result.cause), "ConverseSessionController.acceptVadWaveform")
+                            // Don't hard-fail the turn on VAD hiccup; fall back to energy/silence commit.
+                            emptyList()
+                        }
                     }
+                } else {
+                    emptyList()
                 }
 
                 val shouldCommitByVad = poppedSegments.isNotEmpty()
@@ -484,8 +532,13 @@ class ConverseSessionController(
             micJob = null
             recoverConversationFailure(t, "ConverseSessionController.runMicLoop")
         } finally {
-            if (micRunning) stopAudioRecordOnly(audioRecord)
-            if (recorder === audioRecord) recorder = null
+            // Only release the record if this loop still owns it; a restarted
+            // loop may already own a fresh AudioRecord.
+            if (recorder === audioRecord) {
+                micRunning = false
+                stopAudioRecordOnly(audioRecord)
+                recorder = null
+            }
         }
     }
 
@@ -529,71 +582,95 @@ class ConverseSessionController(
             return
         }
 
-        _state.update { it.copy(currentTranscript = userTranscript) }
-        addSubtitle(TutorRole.USER, userTranscript)
+        handleUserTranscript(userTranscript)
+    }
 
-        val knownWords = try { knownWordsProvider() } catch (t: CancellationException) { throw t } catch (t: Throwable) { recordCrash(t, "ConverseSessionController.knownWordsProvider"); emptyList() }
-        val focusWords = try { focusWordsProvider() } catch (t: CancellationException) { throw t } catch (t: Throwable) { recordCrash(t, "ConverseSessionController.focusWordsProvider"); emptyList() }
-        val scenario = _state.value.scenario
-        val historySnapshot = _state.value.history.toList()
-        val scenarioTurn = TutorTurn(
-            TutorRole.MODEL,
-            "Conversation scenario: ${scenario.title.take(60)}. ${scenario.promptHint.take(120)}".take(220)
-        )
-        val cappedTranscript = userTranscript.take(400)
-        val cappedHistory = (listOf(scenarioTurn) + historySnapshot.takeLast(3)).map { it.copy(text = it.text.take(220)) }
-        val replyResult = runtime.generateTutorReply(
-            userTranscriptEs = cappedTranscript,
-            knownWords = knownWords.take(24),
-            focusWords = focusWords.take(4),
-            history = cappedHistory
-        )
-        val reply = when (replyResult) {
-            is AiResult.Success -> replyResult.value
-            is AiResult.Failure -> {
-                recordCrash(LocalAiException(replyResult.message, replyResult.cause), "ConverseSessionController.generateTutorReply")
-                _state.update { it.copy(error = replyResult.message.ifBlank { "Local LLM tutor failed" }, phase = ConversePhase.LISTENING) }
-                startListening()
-                return
-            }
-        }
-
-        val replySpanish = reply.replySpanish.trim()
-        if (replySpanish.isEmpty()) {
-            _state.update { it.copy(phase = ConversePhase.LISTENING, error = "Tutor returned an empty reply. Tap Done speaking to try again.") }
+    /**
+     * Shared turn pipeline for mic ASR, phone dictation, and typed text:
+     * tutor reply -> subtitles -> mistake log -> TTS playback -> listen again.
+     */
+    private suspend fun handleUserTranscript(userTranscript: String, fromText: Boolean = false) {
+        if (!active || (!fromText && _state.value.phase == ConversePhase.PAUSED)) {
             startListening()
             return
         }
-        val updatedHistory = historySnapshot + listOf(
-            TutorTurn(TutorRole.USER, userTranscript),
-            TutorTurn(TutorRole.MODEL, replySpanish)
-        )
-        _state.update { it.copy(history = updatedHistory.takeLast(24), lastReplySpanish = replySpanish) }
-        addSubtitle(
-            role = TutorRole.MODEL,
-            spanishText = replySpanish,
-            englishGloss = reply.englishGloss,
-            recastSpanish = reply.correctionSpanish,
-            explanationShort = reply.explanationShort
-        )
-
-        val recorded = try {
-            mistakeLogRepository.recordTutorMistake(
-                userSpokenText = userTranscript,
-                reply = reply,
-                sourceScreen = "Converse"
-            )
-        } catch (t: CancellationException) {
-            throw t
-        } catch (t: Throwable) {
-            recordCrash(t, "ConverseSessionController.recordTutorMistake")
-            _state.update { it.copy(error = "Reply received; one mistake log could not be saved. Retry; diagnostics saved.") }
-            null
+        if (turnInProgress) {
+            // A turn is still being spoken; keep the mic alive instead of
+            // leaving the UI in a stuck Thinking state.
+            _state.update { it.copy(phase = ConversePhase.LISTENING, error = "Tutor is still replying. Wait a moment.") }
+            startListening()
+            return
         }
-        if (recorded != null) _state.update { it.copy(mistakesLoggedThisCall = it.mistakesLoggedThisCall + 1) }
+        turnInProgress = true
+        try {
+            _state.update { it.copy(phase = ConversePhase.THINKING, currentTranscript = userTranscript, error = null) }
+            addSubtitle(TutorRole.USER, userTranscript)
 
-        _state.update { it.copy(phase = ConversePhase.SPEAKING) }
-        speakReplyChunked(replySpanish, restartListening = active && !_state.value.muted)
+            val knownWords = try { knownWordsProvider() } catch (t: CancellationException) { throw t } catch (t: Throwable) { recordCrash(t, "ConverseSessionController.knownWordsProvider"); emptyList() }
+            val focusWords = try { focusWordsProvider() } catch (t: CancellationException) { throw t } catch (t: Throwable) { recordCrash(t, "ConverseSessionController.focusWordsProvider"); emptyList() }
+            val scenario = _state.value.scenario
+            val historySnapshot = _state.value.history.toList()
+            val scenarioTurn = TutorTurn(
+                TutorRole.MODEL,
+                "Conversation scenario: ${scenario.title.take(60)}. ${scenario.promptHint.take(120)}".take(220)
+            )
+            val cappedTranscript = userTranscript.take(400)
+            val cappedHistory = (listOf(scenarioTurn) + historySnapshot.takeLast(3)).map { it.copy(text = it.text.take(220)) }
+            val replyResult = runtime.generateTutorReply(
+                userTranscriptEs = cappedTranscript,
+                knownWords = knownWords.take(24),
+                focusWords = focusWords.take(4),
+                history = cappedHistory
+            )
+            val reply = when (replyResult) {
+                is AiResult.Success -> replyResult.value
+                is AiResult.Failure -> {
+                    recordCrash(LocalAiException(replyResult.message, replyResult.cause), "ConverseSessionController.generateTutorReply")
+                    _state.update { it.copy(error = replyResult.message.ifBlank { "Local LLM tutor failed" }, phase = ConversePhase.LISTENING) }
+                    startListening()
+                    return
+                }
+            }
+
+            val replySpanish = reply.replySpanish.trim()
+            if (replySpanish.isEmpty()) {
+                _state.update { it.copy(phase = ConversePhase.LISTENING, error = "Tutor returned an empty reply. Send your turn again.") }
+                startListening()
+                return
+            }
+            val updatedHistory = historySnapshot + listOf(
+                TutorTurn(TutorRole.USER, userTranscript),
+                TutorTurn(TutorRole.MODEL, replySpanish)
+            )
+            _state.update { it.copy(history = updatedHistory.takeLast(24), lastReplySpanish = replySpanish) }
+            addSubtitle(
+                role = TutorRole.MODEL,
+                spanishText = replySpanish,
+                englishGloss = reply.englishGloss,
+                recastSpanish = reply.correctionSpanish,
+                explanationShort = reply.explanationShort
+            )
+
+            val recorded = try {
+                mistakeLogRepository.recordTutorMistake(
+                    userSpokenText = userTranscript,
+                    reply = reply,
+                    sourceScreen = "Converse"
+                )
+            } catch (t: CancellationException) {
+                throw t
+            } catch (t: Throwable) {
+                recordCrash(t, "ConverseSessionController.recordTutorMistake")
+                _state.update { it.copy(error = "Reply received; one mistake log could not be saved. Retry; diagnostics saved.") }
+                null
+            }
+            if (recorded != null) _state.update { it.copy(mistakesLoggedThisCall = it.mistakesLoggedThisCall + 1) }
+
+            _state.update { it.copy(phase = ConversePhase.SPEAKING) }
+            speakReplyChunked(replySpanish, restartListening = active && !_state.value.muted)
+        } finally {
+            turnInProgress = false
+        }
     }
 
     private suspend fun speakReplyChunked(replySpanish: String, restartListening: Boolean) {
@@ -814,5 +891,6 @@ class ConverseSessionController(
         // Quiet phone-mic speech is common; keep this low so a soft answer
         // still auto-commits instead of leaving the UI stuck on Listening.
         private const val SPEECH_RMS_THRESHOLD = 0.004f
+        private const val VAD_BATCH_MS = 100L
     }
 }
