@@ -1,0 +1,7455 @@
+{
+  "version": 1,
+  "words": [
+    {
+      "rank": 1,
+      "spanish": "yo",
+      "english": "I",
+      "pos": "pronoun",
+      "starter_sentences": [
+        {
+          "es": "Yo quiero ir a casa.",
+          "en": "I want to go home."
+        },
+        {
+          "es": "Yo puedo hablar hoy.",
+          "en": "I can speak today."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "spanish": "querer",
+      "english": "to want",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "Quiero ir a casa.",
+          "en": "I want to go home."
+        },
+        {
+          "es": "¿Quieres hablar ahora?",
+          "en": "Do you want to speak now?"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "spanish": "este",
+      "english": "this",
+      "pos": "article",
+      "starter_sentences": [
+        {
+          "es": "Este lugar es mi casa.",
+          "en": "This place is my home."
+        },
+        {
+          "es": "Este día es bueno.",
+          "en": "This day is good."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "spanish": "sí",
+      "english": "yes",
+      "pos": "adverb",
+      "starter_sentences": [
+        {
+          "es": "Sí, quiero ir.",
+          "en": "Yes, I want to go."
+        },
+        {
+          "es": "Sí, puedes hablar.",
+          "en": "Yes, you can speak."
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "spanish": "no",
+      "english": "no",
+      "pos": "adverb",
+      "starter_sentences": [
+        {
+          "es": "No tengo tiempo.",
+          "en": "I don't have time."
+        },
+        {
+          "es": "No quiero ir.",
+          "en": "I don't want to go."
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "spanish": "poder",
+      "english": "to be able to",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "¿Puedes hablar?",
+          "en": "Can you speak?"
+        },
+        {
+          "es": "Puedes venir hoy.",
+          "en": "You can come today."
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "spanish": "hablar",
+      "english": "to speak",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "Quiero hablar ahora.",
+          "en": "I want to speak now."
+        },
+        {
+          "es": "¿Puedes hablar conmigo?",
+          "en": "Can you speak with me?"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "spanish": "encontrar",
+      "english": "to find",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "No puedo encontrar mi casa.",
+          "en": "I can't find my home."
+        },
+        {
+          "es": "Quiero encontrar algo.",
+          "en": "I want to find something."
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "spanish": "tener",
+      "english": "to have (own)",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "No tengo tiempo hoy.",
+          "en": "I don't have time today."
+        },
+        {
+          "es": "¿Tienes un momento?",
+          "en": "Do you have a moment?"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "spanish": "necesitar",
+      "english": "to need",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "Necesito hablar.",
+          "en": "I need to speak."
+        },
+        {
+          "es": "¿Qué necesitas hoy?",
+          "en": "What do you need today?"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "spanish": "donde",
+      "english": "where (the place that)",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "¿Dónde está mi casa?",
+          "en": "Where is my home?"
+        },
+        {
+          "es": "¿Dónde quieres ir?",
+          "en": "Where do you want to go?"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "spanish": "que",
+      "english": "that (linking clauses)",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "No sé qué hacer.",
+          "en": "I don't know what to do."
+        },
+        {
+          "es": "Quiero que hables.",
+          "en": "I want you to speak."
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "spanish": "el / la",
+      "english": "the",
+      "pos": "article",
+      "starter_sentences": [
+        {
+          "es": "El día es bueno.",
+          "en": "The day is good."
+        },
+        {
+          "es": "La casa es mi lugar.",
+          "en": "The home is my place."
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "spanish": "lugar",
+      "english": "place",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "Este lugar es mi casa.",
+          "en": "This place is my home."
+        },
+        {
+          "es": "Este lugar es bueno.",
+          "en": "This place is good."
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "spanish": "casa",
+      "english": "home",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "Voy a casa hoy.",
+          "en": "I am going home today."
+        },
+        {
+          "es": "Mi casa es buena.",
+          "en": "My home is good."
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "spanish": "algo",
+      "english": "something",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "Quiero hacer algo hoy.",
+          "en": "I want to do something today."
+        },
+        {
+          "es": "Necesito algo ahora.",
+          "en": "I need something now."
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "spanish": "ese",
+      "english": "that (near you)",
+      "pos": "article",
+      "starter_sentences": [
+        {
+          "es": "Ese lugar es mi casa.",
+          "en": "That place is my home."
+        },
+        {
+          "es": "Ese día es bueno.",
+          "en": "That day is good."
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "spanish": "y",
+      "english": "and",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "Hoy y mañana.",
+          "en": "Today and tomorrow."
+        },
+        {
+          "es": "Yo y tú.",
+          "en": "Me and you."
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "spanish": "ver",
+      "english": "to see",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "Quiero ver mi casa.",
+          "en": "I want to see my home."
+        },
+        {
+          "es": "¿Puedes ver esto?",
+          "en": "Can you see this?"
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "spanish": "pero",
+      "english": "but",
+      "pos": "connector",
+      "starter_sentences": [
+        {
+          "es": "Quiero ir pero no puedo.",
+          "en": "I want to go but I can't."
+        },
+        {
+          "es": "Puedes hablar pero no ahora.",
+          "en": "You can speak but not now."
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "spanish": "ir(se)",
+      "english": "to go (go away/leave)",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "Voy a casa.",
+          "en": "I am going home."
+        },
+        {
+          "es": "¿Puedes ir hoy?",
+          "en": "Can you go today?"
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "spanish": "a",
+      "english": "to, at",
+      "pos": "preposition",
+      "starter_sentences": [
+        {
+          "es": "Voy a casa.",
+          "en": "I am going home."
+        },
+        {
+          "es": "Hablo a ti.",
+          "en": "I speak to you."
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "spanish": "decir",
+      "english": "to say",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "Quiero decir algo.",
+          "en": "I want to say something."
+        },
+        {
+          "es": "¿Puedes decir esto?",
+          "en": "Can you say this?"
+        }
+      ]
+    },
+    {
+      "rank": 24,
+      "spanish": "o",
+      "english": "or",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "¿Quieres ir o no?",
+          "en": "Do you want to go or not?"
+        },
+        {
+          "es": "Hoy o mañana.",
+          "en": "Today or tomorrow."
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "spanish": "un",
+      "english": "a",
+      "pos": "article",
+      "starter_sentences": [
+        {
+          "es": "Un día.",
+          "en": "One day."
+        },
+        {
+          "es": "Quiero un momento.",
+          "en": "I want a moment."
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "spanish": "más",
+      "english": "more",
+      "pos": "adjective",
+      "starter_sentences": [
+        {
+          "es": "Quiero más.",
+          "en": "I want more."
+        },
+        {
+          "es": "Hoy no puedo más.",
+          "en": "I can't anymore today."
+        }
+      ]
+    },
+    {
+      "rank": 27,
+      "spanish": "como",
+      "english": "as, like",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "Quiero hablar como tú.",
+          "en": "I want to speak like you."
+        },
+        {
+          "es": "Como yo, quieres esto.",
+          "en": "Like me, you want this."
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "spanish": "se",
+      "english": "is, oneself",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "Se puede hablar.",
+          "en": "One can speak."
+        },
+        {
+          "es": "Se puede ir hoy.",
+          "en": "One can go today."
+        }
+      ]
+    },
+    {
+      "rank": 29,
+      "spanish": "venir",
+      "english": "to come",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "¿Puedes venir hoy?",
+          "en": "Can you come today?"
+        },
+        {
+          "es": "Quiero venir a casa.",
+          "en": "I want to come home."
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "spanish": "mi",
+      "english": "my",
+      "pos": "pronoun",
+      "starter_sentences": [
+        {
+          "es": "Esta es mi casa.",
+          "en": "This is my home."
+        },
+        {
+          "es": "Mi lugar es bueno.",
+          "en": "My place is good."
+        }
+      ]
+    },
+    {
+      "rank": 31,
+      "spanish": "ser",
+      "english": "to be (what it is)",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "Yo quiero ser bueno.",
+          "en": "I want to be good."
+        },
+        {
+          "es": "¿Quieres ser amigo?",
+          "en": "Do you want to be a friend?"
+        }
+      ]
+    },
+    {
+      "rank": 32,
+      "spanish": "estar",
+      "english": "to be (how or where it is)",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "Yo estoy en casa.",
+          "en": "I am at home."
+        },
+        {
+          "es": "¿Dónde está mi casa?",
+          "en": "Where is my home?"
+        }
+      ]
+    },
+    {
+      "rank": 33,
+      "spanish": "vivir",
+      "english": "to live",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "Vivo en casa.",
+          "en": "I live at home."
+        },
+        {
+          "es": "Quiero vivir aquí.",
+          "en": "I want to live here."
+        }
+      ]
+    },
+    {
+      "rank": 34,
+      "spanish": "pasar",
+      "english": "to pass",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "¿Qué pasa hoy?",
+          "en": "What is happening today?"
+        },
+        {
+          "es": "¿Qué va a pasar?",
+          "en": "What is going to happen?"
+        }
+      ]
+    },
+    {
+      "rank": 35,
+      "spanish": "día",
+      "english": "day",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "Hoy es un día.",
+          "en": "Today is a day."
+        },
+        {
+          "es": "Cada día puedes hablar.",
+          "en": "Every day you can speak."
+        }
+      ]
+    },
+    {
+      "rank": 36,
+      "spanish": "año",
+      "english": "year",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "Este año quiero practicar.",
+          "en": "This year I want to practice."
+        },
+        {
+          "es": "Un año pasa rápido.",
+          "en": "A year passes quickly."
+        }
+      ]
+    },
+    {
+      "rank": 37,
+      "spanish": "semana",
+      "english": "week",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "Esta semana puedo hablar.",
+          "en": "This week I can speak."
+        },
+        {
+          "es": "La semana pasada practiqué.",
+          "en": "Last week I practice."
+        }
+      ]
+    },
+    {
+      "rank": 38,
+      "spanish": "mes",
+      "english": "month",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "Este mes quiero hablar.",
+          "en": "This month I want to speak."
+        },
+        {
+          "es": "Cada mes practico.",
+          "en": "Every month I practice."
+        }
+      ]
+    },
+    {
+      "rank": 39,
+      "spanish": "cada",
+      "english": "each",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "Cada día practico.",
+          "en": "Every day I practice."
+        },
+        {
+          "es": "Cada semana puedo hablar.",
+          "en": "Every week I can speak."
+        }
+      ]
+    },
+    {
+      "rank": 40,
+      "spanish": "tiempo",
+      "english": "time (duration)",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "No tengo tiempo.",
+          "en": "I don't have time."
+        },
+        {
+          "es": "Tengo tiempo hoy.",
+          "en": "I have time today."
+        }
+      ]
+    },
+    {
+      "rank": 41,
+      "spanish": "saber",
+      "english": "to know",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "Quiero saber.",
+          "en": "I want to know."
+        },
+        {
+          "es": "¿Sabes qué pasa?",
+          "en": "Do you know what's happening?"
+        }
+      ]
+    },
+    {
+      "rank": 42,
+      "spanish": "conocer",
+      "english": "to know (be familiar with)",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "Quiero conocer tu casa.",
+          "en": "I want to know your home."
+        },
+        {
+          "es": "¿Conoces este lugar?",
+          "en": "Do you know this place?"
+        }
+      ]
+    },
+    {
+      "rank": 43,
+      "spanish": "hacer",
+      "english": "to do (to make)",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "Quiero hacer algo.",
+          "en": "I want to do something."
+        },
+        {
+          "es": "¿Qué vas a hacer hoy?",
+          "en": "What are you going to do today?"
+        }
+      ]
+    },
+    {
+      "rank": 44,
+      "spanish": "practicar",
+      "english": "to practice",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "Quiero practicar hablar.",
+          "en": "I want to practice speaking."
+        },
+        {
+          "es": "Puedo practicar cada día.",
+          "en": "I can practice every day."
+        }
+      ]
+    },
+    {
+      "rank": 45,
+      "spanish": "llegar",
+      "english": "to arrive",
+      "pos": "verb",
+      "starter_sentences": [
+        {
+          "es": "¿Cuándo llegas?",
+          "en": "When are you arriving?"
+        },
+        {
+          "es": "Quiero llegar hoy.",
+          "en": "I want to arrive today."
+        }
+      ]
+    },
+    {
+      "rank": 46,
+      "spanish": "también",
+      "english": "too, also",
+      "pos": "adverb",
+      "starter_sentences": [
+        {
+          "es": "Yo también quiero.",
+          "en": "I want that too."
+        },
+        {
+          "es": "También puedo hablar.",
+          "en": "I can speak too."
+        }
+      ]
+    },
+    {
+      "rank": 47,
+      "spanish": "cuando",
+      "english": "when",
+      "pos": "noun",
+      "starter_sentences": [
+        {
+          "es": "Cuando puedes, hablas.",
+          "en": "When you can, you speak."
+        },
+        {
+          "es": "¿Cuándo quieres ir?",
+          "en": "When do you want to go?"
+        }
+      ]
+    },
+    {
+      "rank": 48,
+      "spanish": "hasta",
+      "english": "until",
+      "pos": "preposition",
+      "starter_sentences": [
+        {
+          "es": "Hasta mañana.",
+          "en": "Until tomorrow."
+        },
+        {
+          "es": "Hasta hoy.",
+          "en": "Until today."
+        }
+      ]
+    },
+    {
+      "rank": 49,
+      "spanish": "mañana",
+      "english": "morning",
+      "pos": "adverb",
+      "starter_sentences": [
+        {
+          "es": "Mañana voy a casa.",
+          "en": "Tomorrow I am going home."
+        },
+        {
+          "es": "Mañana puedo hablar.",
+          "en": "Tomorrow I can speak."
+        }
+      ]
+    },
+    {
+      "rank": 50,
+      "spanish": "él / ella",
+      "english": "he / she",
+      "pos": "pronoun",
+      "starter_sentences": [
+        {
+          "es": "Él quiere hablar.",
+          "en": "He wants to speak."
+        },
+        {
+          "es": "Ella quiere ir a casa.",
+          "en": "She wants to go home."
+        }
+      ]
+    },
+    {
+      "rank": 51,
+      "spanish": "gustar",
+      "english": "is pleasing to (to like)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 52,
+      "spanish": "me",
+      "english": "me",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 53,
+      "spanish": "te",
+      "english": "you (one person, object)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 54,
+      "spanish": "le",
+      "english": "you, him, her",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 55,
+      "spanish": "nos",
+      "english": "us (object)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 56,
+      "spanish": "les",
+      "english": "them",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 57,
+      "spanish": "amigo",
+      "english": "friend",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 58,
+      "spanish": "comida",
+      "english": "food",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 59,
+      "spanish": "otro",
+      "english": "other",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 60,
+      "spanish": "trabajo",
+      "english": "work (job)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 61,
+      "spanish": "por",
+      "english": "for, through",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 62,
+      "spanish": "para",
+      "english": "for, in order to",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 63,
+      "spanish": "ejemplo",
+      "english": "example",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 64,
+      "spanish": "de",
+      "english": "of",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 65,
+      "spanish": "en",
+      "english": "in, on",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 66,
+      "spanish": "con",
+      "english": "with",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 67,
+      "spanish": "dar",
+      "english": "to give",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 68,
+      "spanish": "país",
+      "english": "country",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 69,
+      "spanish": "hombre",
+      "english": "man",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 70,
+      "spanish": "mujer",
+      "english": "woman",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 71,
+      "spanish": "haber",
+      "english": "to have (done something)",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 72,
+      "spanish": "muy",
+      "english": "very",
+      "pos": "adjective",
+      "starter_sentences": []
+    },
+    {
+      "rank": 73,
+      "spanish": "mucho",
+      "english": "much",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 74,
+      "spanish": "grande",
+      "english": "large",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 75,
+      "spanish": "menos",
+      "english": "less",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 76,
+      "spanish": "poco",
+      "english": "little",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 77,
+      "spanish": "cosa",
+      "english": "thing",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 78,
+      "spanish": "si",
+      "english": "if",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 79,
+      "spanish": "nuestro",
+      "english": "our",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 80,
+      "spanish": "siempre",
+      "english": "always",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 81,
+      "spanish": "vida",
+      "english": "life",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 82,
+      "spanish": "después",
+      "english": "afterwards",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 83,
+      "spanish": "entonces",
+      "english": "then",
+      "pos": "connector",
+      "starter_sentences": []
+    },
+    {
+      "rank": 84,
+      "spanish": "poner",
+      "english": "to put, place",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 85,
+      "spanish": "deber",
+      "english": "should, must, to owe",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 86,
+      "spanish": "bien",
+      "english": "well (properly)",
+      "pos": "adjective",
+      "starter_sentences": []
+    },
+    {
+      "rank": 87,
+      "spanish": "entre",
+      "english": "between",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 88,
+      "spanish": "palabra",
+      "english": "word",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 89,
+      "spanish": "ahora",
+      "english": "now",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 90,
+      "spanish": "aprender",
+      "english": "to learn",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 91,
+      "spanish": "tu",
+      "english": "your",
+      "pos": "pronoun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 92,
+      "spanish": "creer",
+      "english": "to believe",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 93,
+      "spanish": "parecer",
+      "english": "is seeming to (to seem)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 94,
+      "spanish": "nada",
+      "english": "nothing",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 95,
+      "spanish": "todo",
+      "english": "all",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 96,
+      "spanish": "porque",
+      "english": "because",
+      "pos": "connector",
+      "starter_sentences": []
+    },
+    {
+      "rank": 97,
+      "spanish": "ayudar",
+      "english": "to help",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 98,
+      "spanish": "pedir",
+      "english": "to ask for, to request",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 99,
+      "spanish": "preguntar",
+      "english": "to ask (a question)",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 100,
+      "spanish": "qué",
+      "english": "what",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 101,
+      "spanish": "lo",
+      "english": "it, the, him",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 102,
+      "spanish": "su",
+      "english": "his, her, their",
+      "pos": "pronoun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 103,
+      "spanish": "aquí",
+      "english": "here",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 104,
+      "spanish": "ya",
+      "english": "already",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 105,
+      "spanish": "sin",
+      "english": "without",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 106,
+      "spanish": "vez",
+      "english": "time (an occasion)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 107,
+      "spanish": "hay",
+      "english": "there is, there are",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 108,
+      "spanish": "sobre",
+      "english": "on, about",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 109,
+      "spanish": "tú",
+      "english": "you (informal)",
+      "pos": "pronoun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 110,
+      "spanish": "alguno",
+      "english": "some, any (in questions)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 111,
+      "spanish": "mismo",
+      "english": "same",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 112,
+      "spanish": "así",
+      "english": "like that, so",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 113,
+      "spanish": "cómo",
+      "english": "how",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 114,
+      "spanish": "dos",
+      "english": "two",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 115,
+      "spanish": "sólo",
+      "english": "only (pre-2010 spelling)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 116,
+      "spanish": "primero",
+      "english": "first",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 117,
+      "spanish": "desde",
+      "english": "from",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 118,
+      "spanish": "ni",
+      "english": "nor",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 119,
+      "spanish": "gracias",
+      "english": "thanks",
+      "pos": "chunk",
+      "starter_sentences": []
+    },
+    {
+      "rank": 120,
+      "spanish": "bueno",
+      "english": "good",
+      "pos": "adjective",
+      "starter_sentences": []
+    },
+    {
+      "rank": 121,
+      "spanish": "uno",
+      "english": "one",
+      "pos": "article",
+      "starter_sentences": []
+    },
+    {
+      "rank": 122,
+      "spanish": "usted",
+      "english": "you (formal)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 123,
+      "spanish": "tanto",
+      "english": "so many, so much",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 124,
+      "spanish": "señor",
+      "english": "Mr.",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 125,
+      "spanish": "tan",
+      "english": "such, as, so",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 126,
+      "spanish": "quién",
+      "english": "who",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 127,
+      "spanish": "parte",
+      "english": "part",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 128,
+      "spanish": "quedar",
+      "english": "is remaining to (to be left)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 129,
+      "spanish": "por favor",
+      "english": "please",
+      "pos": "chunk",
+      "starter_sentences": []
+    },
+    {
+      "rank": 130,
+      "spanish": "dónde",
+      "english": "where? (asking)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 131,
+      "spanish": "nunca",
+      "english": "never",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 132,
+      "spanish": "llevar",
+      "english": "to lead",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 133,
+      "spanish": "dejar",
+      "english": "to leave behind, to let",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 134,
+      "spanish": "verdad",
+      "english": "truth",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 135,
+      "spanish": "seguir",
+      "english": "to follow",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 136,
+      "spanish": "nuevo",
+      "english": "new",
+      "pos": "adjective",
+      "starter_sentences": []
+    },
+    {
+      "rank": 137,
+      "spanish": "pues",
+      "english": "so, then",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 138,
+      "spanish": "llamar(se)",
+      "english": "to call (be called/name)",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 139,
+      "spanish": "mejor",
+      "english": "best",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 140,
+      "spanish": "pensar",
+      "english": "to think",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 141,
+      "spanish": "aquel",
+      "english": "that (over there)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 142,
+      "spanish": "momento",
+      "english": "moment",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 143,
+      "spanish": "dios",
+      "english": "god",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 144,
+      "spanish": "sino",
+      "english": "but, rather",
+      "pos": "connector",
+      "starter_sentences": []
+    },
+    {
+      "rank": 145,
+      "spanish": "salir",
+      "english": "to go out, to leave",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 146,
+      "spanish": "volver",
+      "english": "to return",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 147,
+      "spanish": "forma",
+      "english": "form",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 148,
+      "spanish": "antes",
+      "english": "before (in time)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 149,
+      "spanish": "aunque",
+      "english": "although",
+      "pos": "connector",
+      "starter_sentences": []
+    },
+    {
+      "rank": 150,
+      "spanish": "mundo",
+      "english": "world",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 151,
+      "spanish": "tres",
+      "english": "three",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 152,
+      "spanish": "tal",
+      "english": "such",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 153,
+      "spanish": "ahí",
+      "english": "there",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 154,
+      "spanish": "tomar",
+      "english": "to take, to drink",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 155,
+      "spanish": "cierto",
+      "english": "certain",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 156,
+      "spanish": "hacia",
+      "english": "to, towards",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 157,
+      "spanish": "caso",
+      "english": "case",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 158,
+      "spanish": "noche",
+      "english": "night",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 159,
+      "spanish": "sentir",
+      "english": "to feel",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 160,
+      "spanish": "luego",
+      "english": "then, later",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 161,
+      "spanish": "alguien",
+      "english": "someone",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 162,
+      "spanish": "tratar",
+      "english": "to treat, deal with",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 163,
+      "spanish": "persona",
+      "english": "person",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 164,
+      "spanish": "mayor",
+      "english": "higher",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 165,
+      "spanish": "último",
+      "english": "last",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 166,
+      "spanish": "solo",
+      "english": "single",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 167,
+      "spanish": "propio",
+      "english": "own",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 168,
+      "spanish": "nadie",
+      "english": "no one",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 169,
+      "spanish": "quien",
+      "english": "whoever",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 170,
+      "spanish": "nosotros",
+      "english": "we",
+      "pos": "pronoun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 171,
+      "spanish": "mirar",
+      "english": "to look",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 172,
+      "spanish": "padre",
+      "english": "father",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 173,
+      "spanish": "hora",
+      "english": "time, hour",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 174,
+      "spanish": "gente",
+      "english": "people",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 175,
+      "spanish": "ninguno",
+      "english": "none",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 176,
+      "spanish": "dinero",
+      "english": "money",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 177,
+      "spanish": "casi",
+      "english": "almost",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 178,
+      "spanish": "punto",
+      "english": "point",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 179,
+      "spanish": "hecho",
+      "english": "done (made)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 180,
+      "spanish": "durante",
+      "english": "during",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 181,
+      "spanish": "cualquier",
+      "english": "any (whichever)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 182,
+      "spanish": "mano",
+      "english": "hand",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 183,
+      "spanish": "manera",
+      "english": "way",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 184,
+      "spanish": "cual",
+      "english": "which",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 185,
+      "spanish": "mientras",
+      "english": "while",
+      "pos": "connector",
+      "starter_sentences": []
+    },
+    {
+      "rank": 186,
+      "spanish": "contar",
+      "english": "to count",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 187,
+      "spanish": "fin",
+      "english": "end",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 188,
+      "spanish": "tipo",
+      "english": "type",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 189,
+      "spanish": "claro",
+      "english": "clear",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 190,
+      "spanish": "además",
+      "english": "also, besides",
+      "pos": "connector",
+      "starter_sentences": []
+    },
+    {
+      "rank": 191,
+      "spanish": "empezar",
+      "english": "to start",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 192,
+      "spanish": "esperar",
+      "english": "to wait",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 193,
+      "spanish": "hoy",
+      "english": "today",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 194,
+      "spanish": "lado",
+      "english": "side",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 195,
+      "spanish": "hijo",
+      "english": "son",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 196,
+      "spanish": "allí",
+      "english": "there",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 197,
+      "spanish": "éste",
+      "english": "this one (pre-2010 spelling)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 198,
+      "spanish": "problema",
+      "english": "problem",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 199,
+      "spanish": "acuerdo",
+      "english": "agreement",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 200,
+      "spanish": "cuenta",
+      "english": "account",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 201,
+      "spanish": "medio",
+      "english": "half (middle)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 202,
+      "spanish": "contra",
+      "english": "against",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 203,
+      "spanish": "fuera",
+      "english": "out",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 204,
+      "spanish": "buscar",
+      "english": "to search",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 205,
+      "spanish": "dentro",
+      "english": "within",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 206,
+      "spanish": "largo",
+      "english": "long",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 207,
+      "spanish": "seguro",
+      "english": "safe, secure",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 208,
+      "spanish": "existir",
+      "english": "to exist",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 209,
+      "spanish": "niño",
+      "english": "child",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 210,
+      "spanish": "entrar",
+      "english": "to enter",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 211,
+      "spanish": "madre",
+      "english": "mother",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 212,
+      "spanish": "sin embargo",
+      "english": "however",
+      "pos": "connector",
+      "starter_sentences": []
+    },
+    {
+      "rank": 213,
+      "spanish": "único",
+      "english": "only one, unique",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 214,
+      "spanish": "trabajar",
+      "english": "to work",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 215,
+      "spanish": "pequeño",
+      "english": "small",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 216,
+      "spanish": "alto",
+      "english": "high",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 217,
+      "spanish": "cambio",
+      "english": "change",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 218,
+      "spanish": "escribir",
+      "english": "to write",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 219,
+      "spanish": "cuatro",
+      "english": "four",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 220,
+      "spanish": "perder",
+      "english": "to lose",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 221,
+      "spanish": "historia",
+      "english": "history",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 222,
+      "spanish": "espera",
+      "english": "wait",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 223,
+      "spanish": "idea",
+      "english": "idea",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 224,
+      "spanish": "agua",
+      "english": "water",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 225,
+      "spanish": "producir",
+      "english": "to produce",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 226,
+      "spanish": "ciudad",
+      "english": "city",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 227,
+      "spanish": "estado",
+      "english": "state",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 228,
+      "spanish": "modo",
+      "english": "mode",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 229,
+      "spanish": "nombre",
+      "english": "name",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 230,
+      "spanish": "ocurrir",
+      "english": "to occur",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 231,
+      "spanish": "familia",
+      "english": "family",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 232,
+      "spanish": "realidad",
+      "english": "reality",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 233,
+      "spanish": "entender",
+      "english": "to understand",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 234,
+      "spanish": "recibir",
+      "english": "to receive",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 235,
+      "spanish": "obra",
+      "english": "work (of art)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 236,
+      "spanish": "importante",
+      "english": "important",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 237,
+      "spanish": "conmigo",
+      "english": "with me",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 238,
+      "spanish": "mal",
+      "english": "wrong",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 239,
+      "spanish": "todavía",
+      "english": "still, yet",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 240,
+      "spanish": "razón",
+      "english": "reason",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 241,
+      "spanish": "cuanto",
+      "english": "as much as",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 242,
+      "spanish": "bajo",
+      "english": "low; under",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 243,
+      "spanish": "recordar",
+      "english": "to remember",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 244,
+      "spanish": "grupo",
+      "english": "group",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 245,
+      "spanish": "amor",
+      "english": "love",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 246,
+      "spanish": "mil",
+      "english": "thousand",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 247,
+      "spanish": "mío",
+      "english": "mine",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 248,
+      "spanish": "humano",
+      "english": "human",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 249,
+      "spanish": "terminar",
+      "english": "to finish, to end",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 250,
+      "spanish": "permitir",
+      "english": "to allow",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 251,
+      "spanish": "aparecer",
+      "english": "to appear",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 252,
+      "spanish": "conseguir",
+      "english": "to get",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 253,
+      "spanish": "tarde",
+      "english": "afternoon",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 254,
+      "spanish": "comenzar",
+      "english": "to start",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 255,
+      "spanish": "varios",
+      "english": "several",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 256,
+      "spanish": "posible",
+      "english": "possible",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 257,
+      "spanish": "aún",
+      "english": "still, yet",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 258,
+      "spanish": "servir",
+      "english": "to serve",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 259,
+      "spanish": "general",
+      "english": "general",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 260,
+      "spanish": "sacar",
+      "english": "to take out",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 261,
+      "spanish": "relación",
+      "english": "relationship",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 262,
+      "spanish": "cinco",
+      "english": "five",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 263,
+      "spanish": "cuerpo",
+      "english": "body",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 264,
+      "spanish": "contigo",
+      "english": "with you",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 265,
+      "spanish": "mantener",
+      "english": "to maintain",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 266,
+      "spanish": "ante",
+      "english": "faced with",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 267,
+      "spanish": "principio",
+      "english": "principle",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 268,
+      "spanish": "resultar",
+      "english": "to result",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 269,
+      "spanish": "igual",
+      "english": "equal",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 270,
+      "spanish": "demasiado",
+      "english": "too",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 271,
+      "spanish": "pueblo",
+      "english": "town",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 272,
+      "spanish": "segundo",
+      "english": "second",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 273,
+      "spanish": "leer",
+      "english": "to read",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 274,
+      "spanish": "caer",
+      "english": "to fall",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 275,
+      "spanish": "cambiar",
+      "english": "to change",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 276,
+      "spanish": "ojo",
+      "english": "eye",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 277,
+      "spanish": "adiós",
+      "english": "goodbye",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 278,
+      "spanish": "calle",
+      "english": "street",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 279,
+      "spanish": "presentar",
+      "english": "to present",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 280,
+      "spanish": "blanco",
+      "english": "white",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 281,
+      "spanish": "crear",
+      "english": "to create",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 282,
+      "spanish": "abrir",
+      "english": "to open",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 283,
+      "spanish": "libro",
+      "english": "book",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 284,
+      "spanish": "distinto",
+      "english": "different",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 285,
+      "spanish": "fuerza",
+      "english": "force",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 286,
+      "spanish": "luz",
+      "english": "light",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 287,
+      "spanish": "según",
+      "english": "according to",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 288,
+      "spanish": "santo",
+      "english": "saint",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 289,
+      "spanish": "frente",
+      "english": "front",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 290,
+      "spanish": "considerar",
+      "english": "to consider",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 291,
+      "spanish": "realmente",
+      "english": "really",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 292,
+      "spanish": "policía",
+      "english": "police",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 293,
+      "spanish": "oír",
+      "english": "to hear",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 294,
+      "spanish": "cuyo",
+      "english": "whose",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 295,
+      "spanish": "sentido",
+      "english": "sense",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 296,
+      "spanish": "acabar",
+      "english": "to have just done; to finish",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 297,
+      "spanish": "paso",
+      "english": "step",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 298,
+      "spanish": "situación",
+      "english": "situation",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 299,
+      "spanish": "serio",
+      "english": "serious (person)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 300,
+      "spanish": "cabeza",
+      "english": "head",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 301,
+      "spanish": "bastante",
+      "english": "quite",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 302,
+      "spanish": "hermano",
+      "english": "brother",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 303,
+      "spanish": "convertir",
+      "english": "to convert",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 304,
+      "spanish": "gracia",
+      "english": "grace",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 305,
+      "spanish": "siglo",
+      "english": "century",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 306,
+      "spanish": "pasado",
+      "english": "last, past",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 307,
+      "spanish": "malo",
+      "english": "bad",
+      "pos": "adjective",
+      "starter_sentences": []
+    },
+    {
+      "rank": 308,
+      "spanish": "tierra",
+      "english": "land",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 309,
+      "spanish": "papel",
+      "english": "paper",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 310,
+      "spanish": "cariño",
+      "english": "affection",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 311,
+      "spanish": "vale",
+      "english": "valid, voucher",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 312,
+      "spanish": "tampoco",
+      "english": "neither",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 313,
+      "spanish": "social",
+      "english": "social",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 314,
+      "spanish": "viejo",
+      "english": "old (aged)",
+      "pos": "adjective",
+      "starter_sentences": []
+    },
+    {
+      "rank": 315,
+      "spanish": "señora",
+      "english": "Mrs.",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 316,
+      "spanish": "tema",
+      "english": "topic",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 317,
+      "spanish": "político",
+      "english": "political",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 318,
+      "spanish": "Español",
+      "english": "Spanish",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 319,
+      "spanish": "muerto",
+      "english": "dead",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 320,
+      "spanish": "ganar",
+      "english": "to win",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 321,
+      "spanish": "formar",
+      "english": "to form",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 322,
+      "spanish": "clase",
+      "english": "class",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 323,
+      "spanish": "rápido",
+      "english": "fast",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 324,
+      "spanish": "traer",
+      "english": "to bring",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 325,
+      "spanish": "partir",
+      "english": "to start from, to divide",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 326,
+      "spanish": "morir",
+      "english": "to die",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 327,
+      "spanish": "incluso",
+      "english": "even",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 328,
+      "spanish": "suerte",
+      "english": "luck",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 329,
+      "spanish": "campo",
+      "english": "field, country",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 330,
+      "spanish": "cuidado",
+      "english": "care",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 331,
+      "spanish": "aceptar",
+      "english": "to accept",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 332,
+      "spanish": "quizás",
+      "english": "perhaps",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 333,
+      "spanish": "realizar",
+      "english": "to perform",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 334,
+      "spanish": "ciento",
+      "english": "hundred",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 335,
+      "spanish": "miedo",
+      "english": "fear",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 336,
+      "spanish": "orden",
+      "english": "order",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 337,
+      "spanish": "puerta",
+      "english": "door",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 338,
+      "spanish": "pronto",
+      "english": "soon",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 339,
+      "spanish": "suponer",
+      "english": "to suppose",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 340,
+      "spanish": "comprender",
+      "english": "to understand",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 341,
+      "spanish": "final",
+      "english": "final",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 342,
+      "spanish": "interés",
+      "english": "interest",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 343,
+      "spanish": "siguiente",
+      "english": "following",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 344,
+      "spanish": "vista",
+      "english": "view",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 345,
+      "spanish": "lograr",
+      "english": "to achieve",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 346,
+      "spanish": "demás",
+      "english": "other, the rest",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 347,
+      "spanish": "os",
+      "english": "you (several people, object)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 348,
+      "spanish": "chico",
+      "english": "boy",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 349,
+      "spanish": "difícil",
+      "english": "difficult",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 350,
+      "spanish": "cuánto",
+      "english": "how much",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 351,
+      "spanish": "número",
+      "english": "number",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 352,
+      "spanish": "explicar",
+      "english": "to explain",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 353,
+      "spanish": "venga",
+      "english": "come",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 354,
+      "spanish": "negro",
+      "english": "black",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 355,
+      "spanish": "camino",
+      "english": "road",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 356,
+      "spanish": "fondo",
+      "english": "background",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 357,
+      "spanish": "voz",
+      "english": "voice",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 358,
+      "spanish": "estudio",
+      "english": "study",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 359,
+      "spanish": "necesario",
+      "english": "necessary",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 360,
+      "spanish": "allá",
+      "english": "there",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 361,
+      "spanish": "tocar",
+      "english": "to touch",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 362,
+      "spanish": "valor",
+      "english": "value",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 363,
+      "spanish": "reconocer",
+      "english": "to recognize",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 364,
+      "spanish": "estudiar",
+      "english": "to study",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 365,
+      "spanish": "alcanzar",
+      "english": "to reach",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 366,
+      "spanish": "nacer",
+      "english": "to be born",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 367,
+      "spanish": "dirigir",
+      "english": "to direct",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 368,
+      "spanish": "correr",
+      "english": "to run",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 369,
+      "spanish": "feliz",
+      "english": "happy",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 370,
+      "spanish": "medida",
+      "english": "measure",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 371,
+      "spanish": "menor",
+      "english": "lesser, younger",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 372,
+      "spanish": "guerra",
+      "english": "war",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 373,
+      "spanish": "solamente",
+      "english": "only",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 374,
+      "spanish": "esposa",
+      "english": "wife",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 375,
+      "spanish": "utilizar",
+      "english": "to use",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 376,
+      "spanish": "adelante",
+      "english": "forward",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 377,
+      "spanish": "centro",
+      "english": "center",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 378,
+      "spanish": "cuál",
+      "english": "which one",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 379,
+      "spanish": "necesidad",
+      "english": "need",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 380,
+      "spanish": "condición",
+      "english": "condition",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 381,
+      "spanish": "pagar",
+      "english": "to pay",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 382,
+      "spanish": "ello",
+      "english": "it",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 383,
+      "spanish": "falta",
+      "english": "lack",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 384,
+      "spanish": "muerte",
+      "english": "death",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 385,
+      "spanish": "diez",
+      "english": "ten",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 386,
+      "spanish": "través",
+      "english": "through, across",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 387,
+      "spanish": "antiguo",
+      "english": "ancient, former",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 388,
+      "spanish": "supuesto",
+      "english": "supposed",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 389,
+      "spanish": "edad",
+      "english": "age",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 390,
+      "spanish": "jugar",
+      "english": "to play",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 391,
+      "spanish": "corazón",
+      "english": "heart",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 392,
+      "spanish": "cara",
+      "english": "face",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 393,
+      "spanish": "jefe",
+      "english": "boss, chief",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 394,
+      "spanish": "época",
+      "english": "era, time",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 395,
+      "spanish": "color",
+      "english": "color",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 396,
+      "spanish": "escuchar",
+      "english": "to listen",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 397,
+      "spanish": "ayuda",
+      "english": "help",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 398,
+      "spanish": "experiencia",
+      "english": "experience",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 399,
+      "spanish": "movimiento",
+      "english": "movement",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 400,
+      "spanish": "cumplir",
+      "english": "to fulfill",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 401,
+      "spanish": "especial",
+      "english": "special",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 402,
+      "spanish": "diferente",
+      "english": "different",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 403,
+      "spanish": "pesar",
+      "english": "to weigh",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 404,
+      "spanish": "posibilidad",
+      "english": "possibility",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 405,
+      "spanish": "ofrecer",
+      "english": "to offer",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 406,
+      "spanish": "arriba",
+      "english": "up",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 407,
+      "spanish": "descubrir",
+      "english": "to discover",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 408,
+      "spanish": "hija",
+      "english": "daughter",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 409,
+      "spanish": "anterior",
+      "english": "previous",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 410,
+      "spanish": "juego",
+      "english": "game",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 411,
+      "spanish": "levantar(se)",
+      "english": "to lift (to get up)",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 412,
+      "spanish": "pobre",
+      "english": "poor",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 413,
+      "spanish": "aire",
+      "english": "air",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 414,
+      "spanish": "seis",
+      "english": "six",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 415,
+      "spanish": "intentar",
+      "english": "to try",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 416,
+      "spanish": "junto",
+      "english": "together",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 417,
+      "spanish": "resultado",
+      "english": "result",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 418,
+      "spanish": "usar",
+      "english": "to use",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 419,
+      "spanish": "decidir",
+      "english": "to decide",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 420,
+      "spanish": "repetir",
+      "english": "to repeat",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 421,
+      "spanish": "olvidar",
+      "english": "to forget",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 422,
+      "spanish": "ley",
+      "english": "law",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 423,
+      "spanish": "aspecto",
+      "english": "appearance",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 424,
+      "spanish": "pie",
+      "english": "foot",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 425,
+      "spanish": "valer",
+      "english": "to be worth",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 426,
+      "spanish": "especie",
+      "english": "species",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 427,
+      "spanish": "comer",
+      "english": "to eat",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 428,
+      "spanish": "servicio",
+      "english": "service",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 429,
+      "spanish": "cerca",
+      "english": "close",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 430,
+      "spanish": "mostrar",
+      "english": "to show",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 431,
+      "spanish": "actividad",
+      "english": "activity",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 432,
+      "spanish": "tercero",
+      "english": "third",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 433,
+      "spanish": "tío",
+      "english": "uncle",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 434,
+      "spanish": "ocupar",
+      "english": "to occupy",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 435,
+      "spanish": "cuestión",
+      "english": "matter, issue",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 436,
+      "spanish": "duda",
+      "english": "doubt",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 437,
+      "spanish": "siquiera",
+      "english": "at least",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 438,
+      "spanish": "diferencia",
+      "english": "difference",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 439,
+      "spanish": "mover",
+      "english": "to move",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 440,
+      "spanish": "continuar",
+      "english": "to continue",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 441,
+      "spanish": "cantidad",
+      "english": "amount",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 442,
+      "spanish": "acción",
+      "english": "action",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 443,
+      "spanish": "suceder",
+      "english": "to happen",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 444,
+      "spanish": "fijar",
+      "english": "to set",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 445,
+      "spanish": "sociedad",
+      "english": "society",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 446,
+      "spanish": "referir",
+      "english": "to refer",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 447,
+      "spanish": "acercar",
+      "english": "to bring closer",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 448,
+      "spanish": "capaz",
+      "english": "able",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 449,
+      "spanish": "libre",
+      "english": "free",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 450,
+      "spanish": "natural",
+      "english": "natural",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 451,
+      "spanish": "dedicar",
+      "english": "to devote",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 452,
+      "spanish": "peso",
+      "english": "weight",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 453,
+      "spanish": "efecto",
+      "english": "effect",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 454,
+      "spanish": "objeto",
+      "english": "object",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 455,
+      "spanish": "doctor",
+      "english": "doctor",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 456,
+      "spanish": "verdadero",
+      "english": "true",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 457,
+      "spanish": "suficiente",
+      "english": "enough",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 458,
+      "spanish": "joven",
+      "english": "young",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 459,
+      "spanish": "partido",
+      "english": "political party, match",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 460,
+      "spanish": "económico",
+      "english": "economic",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 461,
+      "spanish": "abajo",
+      "english": "below, downstairs",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 462,
+      "spanish": "derecho",
+      "english": "right",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 463,
+      "spanish": "primer",
+      "english": "first (before a noun)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 464,
+      "spanish": "importancia",
+      "english": "importance",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 465,
+      "spanish": "genial",
+      "english": "great",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 466,
+      "spanish": "sistema",
+      "english": "system",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 467,
+      "spanish": "justo",
+      "english": "just",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 468,
+      "spanish": "viaje",
+      "english": "trip",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 469,
+      "spanish": "suelo",
+      "english": "soil",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 470,
+      "spanish": "respecto",
+      "english": "respect, in regards to",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 471,
+      "spanish": "conocimiento",
+      "english": "knowledge",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 472,
+      "spanish": "libertad",
+      "english": "freedom",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 473,
+      "spanish": "encima",
+      "english": "above",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 474,
+      "spanish": "comprar",
+      "english": "to buy",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 475,
+      "spanish": "común",
+      "english": "common",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 476,
+      "spanish": "abierto",
+      "english": "open",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 477,
+      "spanish": "próximo",
+      "english": "next",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 478,
+      "spanish": "fuerte",
+      "english": "strong",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 479,
+      "spanish": "atención",
+      "english": "attention",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 480,
+      "spanish": "subir",
+      "english": "to rise",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 481,
+      "spanish": "esfuerzo",
+      "english": "effort",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 482,
+      "spanish": "evitar",
+      "english": "to avoid",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 483,
+      "spanish": "resto",
+      "english": "rest",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 484,
+      "spanish": "interesar",
+      "english": "is interesting to (to interest)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 485,
+      "spanish": "atrás",
+      "english": "back, backwards",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 486,
+      "spanish": "zona",
+      "english": "area",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 487,
+      "spanish": "proceso",
+      "english": "process",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 488,
+      "spanish": "vivo",
+      "english": "alive",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 489,
+      "spanish": "cerrar",
+      "english": "to close, shut",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 490,
+      "spanish": "vino",
+      "english": "wine",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 491,
+      "spanish": "echar",
+      "english": "to throw, cast",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 492,
+      "spanish": "responder",
+      "english": "to reply",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 493,
+      "spanish": "sufrir",
+      "english": "to suffer",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 494,
+      "spanish": "completo",
+      "english": "complete",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 495,
+      "spanish": "minuto",
+      "english": "minute",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 496,
+      "spanish": "escuela",
+      "english": "school",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 497,
+      "spanish": "contrario",
+      "english": "contrary",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 498,
+      "spanish": "mesa",
+      "english": "table (furniture)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 499,
+      "spanish": "real",
+      "english": "real",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 500,
+      "spanish": "ocasión",
+      "english": "occasion",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 501,
+      "spanish": "sangre",
+      "english": "blood",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 502,
+      "spanish": "importar",
+      "english": "is important to (to matter)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 503,
+      "spanish": "público",
+      "english": "public",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 504,
+      "spanish": "coche",
+      "english": "car",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 505,
+      "spanish": "obtener",
+      "english": "to obtain",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 506,
+      "spanish": "programa",
+      "english": "program",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 507,
+      "spanish": "lejos",
+      "english": "far",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 508,
+      "spanish": "siete",
+      "english": "seven",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 509,
+      "spanish": "enorme",
+      "english": "huge",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 510,
+      "spanish": "respuesta",
+      "english": "response",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 511,
+      "spanish": "línea",
+      "english": "line",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 512,
+      "spanish": "espacio",
+      "english": "space",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 513,
+      "spanish": "nivel",
+      "english": "level",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 514,
+      "spanish": "paz",
+      "english": "peace",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 515,
+      "spanish": "gobierno",
+      "english": "government",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 516,
+      "spanish": "cabo",
+      "english": "end, cape",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 517,
+      "spanish": "vuelta",
+      "english": "return",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 518,
+      "spanish": "observar",
+      "english": "to observe",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 519,
+      "spanish": "indicar",
+      "english": "to indicate",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 520,
+      "spanish": "pregunta",
+      "english": "question",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 521,
+      "spanish": "imagen",
+      "english": "image",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 522,
+      "spanish": "carrera",
+      "english": "career",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 523,
+      "spanish": "culpa",
+      "english": "fault",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 524,
+      "spanish": "imaginar",
+      "english": "to imagine",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 525,
+      "spanish": "soler",
+      "english": "to be in the habit of",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 526,
+      "spanish": "ambos",
+      "english": "both",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 527,
+      "spanish": "acompañar",
+      "english": "to accompany",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 528,
+      "spanish": "profundo",
+      "english": "deep",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 529,
+      "spanish": "detener",
+      "english": "to stop",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 530,
+      "spanish": "desarrollar",
+      "english": "to develop",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 531,
+      "spanish": "ocho",
+      "english": "eight",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 532,
+      "spanish": "fácil",
+      "english": "easy",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 533,
+      "spanish": "señalar",
+      "english": "to signal",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 534,
+      "spanish": "elegir",
+      "english": "to choose",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 535,
+      "spanish": "figura",
+      "english": "figure",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 536,
+      "spanish": "principal",
+      "english": "main",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 537,
+      "spanish": "dormir",
+      "english": "to sleep",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 538,
+      "spanish": "animal",
+      "english": "animal",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 539,
+      "spanish": "base",
+      "english": "base",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 540,
+      "spanish": "preparar",
+      "english": "to prepare",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 541,
+      "spanish": "proponer",
+      "english": "to propose",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 542,
+      "spanish": "demostrar",
+      "english": "to demonstrate, prove",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 543,
+      "spanish": "fiesta",
+      "english": "party, celebration",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 544,
+      "spanish": "significar",
+      "english": "to mean",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 545,
+      "spanish": "posición",
+      "english": "position",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 546,
+      "spanish": "cama",
+      "english": "bed",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 547,
+      "spanish": "motivo",
+      "english": "motive",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 548,
+      "spanish": "prueba",
+      "english": "test",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 549,
+      "spanish": "política",
+      "english": "policy",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 550,
+      "spanish": "nacional",
+      "english": "national",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 551,
+      "spanish": "lleno",
+      "english": "full (filled up)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 552,
+      "spanish": "teléfono",
+      "english": "phone",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 553,
+      "spanish": "reunir",
+      "english": "to gather",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 554,
+      "spanish": "faltar",
+      "english": "is missing to (to lack)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 555,
+      "spanish": "equipo",
+      "english": "team",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 556,
+      "spanish": "dato",
+      "english": "datum",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 557,
+      "spanish": "desear",
+      "english": "to wish",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 558,
+      "spanish": "empresa",
+      "english": "company, firm",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 559,
+      "spanish": "asunto",
+      "english": "issue",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 560,
+      "spanish": "presencia",
+      "english": "presence",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 561,
+      "spanish": "suyo",
+      "english": "his, hers, theirs",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 562,
+      "spanish": "cultura",
+      "english": "culture",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 563,
+      "spanish": "serie",
+      "english": "series",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 564,
+      "spanish": "millón",
+      "english": "million",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 565,
+      "spanish": "enseñar",
+      "english": "to teach",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 566,
+      "spanish": "construir",
+      "english": "to build",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 567,
+      "spanish": "oportunidad",
+      "english": "opportunity",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 568,
+      "spanish": "vender",
+      "english": "to sell",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 569,
+      "spanish": "matar",
+      "english": "to kill",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 570,
+      "spanish": "representar",
+      "english": "to represent",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 571,
+      "spanish": "desaparecer",
+      "english": "to disappear",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 572,
+      "spanish": "mandar",
+      "english": "to send, to order",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 573,
+      "spanish": "carácter",
+      "english": "character (nature)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 574,
+      "spanish": "adónde",
+      "english": "where to? (asking)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 575,
+      "spanish": "mayoría",
+      "english": "most",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 576,
+      "spanish": "rojo",
+      "english": "red",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 577,
+      "spanish": "tras",
+      "english": "after, behind (formal)",
+      "pos": "preposition",
+      "starter_sentences": []
+    },
+    {
+      "rank": 578,
+      "spanish": "superior",
+      "english": "top",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 579,
+      "spanish": "andar",
+      "english": "to walk",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 580,
+      "spanish": "corto",
+      "english": "short",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 581,
+      "spanish": "autor",
+      "english": "author",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 582,
+      "spanish": "cuarto",
+      "english": "fourth",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 583,
+      "spanish": "cielo",
+      "english": "sky",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 584,
+      "spanish": "conocido",
+      "english": "known",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 585,
+      "spanish": "preferir",
+      "english": "to prefer",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 586,
+      "spanish": "recuerdo",
+      "english": "memory (a recollection)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 587,
+      "spanish": "asegurar",
+      "english": "to ensure",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 588,
+      "spanish": "perdón",
+      "english": "forgiveness",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 589,
+      "spanish": "función",
+      "english": "function",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 590,
+      "spanish": "causa",
+      "english": "cause",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 591,
+      "spanish": "grave",
+      "english": "severe",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 592,
+      "spanish": "decisión",
+      "english": "decision",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 593,
+      "spanish": "música",
+      "english": "music",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 594,
+      "spanish": "extraño",
+      "english": "weird (foreign)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 595,
+      "spanish": "crecer",
+      "english": "to grow",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 596,
+      "spanish": "surgir",
+      "english": "to emerge",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 597,
+      "spanish": "película",
+      "english": "movie",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 598,
+      "spanish": "expresión",
+      "english": "expression",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 599,
+      "spanish": "marido",
+      "english": "husband",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 600,
+      "spanish": "alrededor",
+      "english": "around",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 601,
+      "spanish": "perro",
+      "english": "dog",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 602,
+      "spanish": "entregar",
+      "english": "to deliver",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 603,
+      "spanish": "río",
+      "english": "river",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 604,
+      "spanish": "exactamente",
+      "english": "exactly",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 605,
+      "spanish": "seguridad",
+      "english": "security",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 606,
+      "spanish": "rey",
+      "english": "king",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 607,
+      "spanish": "término",
+      "english": "term",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 608,
+      "spanish": "colocar",
+      "english": "to place",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 609,
+      "spanish": "metro",
+      "english": "metro",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 610,
+      "spanish": "médico",
+      "english": "doctor",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 611,
+      "spanish": "habitación",
+      "english": "room (bedroom)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 612,
+      "spanish": "establecer",
+      "english": "to establish",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 613,
+      "spanish": "guardar",
+      "english": "to keep, to store",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 614,
+      "spanish": "arte",
+      "english": "art",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 615,
+      "spanish": "par",
+      "english": "pair",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 616,
+      "spanish": "iniciar",
+      "english": "to start",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 617,
+      "spanish": "fuego",
+      "english": "fire",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 618,
+      "spanish": "bajar",
+      "english": "to go down, to lower",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 619,
+      "spanish": "consecuencia",
+      "english": "consequence",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 620,
+      "spanish": "notar",
+      "english": "to note",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 621,
+      "spanish": "acto",
+      "english": "act",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 622,
+      "spanish": "meter",
+      "english": "to put inside",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 623,
+      "spanish": "absoluto",
+      "english": "absolute",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 624,
+      "spanish": "pena",
+      "english": "penalty",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 625,
+      "spanish": "actuar",
+      "english": "to act",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 626,
+      "spanish": "altura",
+      "english": "height",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 627,
+      "spanish": "deseo",
+      "english": "desire",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 628,
+      "spanish": "afuera",
+      "english": "out, outside",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 629,
+      "spanish": "precisamente",
+      "english": "precisely",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 630,
+      "spanish": "veinte",
+      "english": "twenty",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 631,
+      "spanish": "sueño",
+      "english": "dream",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 632,
+      "spanish": "pretender",
+      "english": "to intend, to claim",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 633,
+      "spanish": "tarea",
+      "english": "task",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 634,
+      "spanish": "café",
+      "english": "coffee",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 635,
+      "spanish": "carta",
+      "english": "letter (you send)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 636,
+      "spanish": "apenas",
+      "english": "barely, just",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 637,
+      "spanish": "propiedad",
+      "english": "property",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 638,
+      "spanish": "producto",
+      "english": "product",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 639,
+      "spanish": "personal",
+      "english": "personal",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 640,
+      "spanish": "simplemente",
+      "english": "simply",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 641,
+      "spanish": "imposible",
+      "english": "impossible",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 642,
+      "spanish": "gusto",
+      "english": "taste",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 643,
+      "spanish": "acordar",
+      "english": "to agree",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 644,
+      "spanish": "sitio",
+      "english": "site",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 645,
+      "spanish": "lengua",
+      "english": "language, tongue",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 646,
+      "spanish": "cortar",
+      "english": "to cut",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 647,
+      "spanish": "plan",
+      "english": "plan",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 648,
+      "spanish": "bebé",
+      "english": "baby",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 649,
+      "spanish": "corresponder",
+      "english": "to correspond",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 650,
+      "spanish": "romper",
+      "english": "to break",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 651,
+      "spanish": "jamás",
+      "english": "never",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 652,
+      "spanish": "adquirir",
+      "english": "to acquire",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 653,
+      "spanish": "arma",
+      "english": "weapon",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 654,
+      "spanish": "proyecto",
+      "english": "project",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 655,
+      "spanish": "memoria",
+      "english": "memory (the faculty)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 656,
+      "spanish": "origen",
+      "english": "origin",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 657,
+      "spanish": "elemento",
+      "english": "element",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 658,
+      "spanish": "perdido",
+      "english": "lost",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 659,
+      "spanish": "inglés",
+      "english": "English",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 660,
+      "spanish": "mercado",
+      "english": "market",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 661,
+      "spanish": "curso",
+      "english": "course",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 662,
+      "spanish": "lanzar",
+      "english": "to launch",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 663,
+      "spanish": "dado",
+      "english": "given",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 664,
+      "spanish": "aprovechar",
+      "english": "to take advantage of",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 665,
+      "spanish": "interior",
+      "english": "interior",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 666,
+      "spanish": "duro",
+      "english": "hard",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 667,
+      "spanish": "apoyar",
+      "english": "to support",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 668,
+      "spanish": "peor",
+      "english": "worse",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 669,
+      "spanish": "negar",
+      "english": "to deny",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 670,
+      "spanish": "avanzar",
+      "english": "to advance",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 671,
+      "spanish": "uso",
+      "english": "usage",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 672,
+      "spanish": "brazo",
+      "english": "arm",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 673,
+      "spanish": "profesor",
+      "english": "teacher, professor",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 674,
+      "spanish": "resolver",
+      "english": "to resolve",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 675,
+      "spanish": "futuro",
+      "english": "future",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 676,
+      "spanish": "mitad",
+      "english": "half",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 677,
+      "spanish": "ropa",
+      "english": "clothing",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 678,
+      "spanish": "costar",
+      "english": "is costly to (to cost)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 679,
+      "spanish": "rico",
+      "english": "rich",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 680,
+      "spanish": "total",
+      "english": "total",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 681,
+      "spanish": "exigir",
+      "english": "to require",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 682,
+      "spanish": "opinión",
+      "english": "opinion",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 683,
+      "spanish": "aumentar",
+      "english": "to increase",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 684,
+      "spanish": "recoger",
+      "english": "to collect",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 685,
+      "spanish": "boca",
+      "english": "mouth",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 686,
+      "spanish": "dirección",
+      "english": "address",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 687,
+      "spanish": "puro",
+      "english": "pure",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 688,
+      "spanish": "presidente",
+      "english": "president",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 689,
+      "spanish": "abandonar",
+      "english": "to abandon",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 690,
+      "spanish": "pieza",
+      "english": "piece",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 691,
+      "spanish": "anoche",
+      "english": "last night",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 692,
+      "spanish": "profesional",
+      "english": "professional",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 693,
+      "spanish": "imponer",
+      "english": "to impose",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 694,
+      "spanish": "acerca",
+      "english": "concerning",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 695,
+      "spanish": "obligar",
+      "english": "to force",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 696,
+      "spanish": "físico",
+      "english": "physical",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 697,
+      "spanish": "actitud",
+      "english": "attitude",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 698,
+      "spanish": "mar",
+      "english": "sea",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 699,
+      "spanish": "entrada",
+      "english": "entry",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 700,
+      "spanish": "contacto",
+      "english": "contact",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 701,
+      "spanish": "aplicar",
+      "english": "to apply",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 702,
+      "spanish": "correcto",
+      "english": "correct",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 703,
+      "spanish": "capital",
+      "english": "capital",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 704,
+      "spanish": "título",
+      "english": "title",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 705,
+      "spanish": "detrás",
+      "english": "behind",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 706,
+      "spanish": "puesto",
+      "english": "post",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 707,
+      "spanish": "material",
+      "english": "material",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 708,
+      "spanish": "golpe",
+      "english": "blow",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 709,
+      "spanish": "disponer",
+      "english": "to dispose",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 710,
+      "spanish": "comunicación",
+      "english": "communication",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 711,
+      "spanish": "expresar",
+      "english": "to express",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 712,
+      "spanish": "disculpe",
+      "english": "sorry",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 713,
+      "spanish": "simple",
+      "english": "simple",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 714,
+      "spanish": "totalmente",
+      "english": "completely",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 715,
+      "spanish": "provocar",
+      "english": "to provoke",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 716,
+      "spanish": "normal",
+      "english": "normal",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 717,
+      "spanish": "defender",
+      "english": "to defend",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 718,
+      "spanish": "enfermedad",
+      "english": "disease",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 719,
+      "spanish": "materia",
+      "english": "matter",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 720,
+      "spanish": "quitar",
+      "english": "to take away",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 721,
+      "spanish": "conservar",
+      "english": "to conserve",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 722,
+      "spanish": "moderno",
+      "english": "modern",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 723,
+      "spanish": "hospital",
+      "english": "hospital",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 724,
+      "spanish": "depender",
+      "english": "to depend",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 725,
+      "spanish": "naturaleza",
+      "english": "nature",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 726,
+      "spanish": "capacidad",
+      "english": "capacity",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 727,
+      "spanish": "actual",
+      "english": "current, present-day",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 728,
+      "spanish": "marcar",
+      "english": "to mark",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 729,
+      "spanish": "distancia",
+      "english": "distance",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 730,
+      "spanish": "pleno",
+      "english": "full, in the middle of",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 731,
+      "spanish": "perfecto",
+      "english": "perfect",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 732,
+      "spanish": "cerrado",
+      "english": "closed",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 733,
+      "spanish": "compartir",
+      "english": "to share",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 734,
+      "spanish": "tranquilo",
+      "english": "quiet",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 735,
+      "spanish": "información",
+      "english": "information",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 736,
+      "spanish": "ambiente",
+      "english": "environment",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 737,
+      "spanish": "especialmente",
+      "english": "especially",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 738,
+      "spanish": "desarrollo",
+      "english": "development",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 739,
+      "spanish": "sol",
+      "english": "sun",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 740,
+      "spanish": "consistir",
+      "english": "to consist",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 741,
+      "spanish": "probablemente",
+      "english": "probably",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 742,
+      "spanish": "constituir",
+      "english": "to constitute",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 743,
+      "spanish": "ayer",
+      "english": "yesterday",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 744,
+      "spanish": "dispuesto",
+      "english": "willing (available)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 745,
+      "spanish": "cubrir",
+      "english": "to cover",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 746,
+      "spanish": "funcionar",
+      "english": "to function",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 747,
+      "spanish": "compañero",
+      "english": "partner",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 748,
+      "spanish": "bonito",
+      "english": "nice",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 749,
+      "spanish": "salida",
+      "english": "exit",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 750,
+      "spanish": "caber",
+      "english": "to fit",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 751,
+      "spanish": "conciencia",
+      "english": "awareness",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 752,
+      "spanish": "atender",
+      "english": "to meet",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 753,
+      "spanish": "enfermo",
+      "english": "sick",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 754,
+      "spanish": "increíble",
+      "english": "incredible",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 755,
+      "spanish": "insistir",
+      "english": "to insist",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 756,
+      "spanish": "costumbre",
+      "english": "custom",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 757,
+      "spanish": "tonto",
+      "english": "silly",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 758,
+      "spanish": "noticia",
+      "english": "news",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 759,
+      "spanish": "circunstancia",
+      "english": "circumstance",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 760,
+      "spanish": "doler",
+      "english": "is painful to (to hurt)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 761,
+      "spanish": "privado",
+      "english": "private",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 762,
+      "spanish": "estilo",
+      "english": "style",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 763,
+      "spanish": "precio",
+      "english": "price",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 764,
+      "spanish": "popular",
+      "english": "popular",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 765,
+      "spanish": "sentar",
+      "english": "to sit",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 766,
+      "spanish": "planta",
+      "english": "plant",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 767,
+      "spanish": "ése",
+      "english": "that one (pre-2010 spelling)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 768,
+      "spanish": "personaje",
+      "english": "character (in a story)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 769,
+      "spanish": "famoso",
+      "english": "famous",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 770,
+      "spanish": "hambre",
+      "english": "hunger",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 771,
+      "spanish": "éxito",
+      "english": "success",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 772,
+      "spanish": "merecer",
+      "english": "to merit",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 773,
+      "spanish": "edificio",
+      "english": "building",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 774,
+      "spanish": "autoridad",
+      "english": "authority",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 775,
+      "spanish": "piedra",
+      "english": "stone",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 776,
+      "spanish": "incluir",
+      "english": "to include",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 777,
+      "spanish": "barco",
+      "english": "boat",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 778,
+      "spanish": "conjunto",
+      "english": "set",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 779,
+      "spanish": "hotel",
+      "english": "hotel",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 780,
+      "spanish": "treinta",
+      "english": "thirty",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 781,
+      "spanish": "inmediato",
+      "english": "immediate",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 782,
+      "spanish": "cruzar",
+      "english": "to cross",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 783,
+      "spanish": "tuyo",
+      "english": "yours",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 784,
+      "spanish": "tender",
+      "english": "to tend",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 785,
+      "spanish": "finalmente",
+      "english": "finally",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 786,
+      "spanish": "anunciar",
+      "english": "to advertise",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 787,
+      "spanish": "baño",
+      "english": "bath",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 788,
+      "spanish": "espíritu",
+      "english": "spirit",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 789,
+      "spanish": "miembro",
+      "english": "member",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 790,
+      "spanish": "directo",
+      "english": "direct",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 791,
+      "spanish": "placer",
+      "english": "pleasure",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 792,
+      "spanish": "despertar",
+      "english": "to wake",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 793,
+      "spanish": "recurso",
+      "english": "resource",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 794,
+      "spanish": "pared",
+      "english": "wall",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 795,
+      "spanish": "error",
+      "english": "error",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 796,
+      "spanish": "preciso",
+      "english": "accurate",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 797,
+      "spanish": "diverso",
+      "english": "miscellaneous",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 798,
+      "spanish": "dificultad",
+      "english": "difficulty",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 799,
+      "spanish": "comentar",
+      "english": "to comment",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 800,
+      "spanish": "publicar",
+      "english": "to publish",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 801,
+      "spanish": "familiar",
+      "english": "relating to family, a relative",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 802,
+      "spanish": "voluntad",
+      "english": "will",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 803,
+      "spanish": "reunión",
+      "english": "meeting",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 804,
+      "spanish": "modelo",
+      "english": "model",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 805,
+      "spanish": "secreto",
+      "english": "secret",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 806,
+      "spanish": "cargar",
+      "english": "to load",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 807,
+      "spanish": "fecha",
+      "english": "date",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 808,
+      "spanish": "participar",
+      "english": "to participate",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 809,
+      "spanish": "tren",
+      "english": "train",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 810,
+      "spanish": "impedir",
+      "english": "to prevent",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 811,
+      "spanish": "propósito",
+      "english": "purpose",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 812,
+      "spanish": "salvar",
+      "english": "to rescue",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 813,
+      "spanish": "prisa",
+      "english": "hurry",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 814,
+      "spanish": "grado",
+      "english": "degree",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 815,
+      "spanish": "escapar",
+      "english": "to escape",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 816,
+      "spanish": "negocio",
+      "english": "deal",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 817,
+      "spanish": "lucha",
+      "english": "fight",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 818,
+      "spanish": "tirar",
+      "english": "to throw",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 819,
+      "spanish": "entero",
+      "english": "whole",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 820,
+      "spanish": "interesante",
+      "english": "interesting",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 821,
+      "spanish": "amplio",
+      "english": "wide",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 822,
+      "spanish": "silencio",
+      "english": "silence",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 823,
+      "spanish": "contestar",
+      "english": "to answer",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 824,
+      "spanish": "periódico",
+      "english": "newspaper",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 825,
+      "spanish": "preocupar",
+      "english": "is worrying to (to worry)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 826,
+      "spanish": "maestro",
+      "english": "schoolteacher, master",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 827,
+      "spanish": "prestar",
+      "english": "to lend",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 828,
+      "spanish": "calidad",
+      "english": "quality",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 829,
+      "spanish": "sal",
+      "english": "salt",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 830,
+      "spanish": "exponer",
+      "english": "to exhibit",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 831,
+      "spanish": "control",
+      "english": "control",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 832,
+      "spanish": "civil",
+      "english": "civil",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 833,
+      "spanish": "raro",
+      "english": "weird (rare)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 834,
+      "spanish": "ciencia",
+      "english": "science",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 835,
+      "spanish": "tamaño",
+      "english": "size",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 836,
+      "spanish": "cuadro",
+      "english": "chart, painting",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 837,
+      "spanish": "caballo",
+      "english": "horse",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 838,
+      "spanish": "responsabilidad",
+      "english": "responsibility",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 839,
+      "spanish": "cincuenta",
+      "english": "fifty",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 840,
+      "spanish": "interno",
+      "english": "internal",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 841,
+      "spanish": "detalle",
+      "english": "detail",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 842,
+      "spanish": "marcha",
+      "english": "march",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 843,
+      "spanish": "nueve",
+      "english": "nine",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 844,
+      "spanish": "carne",
+      "english": "meat",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 845,
+      "spanish": "avión",
+      "english": "plane",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 846,
+      "spanish": "pelo",
+      "english": "hair",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 847,
+      "spanish": "pensamiento",
+      "english": "thought",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 848,
+      "spanish": "viajar",
+      "english": "to travel",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 849,
+      "spanish": "cargo",
+      "english": "charge",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 850,
+      "spanish": "separar",
+      "english": "to separate",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 851,
+      "spanish": "construcción",
+      "english": "construction",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 852,
+      "spanish": "juicio",
+      "english": "trial",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 853,
+      "spanish": "terreno",
+      "english": "ground",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 854,
+      "spanish": "piso",
+      "english": "floor",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 855,
+      "spanish": "compañía",
+      "english": "companionship, company",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 856,
+      "spanish": "oro",
+      "english": "gold",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 857,
+      "spanish": "regresar",
+      "english": "to return",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 858,
+      "spanish": "texto",
+      "english": "text",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 859,
+      "spanish": "fuente",
+      "english": "source",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 860,
+      "spanish": "presente",
+      "english": "present",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 861,
+      "spanish": "oficial",
+      "english": "official",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 862,
+      "spanish": "definitivo",
+      "english": "definitive",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 863,
+      "spanish": "revista",
+      "english": "magazine",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 864,
+      "spanish": "daño",
+      "english": "damage",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 865,
+      "spanish": "esperanza",
+      "english": "hope",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 866,
+      "spanish": "máquina",
+      "english": "machine",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 867,
+      "spanish": "contemplar",
+      "english": "to contemplate",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 868,
+      "spanish": "recorrer",
+      "english": "to travel through, cover",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 869,
+      "spanish": "mente",
+      "english": "mind",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 870,
+      "spanish": "frase",
+      "english": "phrase",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 871,
+      "spanish": "ejercicio",
+      "english": "exercise",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 872,
+      "spanish": "sala",
+      "english": "hall, living room",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 873,
+      "spanish": "durar",
+      "english": "to last",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 874,
+      "spanish": "instrumento",
+      "english": "instrument",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 875,
+      "spanish": "aquello",
+      "english": "that thing",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 876,
+      "spanish": "defensa",
+      "english": "defense",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 877,
+      "spanish": "director",
+      "english": "director",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 878,
+      "spanish": "retirar",
+      "english": "to withdraw",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 879,
+      "spanish": "explicación",
+      "english": "explanation",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 880,
+      "spanish": "artículo",
+      "english": "article",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 881,
+      "spanish": "debajo",
+      "english": "underneath",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 882,
+      "spanish": "permanecer",
+      "english": "to remain",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 883,
+      "spanish": "asistir",
+      "english": "to attend",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 884,
+      "spanish": "doce",
+      "english": "twelve",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 885,
+      "spanish": "permiso",
+      "english": "permission",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 886,
+      "spanish": "radio",
+      "english": "radio",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 887,
+      "spanish": "organizar",
+      "english": "to organize",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 888,
+      "spanish": "elección",
+      "english": "choice",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 889,
+      "spanish": "visita",
+      "english": "visit",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 890,
+      "spanish": "divertido",
+      "english": "fun",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 891,
+      "spanish": "contener",
+      "english": "to contain",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 892,
+      "spanish": "apoyo",
+      "english": "support",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 893,
+      "spanish": "árbol",
+      "english": "tree",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 894,
+      "spanish": "visitar",
+      "english": "to visit",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 895,
+      "spanish": "informar",
+      "english": "to report",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 896,
+      "spanish": "encuentro",
+      "english": "encounter",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 897,
+      "spanish": "sexo",
+      "english": "sex",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 898,
+      "spanish": "parecido",
+      "english": "like",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 899,
+      "spanish": "corriente",
+      "english": "ordinary, current (of water)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 900,
+      "spanish": "amable",
+      "english": "friendly",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 901,
+      "spanish": "lectura",
+      "english": "reading",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 902,
+      "spanish": "mensaje",
+      "english": "message",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 903,
+      "spanish": "existencia",
+      "english": "existence",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 904,
+      "spanish": "lenguaje",
+      "english": "language (speech, style)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 905,
+      "spanish": "traje",
+      "english": "costume",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 906,
+      "spanish": "enviar",
+      "english": "to send",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 907,
+      "spanish": "alma",
+      "english": "soul",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 908,
+      "spanish": "aun",
+      "english": "even",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 909,
+      "spanish": "destino",
+      "english": "destination",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 910,
+      "spanish": "educación",
+      "english": "education",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 911,
+      "spanish": "cuidar",
+      "english": "to care",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 912,
+      "spanish": "intervenir",
+      "english": "to intervene",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 913,
+      "spanish": "cena",
+      "english": "dinner",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 914,
+      "spanish": "operación",
+      "english": "operation",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 915,
+      "spanish": "perfectamente",
+      "english": "perfectly",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 916,
+      "spanish": "extender",
+      "english": "to extend",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 917,
+      "spanish": "comprobar",
+      "english": "to check",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 918,
+      "spanish": "nota",
+      "english": "note",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 919,
+      "spanish": "particular",
+      "english": "particular",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 920,
+      "spanish": "tardar",
+      "english": "to delay",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 921,
+      "spanish": "adentro",
+      "english": "in, inside",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 922,
+      "spanish": "militar",
+      "english": "military",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 923,
+      "spanish": "canción",
+      "english": "song",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 924,
+      "spanish": "unido",
+      "english": "attached",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 925,
+      "spanish": "discutir",
+      "english": "to discuss",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 926,
+      "spanish": "temer",
+      "english": "to fear",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 927,
+      "spanish": "extraordinario",
+      "english": "extraordinary",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 928,
+      "spanish": "teatro",
+      "english": "theater",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 929,
+      "spanish": "enfrentar",
+      "english": "to face",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 930,
+      "spanish": "recién",
+      "english": "newly, freshly",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 931,
+      "spanish": "media",
+      "english": "average",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 932,
+      "spanish": "letra",
+      "english": "letter (of the alphabet)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 933,
+      "spanish": "sentimiento",
+      "english": "feeling",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 934,
+      "spanish": "conducir",
+      "english": "to drive",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 935,
+      "spanish": "completamente",
+      "english": "completely",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 936,
+      "spanish": "frío",
+      "english": "cold",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 937,
+      "spanish": "firmar",
+      "english": "to sign",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 938,
+      "spanish": "solución",
+      "english": "solution",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 939,
+      "spanish": "salud",
+      "english": "health",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 940,
+      "spanish": "funciona",
+      "english": "it works",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 941,
+      "spanish": "impresión",
+      "english": "print",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 942,
+      "spanish": "quejarse",
+      "english": "to complain",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 943,
+      "spanish": "intención",
+      "english": "intention",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 944,
+      "spanish": "ritmo",
+      "english": "rate",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 945,
+      "spanish": "verde",
+      "english": "green",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 946,
+      "spanish": "exacto",
+      "english": "exact",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 947,
+      "spanish": "respetar",
+      "english": "to respect",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 948,
+      "spanish": "terrible",
+      "english": "terrible",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 949,
+      "spanish": "banco",
+      "english": "bank",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 950,
+      "spanish": "vía",
+      "english": "via",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 951,
+      "spanish": "sostener",
+      "english": "to hold",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 952,
+      "spanish": "luna",
+      "english": "moon",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 953,
+      "spanish": "piel",
+      "english": "skin",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 954,
+      "spanish": "izquierda",
+      "english": "left (direction)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 955,
+      "spanish": "delante",
+      "english": "in front",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 956,
+      "spanish": "religioso",
+      "english": "religious",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 957,
+      "spanish": "advertir",
+      "english": "to warn",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 958,
+      "spanish": "oscuro",
+      "english": "dark",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 959,
+      "spanish": "investigación",
+      "english": "research",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 960,
+      "spanish": "calor",
+      "english": "heat",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 961,
+      "spanish": "tienda",
+      "english": "shop",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 962,
+      "spanish": "conversación",
+      "english": "conversation",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 963,
+      "spanish": "navidad",
+      "english": "Christmas",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 964,
+      "spanish": "verano",
+      "english": "summer",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 965,
+      "spanish": "respeto",
+      "english": "respect",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 966,
+      "spanish": "abuelo",
+      "english": "grandfather",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 967,
+      "spanish": "norte",
+      "english": "north",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 968,
+      "spanish": "mediante",
+      "english": "by means of",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 969,
+      "spanish": "tradición",
+      "english": "tradition",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 970,
+      "spanish": "bastar",
+      "english": "is sufficient to (to be enough)",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 971,
+      "spanish": "pareja",
+      "english": "couple",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 972,
+      "spanish": "población",
+      "english": "population",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 973,
+      "spanish": "abogado",
+      "english": "lawyer",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 974,
+      "spanish": "diario",
+      "english": "daily",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 975,
+      "spanish": "honor",
+      "english": "honor",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 976,
+      "spanish": "azul",
+      "english": "blue",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 977,
+      "spanish": "mencionar",
+      "english": "to mention",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 978,
+      "spanish": "generación",
+      "english": "generation",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 979,
+      "spanish": "visión",
+      "english": "vision",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 980,
+      "spanish": "concreto",
+      "english": "concrete",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 981,
+      "spanish": "terminado",
+      "english": "completed",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 982,
+      "spanish": "plantear",
+      "english": "to raise (an issue)",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 983,
+      "spanish": "dejado",
+      "english": "left behind",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 984,
+      "spanish": "probar",
+      "english": "to test",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 985,
+      "spanish": "jurar",
+      "english": "to swear, pledge",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 986,
+      "spanish": "hermoso",
+      "english": "beautiful",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 987,
+      "spanish": "peligro",
+      "english": "danger",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 988,
+      "spanish": "confianza",
+      "english": "confidence",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 989,
+      "spanish": "llenar",
+      "english": "to fill",
+      "pos": "verb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 990,
+      "spanish": "sencillo",
+      "english": "simple",
+      "pos": "noun",
+      "starter_sentences": []
+    },
+    {
+      "rank": 991,
+      "spanish": "o sea",
+      "english": "that is / in other words",
+      "pos": "connector",
+      "starter_sentences": []
+    },
+    {
+      "rank": 992,
+      "spanish": "por si acaso",
+      "english": "just in case",
+      "pos": "chunk",
+      "starter_sentences": []
+    },
+    {
+      "rank": 993,
+      "spanish": "por ejemplo",
+      "english": "for example",
+      "pos": "connector",
+      "starter_sentences": []
+    },
+    {
+      "rank": 994,
+      "spanish": "tal vez",
+      "english": "maybe / perhaps",
+      "pos": "adverb",
+      "starter_sentences": []
+    },
+    {
+      "rank": 995,
+      "spanish": "por supuesto",
+      "english": "of course",
+      "pos": "chunk",
+      "starter_sentences": []
+    },
+    {
+      "rank": 996,
+      "spanish": "aun así",
+      "english": "even so / nevertheless",
+      "pos": "connector",
+      "starter_sentences": []
+    },
+    {
+      "rank": 997,
+      "spanish": "no obstante",
+      "english": "however",
+      "pos": "connector",
+      "starter_sentences": []
+    },
+    {
+      "rank": 998,
+      "spanish": "por tanto",
+      "english": "therefore",
+      "pos": "connector",
+      "starter_sentences": []
+    },
+    {
+      "rank": 999,
+      "spanish": "así que",
+      "english": "so / therefore",
+      "pos": "connector",
+      "starter_sentences": []
+    },
+    {
+      "rank": 1000,
+      "spanish": "mientras que",
+      "english": "whereas / while",
+      "pos": "connector",
+      "starter_sentences": []
+    }
+  ]
+}
