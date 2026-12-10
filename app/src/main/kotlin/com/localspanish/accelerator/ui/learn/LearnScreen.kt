@@ -529,7 +529,10 @@ private fun ItemCard(
     onRevealEnglish: () -> Unit
 ) {
     val blind = state.currentStage == LessonPlanner.LessonStage.BLIND_LISTENING
-    val showSpanish = !blind || state.revealSpanish
+    // Fill-the-blank must not show the full Spanish above the options: that
+    // would give away the answer.
+    val hideSpanish = state.currentStage == LessonPlanner.LessonStage.CLOZE_RECALL
+    val showSpanish = !hideSpanish && (!blind || state.revealSpanish)
     val showEnglish = !blind || state.revealEnglish
 
     TactileCard(accent = AccentSecondary, modifier = Modifier.fillMaxWidth()) {
@@ -564,6 +567,11 @@ private fun ItemCard(
                 if (showEnglish) {
                     Text(item.englishText, color = TextSecondary, style = MaterialTheme.typography.bodyMedium)
                 }
+            } else if (hideSpanish) {
+                // Fill-the-blank: English context only; the Spanish stays hidden
+                // until the answer is checked.
+                Text(item.englishText, color = TextSecondary, style = MaterialTheme.typography.bodyMedium)
+                Text("Complete the sentence below.", color = MutedText, style = MaterialTheme.typography.bodySmall)
             } else {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 14.dp),
@@ -782,7 +790,6 @@ private fun ClozePanel(
 ) {
     StageCard(title = "Fill the blank", accent = AccentPrimary) {
         Text(challenge.maskedSpanish, color = TextPrimary, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-        Text(challenge.originalSpanish, color = MutedText, style = MaterialTheme.typography.bodySmall)
 
         // Options are neutral until the learner has submitted; only then do
         // they pre-highlight green/red. This avoids hinting the answer.

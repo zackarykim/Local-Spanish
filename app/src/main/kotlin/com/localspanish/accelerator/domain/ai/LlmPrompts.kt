@@ -75,32 +75,35 @@ The "sentences" array must contain exactly $count items. Required per item: "spa
         val focusCsv = focusWords.take(8).joinToString(", ") { "${it.spanish}=${it.english}" }.ifBlank { "(choose from known words)" }
         val topic = topicHint?.trim()?.takeIf { it.isNotEmpty() } ?: PODCAST_SCENARIOS.random()
         return """
-Write a complete 4-6 minute offline Spanish podcast script. Two speakers alternate naturally: "female" and "male". It must be ONE simple everyday scene with a clear beginning, middle, and wrap-up. Two friendly hosts act out the scene and react to each other, like a tiny radio story for adult learners.
+Write a short, interesting STORY in Spanish for two people, as a dialogue for an offline podcast. The two speakers ("female" and "male") are CHARACTERS in the story - give them names, a place, and a goal - not hosts explaining words.
 
-TOPIC_HINT (stay on this ONE situation the whole episode):
+THE TOPIC / STORY SUBJECT (this is the heart of the story; stay on it from the first line to the last):
 $topic
 
-FOCUS_WORDS (use each one inside a natural sentence about the situation; never list them):
+STORY SHAPE (must have all of these):
+- Opening: who they are, where they are, and what they want today.
+- Middle: something goes wrong or an unexpected detail appears. They react with real emotion (surprise, worry, laughter).
+- Resolution: they solve it together in a satisfying way, and end with a warm closing line.
+
+COHERENCE RULES (most important):
+- Every turn must directly answer or react to the PREVIOUS turn: question -> answer, statement -> reaction, problem -> solution. If A asks something, B answers that exact thing.
+- Keep the same place, the same two people, and the same problem from the first line to the last. Never jump to a new topic.
+- Make it interesting: concrete details (what they see, hear, hold), small surprises, humor, and stakes. No surreal twists, no shocking news, no invented facts about real people or politics.
+- Never say "la palabra X significa Y" and never read a vocabulary list.
+- Re-read each turn before writing the next: it must make sense with the one before.
+
+FOCUS_WORDS (weave each one naturally into the story if it fits; never list them):
 $focusCsv
 
 KNOWN_WORDS_CSV (85-92% of words should come from known words plus focus words; introduce few unknown words):
 $knownCsv
 
-COHERENCE RULES (most important):
-- Every turn must directly answer or react to the PREVIOUS turn: question -> answer, statement -> reaction, problem -> solution.
-- Keep the same place, the same two people, and the same situation from the first line to the last. Do not jump to a new topic.
-- Never say "la palabra X significa Y" and never read a vocabulary list. Use the words naturally.
-- Concrete and warm: mention what they see, want, need, or decide. No surreal events, no shocking news, no invented facts about real people or politics.
-- If something goes wrong in the scene (a small problem), explain and resolve it in the last two turns.
-- Re-read each turn before writing the next: it must make sense with the one before.
-
 LENGTH AND STRUCTURE (strict):
-- 14 to 20 alternating dialogue segments (4 is the absolute minimum for very small models).
-- Each segment is 18 to 28 Spanish words, a real conversational turn, never a one-word or one-line reply.
-- The first 2-3 turns set up the situation; the middle develops it with at least one small problem, question, or discovery; the last 2-3 turns resolve it and say goodbye.
+- 10 to 16 alternating dialogue segments (4 is the absolute minimum for very small models).
+- Each segment is 12 to 24 Spanish words, a real conversational turn.
 - Alternate speaker labels strictly: "female", then "male", then "female", and so on.
 - Every Spanish segment needs an accurate concise English gloss.
-- estimatedDurationMinutes should be between 4.0 and 6.0.
+- estimatedDurationMinutes should be between 3.0 and 5.0.
 - Title and topicTag are short plain strings.
 - knownRatioPercent should be an integer estimate from 85 to 92.
 
@@ -108,7 +111,7 @@ JSON schema:
 {
   "title": "short title",
   "topicTag": "short-tag",
-  "estimatedDurationMinutes": 3.0,
+  "estimatedDurationMinutes": 3.5,
   "knownRatioPercent": 88,
   "segments": [
     {"speaker":"female","spanishText":"...","englishText":"..."},

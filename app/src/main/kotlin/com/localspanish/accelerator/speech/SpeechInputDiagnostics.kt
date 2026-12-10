@@ -43,7 +43,7 @@ object SpeechInputDiagnostics {
         !hasVoiceEnergy(samples) ->
             "Microphone captured silence. Check mic permission and hold the button while speaking."
         else ->
-            "Didn't catch that — tap to speak again. (Heard audio, but offline recognizer returned no words.)"
+            "Didn't catch that - tap to speak again. (Heard audio, but the offline recognizer returned no words. If it repeats, check the ASR model in Settings.)"
     }
 
     fun failureMessage(raw: String?): String {

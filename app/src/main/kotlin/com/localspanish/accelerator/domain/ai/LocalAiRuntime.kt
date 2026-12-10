@@ -56,6 +56,7 @@ open class LocalAiRuntime(
     private var activeTtsIsKokoro: Boolean = false
     private var safeAsr: SafeAsrRecognizer? = null
     private var activeAsrModel: AsrModel? = null
+    private var consecutiveEmptyAsrDecodes: Int = 0
     private var safeVad: SafeVad? = null
 
     open suspend fun initializeLlm(): Unit = withContext(aiDispatcher) {
@@ -136,67 +137,33 @@ open class LocalAiRuntime(
     }
 
     /**
-     * Deterministic multi-turn Spanish dialogue used when the LLM returns a
-     * script with too few turns (or fails). It is a coherent market-scene
-     * conversation that practices the learner's words, so episodes stay
-     * listenable instead of becoming random word lists.
+     * Deterministic story dialogue used when the LLM returns a script with too
+     * few turns (or fails). It is a coherent market story with a small problem,
+     * a reaction, and a warm resolution, so episodes stay listenable.
      */
     private fun fallbackPodcastScript(
         focusWords: List<WordEntity>,
         knownWords: List<WordEntity>,
         topicHint: String?
     ): PodcastScriptDto {
-        val topic = topicHint?.trim().takeUnless { it.isNullOrEmpty() } ?: "el mercado"
-        val words = (focusWords + knownWords)
-            .distinctBy { it.spanish.lowercase() }
-            .filter { it.spanish.isNotBlank() && it.english.isNotBlank() }
-            .take(5)
+        val topic = topicHint?.trim().takeUnless { it.isNullOrEmpty() } ?: "la vida diaria"
+        fun line(speaker: String, spanish: String, english: String) =
+            PodcastSegmentDto(speaker = speaker, spanishText = spanish, englishText = english)
 
-        val built = mutableListOf<PodcastSegmentDto>()
-        built += PodcastSegmentDto(
-            speaker = "female",
-            spanishText = "¡Hola! Bienvenidos a nuestro podcast de español. Hoy caminamos por $topic y practicamos palabras útiles.",
-            englishText = "Hello! Welcome to our Spanish podcast. Today we walk around $topic and practice useful words."
-        )
-        built += PodcastSegmentDto(
-            speaker = "male",
-            spanishText = "¡Qué buen día! Hay mucha gente y muchas cosas interesantes para ver.",
-            englishText = "What a nice day! There are many people and many interesting things to see."
-        )
-
-        words.forEachIndexed { index, word ->
-            val speakerA = if (index % 2 == 0) "female" else "male"
-            val speakerB = if (speakerA == "female") "male" else "female"
-            val article = if (word.pos.startsWith("v")) "" else "el/la "
-            built += PodcastSegmentDto(
-                speaker = speakerA,
-                spanishText = "Mira, aquí está ${word.spanish}. ¿Cómo lo usarías tú en una frase?",
-                englishText = "Look, here is ${word.english}. How would you use it in a sentence?"
-            )
-            built += PodcastSegmentDto(
-                speaker = speakerB,
-                spanishText = "Yo diría: «Necesito ${article}${word.spanish} hoy». Es ${word.english}, ¿verdad?",
-                englishText = "I would say: “I need ${word.english} today.” It is ${word.english}, right?"
-            )
-            built += PodcastSegmentDto(
-                speaker = speakerA,
-                spanishText = "¡Exacto! Y con más confianza: «Disculpe, ¿tiene ${word.spanish}?». Así suena natural.",
-                englishText = "Exactly! And more confidently: “Excuse me, do you have ${word.english}?” That sounds natural."
-            )
-        }
-
-        built += PodcastSegmentDto(
-            speaker = "male",
-            spanishText = "¡Muy bien! Así se aprende: escuchando, repitiendo y sin tener miedo de equivocarse.",
-            englishText = "Very good! That's how you learn: listening, repeating, and without being afraid of making mistakes."
-        )
-        built += PodcastSegmentDto(
-            speaker = "female",
-            spanishText = "Recuerda practicar un poco cada día. ¡Nos vemos en el próximo episodio!",
-            englishText = "Remember to practice a little every day. See you in the next episode!"
+        val built = listOf(
+            line("female", "¡Hola! Hoy caminamos por el mercado y hablamos de $topic. ¡Qué tarde tan bonita!", "Hi! Today we walk through the market and talk about $topic. What a beautiful afternoon!"),
+            line("male", "Sí, pero tengo un problema: no encuentro mi cartera. Creo que la dejé en casa sin querer.", "Yes, but I have a problem: I can't find my wallet. I think I left it at home by accident."),
+            line("female", "No te preocupes. ¿Qué necesitas comprar? Podemos compartir lo que tengo en mi bolsa.", "Don't worry. What do you need to buy? We can share what I have in my bag."),
+            line("male", "Quería manzanas y queso para la cena. Mi hermana viene a visitarme hoy y no quiero llegar sin nada.", "I wanted apples and cheese for dinner. My sister is visiting me today and I don't want to arrive with nothing."),
+            line("female", "¡Mira! Estas manzanas están perfectas. Y el queso de aquel puesto es muy bueno. Yo invito la primera ronda.", "Look! These apples are perfect. And the cheese at that stall is very good. I'll pay for the first round."),
+            line("male", "Gracias, eres muy amable. Oye… espera. ¿Esa cartera en el suelo, junto a la mesa, no es la tuya?", "Thanks, you're very kind. Hey… wait. That wallet on the floor, next to the table, isn't it yours?"),
+            line("female", "¡No puede ser! Es la tuya. La dejaste bajo la silla cuando te ataste el zapato.", "It can't be! It's yours. You left it under the chair when you tied your shoe."),
+            line("male", "¡Qué alegría! Se me cayó sin darme cuenta. Ahora sí puedo pagar la cena y el postre.", "What a relief! It fell without me noticing. Now I can pay for dinner and dessert."),
+            line("female", "Entonces compra tú las manzanas, y yo elijo algo dulce para el café de después.", "Then you buy the apples, and I'll pick something sweet for coffee afterwards."),
+            line("male", "Trato hecho. Y al final, un café juntos: esta tarde terminó mucho mejor de lo que empezó.", "Deal. And at the end, a coffee together: this afternoon ended much better than it started.")
         )
         return PodcastScriptDto(
-            title = "Práctica de español · $topic",
+            title = "Historia de dos amigos · $topic",
             topicTag = topic.take(40),
             segments = built
         )
@@ -360,18 +327,31 @@ open class LocalAiRuntime(
         val capped = if (trimmed.size > MAX_ASR_SAMPLES) trimmed.copyOf(MAX_ASR_SAMPLES) else trimmed
         val recognizer = ensureAsrOnOwner()
         val first = decodeAsrOnOwner(recognizer, diagnostics.prepareForRecognition(capped, 16000))
-        if (first.isNotBlank()) return first
+        if (first.isNotBlank()) { consecutiveEmptyAsrDecodes = 0; return first }
         // One retry with the raw clip: heavy gain can hurt some models, and short
         // phrases sometimes decode only from unmodified audio.
         val second = decodeAsrOnOwner(recognizer, capped)
-        if (second.isNotBlank()) return second
+        if (second.isNotBlank()) { consecutiveEmptyAsrDecodes = 0; return second }
         // Whisper often needs more tail padding than the clip provides;
         // retry once with 1.5s of silence appended before giving up.
         if (activeAsrModel?.type == AsrModelType.WHISPER) {
             val padded = FloatArray(capped.size + 24_000).also { capped.copyInto(it) }
-            return decodeAsrOnOwner(recognizer, padded)
+            val third = decodeAsrOnOwner(recognizer, padded)
+            if (third.isNotBlank()) { consecutiveEmptyAsrDecodes = 0; return third }
         }
-        return second
+        consecutiveEmptyAsrDecodes += 1
+        // The native recognizer state can degrade after a few decodes (the
+        // "works twice, then nothing" symptom). Recreate it once and retry,
+        // but only for clips that actually contain voice.
+        if (diagnostics.hasVoiceEnergy(capped)) {
+            safeAsr?.close()
+            safeAsr = null
+            activeAsrModel = null
+            val fresh = ensureAsrOnOwner()
+            val retried = decodeAsrOnOwner(fresh, diagnostics.prepareForRecognition(capped, 16000))
+            if (retried.isNotBlank()) { consecutiveEmptyAsrDecodes = 0; return retried }
+        }
+        return ""
     }
 
     private fun decodeAsrOnOwner(recognizer: SafeAsrRecognizer, waveform: FloatArray): String {
@@ -1029,7 +1009,7 @@ $schemaInstructions
 
         private const val PODCAST_SCHEMA_REMINDER =
             "Reply ONLY with valid JSON, no <think> tags: {\"title\":\"...\",\"topicTag\":\"...\",\"estimatedDurationMinutes\":3.0,\"knownRatioPercent\":88,\"segments\":[{\"speaker\":\"female\",\"spanishText\":\"...\",\"englishText\":\"...\"}]}. " +
-                "segments must contain 14-20 alternating female/male turns, each 18-28 Spanish words. Every turn must answer or react to the previous turn and stay in the same everyday scene; never list vocabulary words."
+                "segments must contain 10-16 alternating female/male turns, each 12-24 Spanish words. It is a coherent story between two characters: every turn must answer or react to the previous turn, stay in the same place and problem, and never list vocabulary words."
 
         private const val TUTOR_SCHEMA_REMINDER =
             "Reply ONLY with valid JSON, no <think> tags: {\"replySpanish\":\"...\",\"correctionSpanish\":null,\"explanationShort\":null,\"englishGloss\":null}. replySpanish must have 1-2 sentences."
