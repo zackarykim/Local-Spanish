@@ -12,10 +12,10 @@ import java.io.FileOutputStream
 import java.util.Locale
 
 enum class ModelKind(val title: String) {
-    LLM("Quantized LiteRT-LM model"),
-    TTS("Spanish neural TTS (Kokoro or Piper)"),
-    ASR("Offline ASR (Whisper or Parakeet)"),
-    VAD("Silero VAD")
+    LLM("Language model - writes lessons, stories, and tutor replies"),
+    TTS("Voice model - speaks Spanish out loud"),
+    ASR("Speech recognition - understands what you say"),
+    VAD("Voice detection - knows when you stop talking")
 }
 
 data class ModelSlot(

@@ -86,6 +86,7 @@ import com.localspanish.accelerator.ui.theme.OffWhiteText
 import com.localspanish.accelerator.ui.theme.OutlineSubtle
 import com.localspanish.accelerator.ui.theme.SubtleBorder
 import com.localspanish.accelerator.ui.theme.SurfaceContainerHigh
+import com.localspanish.accelerator.ui.theme.SurfaceContainerLow
 import com.localspanish.accelerator.ui.theme.TextSecondary
 import java.io.File
 import java.util.Locale
@@ -253,6 +254,24 @@ fun FirstRunModelSetupScreen(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            item(key = "what_each_model_does") {
+                Surface(
+                    color = SurfaceContainerLow,
+                    shape = RoundedCornerShape(18.dp),
+                    border = BorderStroke(1.dp, OutlineSubtle),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("What each model does", color = OffWhiteText, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text("• ${ModelKind.LLM.title} - needed for lessons, podcasts, and Converse.", color = MutedText, style = MaterialTheme.typography.bodySmall)
+                        Text("• ${ModelKind.TTS.title} - needed to hear the tutor; without it you can still read.", color = MutedText, style = MaterialTheme.typography.bodySmall)
+                        Text("• ${ModelKind.ASR.title} - needed for in-app voice input; phone dictation works without it.", color = MutedText, style = MaterialTheme.typography.bodySmall)
+                        Text("• ${ModelKind.VAD.title} - helps Converse know when you stopped speaking.", color = MutedText, style = MaterialTheme.typography.bodySmall)
+                        Text("Everything runs offline; downloads happen only when you tap Download.", color = MutedText, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+
             item(key = "active_ai_brain") {
                 Surface(
                     color = SurfaceContainerHigh,
@@ -415,6 +434,7 @@ private fun SpanishTutorVoiceCard() {
     val context = LocalContext.current
     val app = remember(context) { context.applicationContext as? SpanishAcceleratorApp }
     var engine by remember { mutableStateOf(SpanishVoicePreferences.engine(context)) }
+    var tutorVoice by remember { mutableStateOf(SpanishVoicePreferences.voiceId(context)) }
     var busy by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
     var player by remember { mutableStateOf<MediaPlayer?>(null) }
@@ -481,8 +501,35 @@ private fun SpanishTutorVoiceCard() {
                 onClick = { chooseEngine(SpanishVoicePreferences.ENGINE_SHERPA) }
             )
 
+            Text(
+                "Tutor voice for Learn, Converse, and previews",
+                color = OffWhiteText,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold
+            )
+            VoiceOptionRow(
+                title = "Female voice",
+                subtitle = "Kokoro ef_dora when available, otherwise the best installed female Spanish voice",
+                selected = tutorVoice == SpanishVoicePreferences.VOICE_FEMALE,
+                onClick = {
+                    tutorVoice = SpanishVoicePreferences.VOICE_FEMALE
+                    SpanishVoicePreferences.setVoiceId(context, SpanishVoicePreferences.VOICE_FEMALE)
+                    status = "Female tutor voice selected."
+                }
+            )
+            VoiceOptionRow(
+                title = "Male voice",
+                subtitle = "Kokoro em_alex when available, otherwise the best installed male Spanish voice",
+                selected = tutorVoice == SpanishVoicePreferences.VOICE_MALE,
+                onClick = {
+                    tutorVoice = SpanishVoicePreferences.VOICE_MALE
+                    SpanishVoicePreferences.setVoiceId(context, SpanishVoicePreferences.VOICE_MALE)
+                    status = "Male tutor voice selected."
+                }
+            )
+
             if (engine == SpanishVoicePreferences.ENGINE_ANDROID) {
-                AndroidVoicePicker()
+                AndroidVoicePicker(preferredGender = tutorVoice)
             }
 
             Button(
@@ -498,7 +545,7 @@ private fun SpanishTutorVoiceCard() {
                             if (selectedEngine == SpanishVoicePreferences.ENGINE_SHERPA && app != null) {
                                 val result = app.container.localAiRuntime.synthesizeSpeech(
                                     text = TUTOR_VOICE_GREETING,
-                                    voiceId = "female",
+                                    voiceId = SpanishVoicePreferences.voiceId(context),
                                     outputWavFile = output
                                 )
                                 rendered = result is AiResult.Success && output.isFile && output.length() > 0L
@@ -566,7 +613,7 @@ private fun VoiceOptionRow(
  * learner can pick a different voice than the automatic "best" one.
  */
 @Composable
-private fun AndroidVoicePicker() {
+private fun AndroidVoicePicker(preferredGender: String) {
     val context = LocalContext.current
     val engineHolder = remember { arrayOfNulls<android.speech.tts.TextToSpeech>(1) }
     var voices by remember { mutableStateOf<List<android.speech.tts.Voice>>(emptyList()) }
@@ -586,7 +633,7 @@ private fun AndroidVoicePicker() {
                                     voice.locale.language.equals("es", ignoreCase = true) &&
                                     !voice.isNetworkConnectionRequired
                             }
-                            .sortedByDescending { SpanishTtsVoiceSelector.scoreVoice(it) }
+                            .sortedByDescending { SpanishTtsVoiceSelector.scoreVoice(it, preferredGender) }
                     }.getOrDefault(emptyList())
                 }
                 engineReady = true

@@ -71,6 +71,7 @@ import com.localspanish.accelerator.domain.lesson.LessonPlanner
 import com.localspanish.accelerator.domain.lesson.ShadowingWordStatus
 import com.localspanish.accelerator.speech.HoldToSpeakButton
 import com.localspanish.accelerator.speech.SentenceAudioPlayer
+import com.localspanish.accelerator.speech.SpanishVoicePreferences
 import com.localspanish.accelerator.ui.theme.AccentPrimary
 import com.localspanish.accelerator.ui.theme.AccentPrimaryLip
 import com.localspanish.accelerator.ui.theme.AccentSecondary
@@ -149,7 +150,7 @@ fun LearnScreen(onOpenMistakes: () -> Unit = {}, onOpenSettings: () -> Unit = {}
             synthesizeSpeech = { spokenText, outputWavFile ->
                 val rendered = app.container.localAiRuntime.synthesizeSpeech(
                     text = spokenText,
-                    voiceId = "female",
+                    voiceId = SpanishVoicePreferences.voiceId(app),
                     outputWavFile = outputWavFile
                 )
                 rendered is AiResult.Success && rendered.value.isFile && rendered.value.length() > 0L
@@ -542,14 +543,18 @@ private fun ItemCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Surface(color = AccentPrimary.copy(alpha = 0.16f), shape = RoundedCornerShape(999.dp)) {
-                    Text(
-                        "${item.targetWord.spanish} · ${item.targetWord.english}",
-                        color = AccentPrimary,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                    )
+                if (!hideSpanish) {
+                    Surface(color = AccentPrimary.copy(alpha = 0.16f), shape = RoundedCornerShape(999.dp)) {
+                        Text(
+                            "${item.targetWord.spanish} · ${item.targetWord.english}",
+                            color = AccentPrimary,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                        )
+                    }
+                } else {
+                    Text("Fill the blank", color = AccentPrimary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 }
                 Text(stageTitle(state.currentStage), color = MutedText, style = MaterialTheme.typography.bodySmall)
             }
@@ -881,6 +886,10 @@ private fun MicroResponsePanel(
                 state.microQuestionEnglishGloss?.takeIf { it.isNotBlank() }?.let {
                     Text(it, color = MutedText, style = MaterialTheme.typography.bodySmall)
                 }
+            }
+            !state.microQuestionError.isNullOrBlank() -> {
+                FeedbackText(state.microQuestionError ?: "", DangerRed)
+                OutlinedButton(onClick = onRetry, modifier = Modifier.heightIn(min = 44.dp)) { Text("Retry question") }
             }
             else -> Text("Question unavailable. Retry to fetch a new one.", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
         }

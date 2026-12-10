@@ -112,7 +112,9 @@ open class LocalAiRuntime(
         val generated = runAi {
             generateJsonWithRetry(
                 prompt = prompt,
-                schemaInstructions = PODCAST_SCHEMA_REMINDER,
+                schemaInstructions = (
+                    if (topicHint.isNullOrBlank()) "" else "The story must be about: ${topicHint.trim().take(120)}. "
+                    ) + PODCAST_SCHEMA_REMINDER,
                 // Podcast scripts are long-form; never reuse the short tutor cap.
                 maxOutputToken = 1536,
                 validator = { raw ->
@@ -123,6 +125,11 @@ open class LocalAiRuntime(
                         throw MalformedAiOutputException(
                             "Podcast script returned only ${parsed.segments.size} dialogue turns; at least $MIN_PODCAST_SEGMENTS are required"
                         )
+                    }
+                    // The user asked for a topic: reject a random story so the
+                    // retry gets another chance to follow it.
+                    if (!topicHint.isNullOrBlank() && !mentionsTopic(parsed, topicHint)) {
+                        throw MalformedAiOutputException("Podcast story ignored the requested topic: ${topicHint.take(80)}")
                     }
                     parsed
                 }
@@ -135,6 +142,28 @@ open class LocalAiRuntime(
             else -> AiResult.Success(fallbackPodcastScript(focusWords, knownWords, topicHint))
         }
     }
+
+    /** True when the story text mentions at least one significant topic word. */
+    private fun mentionsTopic(script: PodcastScriptDto, topic: String): Boolean {
+        val haystack = buildString {
+            append(script.title).append(' ')
+            append(script.topicTag).append(' ')
+            script.segments.forEach {
+                append(it.spanishText).append(' ')
+                append(it.englishText).append(' ')
+            }
+        }.let(::foldForMatch)
+        val tokens = foldForMatch(topic)
+            .split(Regex("[^a-z0-9]+"))
+            .filter { it.length >= 4 }
+        if (tokens.isEmpty()) return true
+        return tokens.any { haystack.contains(it) }
+    }
+
+    private fun foldForMatch(value: String): String = value.lowercase()
+        .replace('á', 'a').replace('é', 'e').replace('í', 'i')
+        .replace('ó', 'o').replace('ú', 'u').replace('ü', 'u')
+        .replace('ñ', 'n')
 
     /**
      * Deterministic story dialogue used when the LLM returns a script with too

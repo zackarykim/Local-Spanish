@@ -66,7 +66,8 @@ class AndroidSystemTtsSynthesizer(private val context: Context) {
 
                         SpanishTtsVoiceSelector.applyBestSpanishVoice(
                             engine = engine,
-                            preferredVoiceName = SpanishVoicePreferences.androidVoiceName(context)
+                            preferredVoiceName = SpanishVoicePreferences.androidVoiceName(context),
+                            preferredGender = SpanishVoicePreferences.voiceId(context)
                         )
 
                         engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
@@ -100,9 +101,9 @@ class AndroidSystemTtsSynthesizer(private val context: Context) {
 }
 
 /**
- * Ranks installed, offline Spanish voices and prefers natural female/neural
- * voices over legacy robotic ones. Pixel devices expose `*-x-sfb-local` and
- * `*-x-ana-local` style names, which are ranked first.
+ * Ranks installed, offline Spanish voices and prefers natural neural/local
+ * voices over legacy robotic ones. Honours the learner's female/male choice.
+ * Pixel devices expose `*-x-sfb-local` and `*-x-ana-local` style names.
  */
 object SpanishTtsVoiceSelector {
 
@@ -113,8 +114,11 @@ object SpanishTtsVoiceSelector {
     private val NATURAL_FEMALE_MARKERS = listOf(
         "sfb", "ana", "sfg", "female", "femenin", "mujer", "f1", "f2", "f3"
     )
+    private val NATURAL_MALE_MARKERS = listOf(
+        "male", "hombre", "masculin", "m1", "m2", "m3", "dave", "alex", "jorge", "diego"
+    )
     private val ROBOTIC_MARKERS = listOf(
-        "male", "hombre", "masculin", "m1", "m2", "legacy", "compact", "low", "davefx"
+        "legacy", "compact", "low", "robot"
     )
 
     fun prepareNaturalSpanish(text: String): String {
@@ -132,8 +136,12 @@ object SpanishTtsVoiceSelector {
             .trim()
     }
 
-    fun applyBestSpanishVoice(engine: TextToSpeech, preferredVoiceName: String? = null) {
-        val voice = runCatching { pickBestSpanishVoice(engine, preferredVoiceName) }.getOrNull()
+    fun applyBestSpanishVoice(
+        engine: TextToSpeech,
+        preferredVoiceName: String? = null,
+        preferredGender: String? = null
+    ) {
+        val voice = runCatching { pickBestSpanishVoice(engine, preferredVoiceName, preferredGender) }.getOrNull()
         // Assign the voice directly; only touch the language when the engine
         // rejected the voice (setting language afterwards can override it).
         val applied = voice != null && runCatching {
@@ -155,7 +163,11 @@ object SpanishTtsVoiceSelector {
         runCatching { engine.setSpeechRate(SPEECH_RATE) }
     }
 
-    fun pickBestSpanishVoice(engine: TextToSpeech, preferredVoiceName: String? = null): Voice? {
+    fun pickBestSpanishVoice(
+        engine: TextToSpeech,
+        preferredVoiceName: String? = null,
+        preferredGender: String? = null
+    ): Voice? {
         val voices = runCatching { engine.voices }.getOrNull().orEmpty()
         val offlineSpanish = voices.filter { voice ->
             voice != null &&
@@ -171,14 +183,14 @@ object SpanishTtsVoiceSelector {
         if (preferred != null) return preferred
 
         return offlineSpanish.maxWithOrNull(
-            compareBy<Voice> { scoreVoice(it) }
+            compareBy<Voice> { scoreVoice(it, preferredGender) }
                 .thenByDescending { it.quality }
                 .thenByDescending { it.locale.country.equals("US", ignoreCase = true) }
                 .thenBy { it.name.lowercase(Locale.ROOT) }
         )
     }
 
-    fun scoreVoice(voice: Voice): Int {
+    fun scoreVoice(voice: Voice, preferredGender: String? = null): Int {
         var score = 0
         val name = voice.name.lowercase(Locale.ROOT)
         val country = voice.locale.country.uppercase(Locale.ROOT)
@@ -196,7 +208,15 @@ object SpanishTtsVoiceSelector {
         if (voice.latency <= Voice.LATENCY_VERY_LOW) score += 8
         else if (voice.latency <= Voice.LATENCY_LOW) score += 4
 
-        if (NATURAL_FEMALE_MARKERS.any { name.contains(it) }) score += 45
+        val female = NATURAL_FEMALE_MARKERS.any { name.contains(it) }
+        val male = NATURAL_MALE_MARKERS.any { name.contains(it) }
+        if (preferredGender.equals(SpanishVoicePreferences.VOICE_MALE, ignoreCase = true)) {
+            if (male) score += 45
+            if (female) score -= 45
+        } else {
+            if (female) score += 45
+            if (male) score -= 30
+        }
         if (name.contains("neural") || name.contains("local") || name.contains("enhanced")) score += 18
         if (name.contains("google")) score += 6
         if (ROBOTIC_MARKERS.any { name.contains(it) }) score -= 60

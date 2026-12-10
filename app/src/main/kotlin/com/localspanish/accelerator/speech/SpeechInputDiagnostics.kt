@@ -38,12 +38,16 @@ object SpeechInputDiagnostics {
         return p >= 0.0035f || r >= 0.0012f
     }
 
-    fun emptyTranscriptMessage(samples: FloatArray): String = when {
-        samples.isEmpty() -> "No audio was captured. Hold the button and try again."
-        !hasVoiceEnergy(samples) ->
-            "Microphone captured silence. Check mic permission and hold the button while speaking."
-        else ->
-            "Didn't catch that - tap to speak again. (Heard audio, but the offline recognizer returned no words. If it repeats, check the ASR model in Settings.)"
+    fun emptyTranscriptMessage(samples: FloatArray, sampleRate: Int = 16000): String {
+        val seconds = if (sampleRate > 0) samples.size.toFloat() / sampleRate else 0f
+        val details = String.format(java.util.Locale.US, "%.1fs of audio, peak %.2f", seconds, peak(samples))
+        return when {
+            samples.isEmpty() -> "No audio was captured. Hold the button and try again."
+            !hasVoiceEnergy(samples) ->
+                "The microphone heard only silence ($details). Check RECORD_AUDIO permission, then hold the button and speak close to the phone."
+            else ->
+                "The offline recognizer returned no words ($details). Tap to retry, or tap \"Use phone dictation\". If it repeats: Settings → Speech models → reinstall Whisper or Parakeet."
+        }
     }
 
     fun failureMessage(raw: String?): String {

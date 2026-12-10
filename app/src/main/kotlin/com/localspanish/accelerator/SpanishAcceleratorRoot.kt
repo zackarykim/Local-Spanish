@@ -195,7 +195,11 @@ fun SpanishAcceleratorRoot() {
 }
 
 private suspend fun runtimeSynthesize(app: SpanishAcceleratorApp, text: String, outputFile: File): File? {
-    val result = app.container.localAiRuntime.synthesizeSpeech(text, voiceId = "female", outputWavFile = outputFile)
+    val result = app.container.localAiRuntime.synthesizeSpeech(
+        text,
+        voiceId = com.localspanish.accelerator.speech.SpanishVoicePreferences.voiceId(app),
+        outputWavFile = outputFile
+    )
     return when (result) {
         is AiResult.Success -> result.value
         is AiResult.Failure -> null

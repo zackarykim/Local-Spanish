@@ -692,7 +692,11 @@ class ConverseSessionController(
                     // Timeout so a hung `:ai` render can never leave the call
                     // stuck in Speaking with no audio.
                     val synthResult = withTimeoutOrNull(30_000L) {
-                        runtime.synthesizeSpeech(chunk, voiceId = "female", outputWavFile = output)
+                        runtime.synthesizeSpeech(
+                            chunk,
+                            voiceId = appContext?.let { SpanishVoicePreferences.voiceId(it) } ?: "female",
+                            outputWavFile = output
+                        )
                     }
                     when (synthResult) {
                         is AiResult.Success -> queue.send(synthResult.value)
@@ -777,7 +781,8 @@ class ConverseSessionController(
                         try {
                             SpanishTtsVoiceSelector.applyBestSpanishVoice(
                                 engine = engine,
-                                preferredVoiceName = SpanishVoicePreferences.androidVoiceName(ctx)
+                                preferredVoiceName = SpanishVoicePreferences.androidVoiceName(ctx),
+                                preferredGender = SpanishVoicePreferences.voiceId(ctx)
                             )
                             engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                                 override fun onStart(utteranceId: String?) = Unit
