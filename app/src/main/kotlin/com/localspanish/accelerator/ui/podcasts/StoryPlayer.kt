@@ -206,7 +206,7 @@ fun StoryPlayerScreen(
                 }
             }
             Box(Modifier.weight(1f).height(10.dp).background(BottomLip, RoundedCornerShape(999.dp))) {
-                Box(Modifier.fillMaxWidth(progress.coerceIn(0f, 1f)).height(10.dp).background(SuccessEmerald, RoundedCornerShape(999.dp)))
+                Box(Modifier.fillMaxWidth(progress.coerceIn(0f, 1f)).height(10.dp).background(AccentPrimary, RoundedCornerShape(999.dp)))
             }
             TogglePill(label = if (autoPlay) "AUTO" else "TAP", active = autoPlay, onClick = {
                 autoPlay = !autoPlay
@@ -317,8 +317,8 @@ fun StoryPlayerScreen(
                 TactileButton(
                     onClick = { advance() },
                     enabled = revealed < turns.size,
-                    accent = SuccessEmerald,
-                    accentLip = Color(0xFF46A302),
+                    accent = AccentPrimary,
+                    accentLip = Color(0xFFCC7800),
                     contentColor = CanvasBackground,
                     minHeight = 56.dp,
                     modifier = Modifier.fillMaxWidth()

@@ -83,6 +83,16 @@ data class MicroFeedback(
     val englishGloss: String? = null
 )
 
+/** Which interactive exercise the current lesson item shows. */
+enum class LearnExercise { LISTEN, SHADOW, CLOZE, TRANSLATE, SPEECH, CHAT }
+
+/** One selectable Spanish reply in the "Complete the chat" exercise. */
+data class ChatChoice(
+    val spanish: String,
+    val english: String,
+    val correct: Boolean
+)
+
 data class LearnUiState(
     val loading: Boolean = true,
     val session: LessonSession? = null,
@@ -108,7 +118,19 @@ data class LearnUiState(
     val sessionSummary: SessionSummary? = null,
     val needsBuffer: Boolean = false,
     val audioError: String? = null,
-    val error: String? = null
+    val error: String? = null,
+    // Word-bank "Translate this sentence" exercise
+    val translateBank: List<String> = emptyList(),
+    val translatePlaced: List<Int> = emptyList(),
+    val translateChecked: Boolean? = null,
+    // "Complete the chat" exercise
+    val chatIncoming: String = "",
+    val chatChoices: List<ChatChoice> = emptyList(),
+    val chatSelectedIndex: Int? = null,
+    val chatPreparing: Boolean = false,
+    val chatError: String? = null,
+    val chatBookmarked: Boolean = false,
+    val comboStreak: Int = 0
 ) {
     val currentItem: LessonItem?
         get() = session?.items?.getOrNull(itemIndex)
@@ -120,6 +142,19 @@ data class LearnUiState(
 
     val playbackSpeed: Float
         get() = if (slowMode && currentStage == LessonPlanner.LessonStage.BLIND_LISTENING) 0.75f else 1.0f
+
+    /**
+     * Exercise style for the current item. The new interactive styles appear
+     * once per lesson: the word-bank translation in the cloze block and the
+     * chat reply in the micro-response block.
+     */
+    val activeExercise: LearnExercise
+        get() = when (currentStage) {
+            LessonPlanner.LessonStage.BLIND_LISTENING -> LearnExercise.LISTEN
+            LessonPlanner.LessonStage.SHADOWING -> LearnExercise.SHADOW
+            LessonPlanner.LessonStage.CLOZE_RECALL -> if (itemIndex == 8) LearnExercise.TRANSLATE else LearnExercise.CLOZE
+            LessonPlanner.LessonStage.MICRO_RESPONSE -> if (itemIndex == 10) LearnExercise.CHAT else LearnExercise.SPEECH
+        }
 }
 
 class LearnViewModel(
@@ -461,9 +496,139 @@ class LearnViewModel(
                     correct = correct,
                     fromSpeech = fromSpeech
                 ),
-                error = null
+                error = null,
+                comboStreak = if (correct) it.comboStreak + 1 else 0
             )
         }
+    }
+
+    // ── Word-bank "Translate this sentence" exercise ──────────────────────
+
+    /** Builds the shuffled English word bank once per translate item. */
+    fun prepareTranslateExercise() {
+        val snapshot = _state.value
+        if (snapshot.activeExercise != LearnExercise.TRANSLATE) return
+        if (snapshot.translateBank.isNotEmpty()) return
+        val item = snapshot.currentItem ?: return
+        val correctTokens = item.englishText.split(Regex("\\s+")).map { it.trim() }.filter { it.isNotBlank() }
+        if (correctTokens.isEmpty()) return
+        val commonDistractors = listOf("the", "very", "always", "never", "with", "but", "today", "because")
+        val distractors = commonDistractors
+            .filter { candidate -> correctTokens.none { it.equals(candidate, ignoreCase = true) } }
+            .take(3)
+        val bank = (correctTokens + distractors).shuffled(java.util.Random(item.card.id * 31L + 7L))
+        _state.update { it.copy(translateBank = bank) }
+    }
+
+    fun translatePlace(bankIndex: Int) {
+        val snapshot = _state.value
+        if (snapshot.translateChecked != null) return
+        if (bankIndex !in snapshot.translateBank.indices) return
+        if (bankIndex in snapshot.translatePlaced) return
+        _state.update { it.copy(translatePlaced = it.translatePlaced + bankIndex) }
+    }
+
+    fun translateRemove(placedIndex: Int) {
+        val snapshot = _state.value
+        if (snapshot.translateChecked != null) return
+        if (placedIndex !in snapshot.translatePlaced.indices) return
+        _state.update { it.copy(translatePlaced = it.translatePlaced.filterIndexed { index, _ -> index != placedIndex }) }
+    }
+
+    fun translateCheck() {
+        val snapshot = _state.value
+        val item = snapshot.currentItem ?: return
+        if (snapshot.translatePlaced.isEmpty()) return
+        val assembled = snapshot.translatePlaced.mapNotNull { snapshot.translateBank.getOrNull(it) }.joinToString(" ")
+        val correct = normalizeEnglish(assembled) == normalizeEnglish(item.englishText)
+        _state.update {
+            it.copy(
+                translateChecked = correct,
+                comboStreak = if (correct) it.comboStreak + 1 else 0
+            )
+        }
+    }
+
+    private fun normalizeEnglish(text: String): String = text.lowercase()
+        .replace(Regex("[^a-z0-9áéíóúñü ]"), " ")
+        .replace(Regex("\\s+"), " ")
+        .trim()
+
+    // ── "Complete the chat" exercise ──────────────────────────────────────
+
+    suspend fun prepareChatExercise() {
+        val snapshot = _state.value
+        if (snapshot.activeExercise != LearnExercise.CHAT) return
+        if (snapshot.chatChoices.isNotEmpty() || snapshot.chatPreparing) return
+        val item = snapshot.currentItem ?: return
+        _state.update { it.copy(chatPreparing = true, chatError = null) }
+        val question = snapshot.microQuestion?.takeIf { it.isNotBlank() } ?: item.spanishText
+        val session = snapshot.session
+        val replyResult = try {
+            runtime.generateTutorReply(
+                userTranscriptEs = question.take(400),
+                knownWords = (session?.knownWords ?: emptyList()).take(24),
+                focusWords = (listOfNotNull(item.targetWord) + (session?.focusWords ?: emptyList())).distinctBy { it.id }.take(4),
+                history = emptyList()
+            )
+        } catch (t: CancellationException) {
+            throw t
+        } catch (t: Throwable) {
+            recordCrash(t, "LearnViewModel.prepareChatExercise")
+            AiResult.Failure(t.message ?: "Chat reply failed", t)
+        }
+        val correct = when (replyResult) {
+            is AiResult.Success -> ChatChoice(
+                spanish = replyResult.value.replySpanish.trim().ifBlank { item.spanishText },
+                english = replyResult.value.englishGloss?.takeIf { it.isNotBlank() } ?: item.englishText,
+                correct = true
+            )
+            is AiResult.Failure -> ChatChoice(item.spanishText, item.englishText, correct = true)
+        }
+        val otherItem = session?.items?.firstOrNull { it.card.id != item.card.id }
+        var distractor = ChatChoice(
+            spanish = otherItem?.spanishText ?: "No entiendo, lo siento.",
+            english = otherItem?.englishText ?: "I don't understand, sorry.",
+            correct = false
+        )
+        if (normalizeEnglish(distractor.spanish) == normalizeEnglish(correct.spanish)) {
+            distractor = ChatChoice("No entiendo, lo siento.", "I don't understand, sorry.", false)
+        }
+        val choices = listOf(correct, distractor).shuffled(java.util.Random(item.card.id * 17L + 3L))
+        _state.update {
+            it.copy(
+                chatIncoming = question,
+                chatChoices = choices,
+                chatPreparing = false,
+                chatSelectedIndex = null,
+                chatBookmarked = false
+            )
+        }
+    }
+
+    fun chatSelect(index: Int) {
+        val snapshot = _state.value
+        if (snapshot.chatSelectedIndex != null) return
+        val choice = snapshot.chatChoices.getOrNull(index) ?: return
+        _state.update {
+            it.copy(
+                chatSelectedIndex = index,
+                comboStreak = if (choice.correct) it.comboStreak + 1 else 0
+            )
+        }
+    }
+
+    /** Bookmark the chosen phrase into a tiny local phrasebook. */
+    fun bookmarkChatPhrase() {
+        val snapshot = _state.value
+        val choice = snapshot.chatSelectedIndex?.let { snapshot.chatChoices.getOrNull(it) } ?: return
+        if (snapshot.chatBookmarked) return
+        val prefs = appContext?.getSharedPreferences("learn_phrasebook", Context.MODE_PRIVATE)
+        if (prefs != null) {
+            val existing = prefs.getStringSet("phrases", emptySet()).orEmpty()
+            prefs.edit().putStringSet("phrases", existing + "${choice.spanish}|${choice.english}").apply()
+        }
+        _state.update { it.copy(chatBookmarked = true) }
     }
 
     suspend fun submitMicroResponseSpeech(
@@ -676,10 +841,19 @@ class LearnViewModel(
                 microQuestion = null,
                 microQuestionEnglishGloss = null,
                 microQuestionBusy = false,
-                microQuestionError = null
+                microQuestionError = null,
+                chatIncoming = "",
+                chatChoices = emptyList(),
+                chatSelectedIndex = null,
+                chatPreparing = false,
+                chatError = null,
+                chatBookmarked = false
             )
         }
         if (_state.value.currentStage == LessonPlanner.LessonStage.MICRO_RESPONSE) prepareMicroQuestion()
+        if (_state.value.activeExercise == LearnExercise.CHAT) {
+            viewModelScope.launch(coroutineExceptionHandler) { prepareChatExercise() }
+        }
     }
 
     fun returnToUnitPath() {
@@ -717,6 +891,10 @@ class LearnViewModel(
                 _state.value.session?.let { prefetchMicroQuestions(it) }
             }
             if (_state.value.currentStage == LessonPlanner.LessonStage.MICRO_RESPONSE) prepareMicroQuestion()
+            prepareTranslateExercise()
+            if (_state.value.activeExercise == LearnExercise.CHAT) {
+                viewModelScope.launch(coroutineExceptionHandler) { prepareChatExercise() }
+            }
         }
     }
 
@@ -827,7 +1005,16 @@ class LearnViewModel(
         microBusy = false,
         microTranscript = null,
         microFeedback = null,
-        microError = null
+        microError = null,
+        translateBank = emptyList(),
+        translatePlaced = emptyList(),
+        translateChecked = null,
+        chatIncoming = "",
+        chatChoices = emptyList(),
+        chatSelectedIndex = null,
+        chatPreparing = false,
+        chatError = null,
+        chatBookmarked = false
     )
 
     private fun resetSessionAccumulators() {

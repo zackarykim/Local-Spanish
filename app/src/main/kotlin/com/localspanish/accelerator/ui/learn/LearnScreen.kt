@@ -9,10 +9,13 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,8 +26,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.draw.clip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -251,6 +256,20 @@ fun LearnScreen(onOpenMistakes: () -> Unit = {}, onOpenSettings: () -> Unit = {}
         }
     }
 
+    // Safety: (re)prepare the interactive exercise state if it is missing
+    // (e.g. after process recreation or entering an item another way).
+    LaunchedEffect(state.itemIndex, state.activeExercise) {
+        when (state.activeExercise) {
+            LearnExercise.TRANSLATE -> viewModel.prepareTranslateExercise()
+            LearnExercise.CHAT -> {
+                if (state.chatChoices.isEmpty() && !state.chatPreparing) {
+                    viewModel.launch { viewModel.prepareChatExercise() }
+                }
+            }
+            else -> Unit
+        }
+    }
+
     // Every branch renders visible content: the unit path, a loading card, a
     // retry/fallback card, the active lesson, or the celebration screen. The
     // center area can never be blank while the HUD and bottom nav are visible.
@@ -318,6 +337,19 @@ fun LearnScreen(onOpenMistakes: () -> Unit = {}, onOpenSettings: () -> Unit = {}
             onMicroContinue = { viewModel.launch { viewModel.advanceFromMicroResponseForUi() } },
             onMicroRetry = { viewModel.launch { viewModel.retryMicroResponse() } },
             onSpeechError = viewModel::reportSpeechError,
+            onTranslatePlace = viewModel::translatePlace,
+            onTranslateRemove = viewModel::translateRemove,
+            onTranslateCheck = viewModel::translateCheck,
+            onTranslateContinue = { viewModel.launch { viewModel.advanceFromClozeForUi() } },
+            onChatSelect = viewModel::chatSelect,
+            onChatBookmark = viewModel::bookmarkChatPhrase,
+            onChatContinue = { viewModel.launch { viewModel.advanceFromMicroResponseForUi() } },
+            onSpeak = { text ->
+                if (text.isNotBlank()) {
+                    audioPlayer.stop()
+                    audioPlayer.play(filePath = "", spokenText = text)
+                }
+            },
             clozeChallenge = viewModel.currentCloze()
         )
     }
@@ -421,6 +453,14 @@ private fun LessonContent(
     onMicroContinue: () -> Unit,
     onMicroRetry: () -> Unit,
     onSpeechError: (String) -> Unit,
+    onTranslatePlace: (Int) -> Unit,
+    onTranslateRemove: (Int) -> Unit,
+    onTranslateCheck: () -> Unit,
+    onTranslateContinue: () -> Unit,
+    onChatSelect: (Int) -> Unit,
+    onChatBookmark: () -> Unit,
+    onChatContinue: () -> Unit,
+    onSpeak: (String) -> Unit,
     clozeChallenge: ClozeChallenge
 ) {
     Column(Modifier.fillMaxSize()) {
@@ -434,22 +474,25 @@ private fun LessonContent(
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            ItemCard(
-                state = state,
-                item = item,
-                onReplay = onReplay,
-                onToggleSlowMode = onToggleSlowMode,
-                onRevealSpanish = onRevealSpanish,
-                onRevealEnglish = onRevealEnglish
-            )
+            val showSpotlight = state.activeExercise != LearnExercise.TRANSLATE && state.activeExercise != LearnExercise.CHAT
+            if (showSpotlight) {
+                ItemCard(
+                    state = state,
+                    item = item,
+                    onReplay = onReplay,
+                    onToggleSlowMode = onToggleSlowMode,
+                    onRevealSpanish = onRevealSpanish,
+                    onRevealEnglish = onRevealEnglish
+                )
+            }
 
-            when (state.currentStage) {
-                LessonPlanner.LessonStage.BLIND_LISTENING -> BlindListeningPanel(
+            when (state.activeExercise) {
+                LearnExercise.LISTEN -> BlindListeningPanel(
                     state = state,
                     onRate = onRate,
                     onAlreadyKnown = onAlreadyKnown
                 )
-                LessonPlanner.LessonStage.SHADOWING -> ShadowingPanel(
+                LearnExercise.SHADOW -> ShadowingPanel(
                     state = state,
                     microphoneGranted = microphoneGranted,
                     onPermissionRequired = onPermissionRequired,
@@ -459,7 +502,7 @@ private fun LessonContent(
                     onPhoneDictation = onPhoneDictation,
                     onError = onSpeechError
                 )
-                LessonPlanner.LessonStage.CLOZE_RECALL -> ClozePanel(
+                LearnExercise.CLOZE -> ClozePanel(
                     state = state,
                     challenge = clozeChallenge,
                     microphoneGranted = microphoneGranted,
@@ -470,7 +513,16 @@ private fun LessonContent(
                     onPhoneDictation = onPhoneDictation,
                     onError = onSpeechError
                 )
-                LessonPlanner.LessonStage.MICRO_RESPONSE -> MicroResponsePanel(
+                LearnExercise.TRANSLATE -> TranslateExercise(
+                    state = state,
+                    item = item,
+                    onPlace = onTranslatePlace,
+                    onRemove = onTranslateRemove,
+                    onCheck = onTranslateCheck,
+                    onContinue = onTranslateContinue,
+                    onSpeak = onSpeak
+                )
+                LearnExercise.SPEECH -> MicroResponsePanel(
                     state = state,
                     microphoneGranted = microphoneGranted,
                     onPermissionRequired = onPermissionRequired,
@@ -479,6 +531,15 @@ private fun LessonContent(
                     onRetry = onMicroRetry,
                     onPhoneDictation = onPhoneDictation,
                     onError = onSpeechError
+                )
+                LearnExercise.CHAT -> ChatExercise(
+                    state = state,
+                    item = item,
+                    onSelect = onChatSelect,
+                    onBookmark = onChatBookmark,
+                    onContinue = onChatContinue,
+                    onSpeak = onSpeak,
+                    onRetry = onMicroRetry
                 )
             }
 
@@ -489,7 +550,14 @@ private fun LessonContent(
 
 @Composable
 private fun LessonHud(state: LearnUiState) {
-    val stageLabel = stageTitle(state.currentStage)
+    val stageLabel = when (state.activeExercise) {
+        LearnExercise.LISTEN -> "Listen"
+        LearnExercise.SHADOW -> "Speak"
+        LearnExercise.CLOZE -> "Fill the blank"
+        LearnExercise.TRANSLATE -> "Translate"
+        LearnExercise.SPEECH -> "Real reply"
+        LearnExercise.CHAT -> "Chat reply"
+    }
     val itemNumber = state.currentItemNumber.coerceIn(1, LessonPlanner.ITEMS_PER_SESSION)
     val progress = itemNumber.toFloat() / LessonPlanner.ITEMS_PER_SESSION.toFloat()
 
@@ -511,7 +579,19 @@ private fun LessonHud(state: LearnUiState) {
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold
                 )
-                Text("Lesson", color = MutedText, style = MaterialTheme.typography.bodySmall)
+                if (state.comboStreak >= 2) {
+                    Surface(color = AccentPrimary.copy(alpha = 0.18f), shape = RoundedCornerShape(999.dp), border = BorderStroke(1.dp, AccentPrimary)) {
+                        Text(
+                            "COMBO x${state.comboStreak}",
+                            color = AccentPrimary,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
+                        )
+                    }
+                } else {
+                    Text("Lesson", color = MutedText, style = MaterialTheme.typography.bodySmall)
+                }
             }
             Box(Modifier.fillMaxWidth().height(8.dp).background(BottomLip, RoundedCornerShape(999.dp))) {
                 Box(Modifier.fillMaxWidth(progress).height(8.dp).background(SuccessEmerald, RoundedCornerShape(999.dp)))
@@ -946,6 +1026,337 @@ private fun MicroResponsePanel(
 }
 
 // ───────────────────────────── Shared pieces ─────────────────────────────
+
+// ───────────────────────────── Stage 3b: Translate (word bank) ─────────────────────────────
+
+@Composable
+private fun TranslateExercise(
+    state: LearnUiState,
+    item: LessonItem,
+    onPlace: (Int) -> Unit,
+    onRemove: (Int) -> Unit,
+    onCheck: () -> Unit,
+    onContinue: () -> Unit,
+    onSpeak: (String) -> Unit
+) {
+    val checked = state.translateChecked
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(
+            "Translate this sentence",
+            color = AccentPrimary,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold
+        )
+
+        // Character + speech bubble with the Spanish sentence.
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+            Box(
+                modifier = Modifier
+                    .size(62.dp)
+                    .clip(CircleShape)
+                    .background(AccentPrimary.copy(alpha = 0.20f)),
+                contentAlignment = Alignment.Center
+            ) { Text("👩🏽", fontSize = 28.sp) }
+            Surface(
+                color = Color(0xFF182026),
+                shape = RoundedCornerShape(topStart = 4.dp, topEnd = 16.dp, bottomEnd = 16.dp, bottomStart = 16.dp),
+                border = BorderStroke(1.dp, OutlineSubtle),
+                modifier = Modifier.weight(1f)
+            ) {
+                Column(Modifier.padding(horizontal = 12.dp, vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Surface(
+                        onClick = { onSpeak(item.spanishText) },
+                        shape = CircleShape,
+                        color = AccentSecondary.copy(alpha = 0.16f),
+                        modifier = Modifier.size(30.dp)
+                    ) { Box(contentAlignment = Alignment.Center) { Text("🔊", fontSize = 13.sp) } }
+                    FlowRowWords(
+                        text = item.spanishText,
+                        color = TextPrimary,
+                        onWordTap = { word -> onSpeak(word) }
+                    )
+                }
+            }
+        }
+
+        // Ruled answer area: assembled English pills over ruled lines.
+        Surface(
+            color = SurfaceContainerLow,
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, OutlineSubtle),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (state.translatePlaced.isEmpty()) {
+                    Text("Tap the words below to build the English sentence.", color = MutedText, style = MaterialTheme.typography.bodySmall)
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    state.translatePlaced.forEachIndexed { placedIndex, bankIndex ->
+                        val word = state.translateBank.getOrNull(bankIndex).orEmpty()
+                        Surface(
+                            onClick = { onRemove(placedIndex) },
+                            shape = RoundedCornerShape(10.dp),
+                            color = SurfaceContainerHigh,
+                            border = BorderStroke(1.dp, AccentPrimary.copy(alpha = 0.5f))
+                        ) {
+                            Text(word, color = TextPrimary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp))
+                        }
+                    }
+                }
+                repeat(2) {
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(OutlineSubtle))
+                }
+            }
+        }
+
+        // Word bank: used words stay in place but dim out.
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            state.translateBank.forEachIndexed { index, word ->
+                val used = index in state.translatePlaced
+                Surface(
+                    onClick = { if (!used) onPlace(index) },
+                    enabled = !used && checked == null,
+                    shape = RoundedCornerShape(10.dp),
+                    color = if (used) SurfaceContainerLow else SurfaceContainerHigh,
+                    border = BorderStroke(1.dp, if (used) OutlineSubtle.copy(alpha = 0.4f) else OutlineStrong),
+                    modifier = Modifier.heightIn(min = 40.dp)
+                ) {
+                    Text(
+                        word,
+                        color = if (used) MutedText.copy(alpha = 0.35f) else TextPrimary,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                    )
+                }
+            }
+        }
+
+        if (checked == null) {
+            TactileButton(
+                onClick = onCheck,
+                enabled = state.translatePlaced.isNotEmpty(),
+                accent = AccentPrimary,
+                accentLip = AccentPrimaryLip,
+                contentColor = CanvasBackground,
+                minHeight = 54.dp,
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("CHECK", fontWeight = FontWeight.Bold) }
+        } else {
+            Surface(
+                color = (if (checked) SuccessEmerald else DangerRed).copy(alpha = 0.14f),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, (if (checked) SuccessEmerald else DangerRed).copy(alpha = 0.5f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(
+                        if (checked) "Nicely done" else "Almost!",
+                        color = if (checked) SuccessEmerald else DangerRed,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                    if (!checked) {
+                        Text("Correct translation: ${item.englishText}", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+            TactileButton(
+                onClick = onContinue,
+                accent = SuccessEmerald,
+                accentLip = SuccessEmeraldLip,
+                contentColor = CanvasBackground,
+                minHeight = 54.dp,
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("CONTINUE", fontWeight = FontWeight.Bold) }
+        }
+    }
+}
+
+// ───────────────────────────── Stage 4b: Complete the chat ─────────────────────────────
+
+@Composable
+private fun ChatExercise(
+    state: LearnUiState,
+    item: LessonItem,
+    onSelect: (Int) -> Unit,
+    onBookmark: () -> Unit,
+    onContinue: () -> Unit,
+    onSpeak: (String) -> Unit,
+    onRetry: () -> Unit
+) {
+    val selected = state.chatSelectedIndex?.let { state.chatChoices.getOrNull(it) }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Text(
+                "Complete the chat",
+                color = AccentPrimary,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f)
+            )
+        }
+
+        // Incoming tutor message (left).
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+            ChatAvatar(face = "👩🏽", accent = SuccessEmerald)
+            Surface(
+                color = Color(0xFF182026),
+                shape = RoundedCornerShape(topStart = 4.dp, topEnd = 16.dp, bottomEnd = 16.dp, bottomStart = 16.dp),
+                border = BorderStroke(1.dp, OutlineSubtle),
+                modifier = Modifier.weight(1f)
+            ) {
+                Column(Modifier.padding(horizontal = 12.dp, vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Tutor", color = SuccessEmerald, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        Surface(
+                            onClick = { onSpeak(state.chatIncoming) },
+                            shape = CircleShape,
+                            color = SuccessEmerald.copy(alpha = 0.16f),
+                            modifier = Modifier.size(28.dp)
+                        ) { Box(contentAlignment = Alignment.Center) { Text("🔊", fontSize = 12.sp) } }
+                    }
+                    if (state.chatPreparing) {
+                        Text("Preparing the conversation…", color = MutedText, style = MaterialTheme.typography.bodySmall)
+                    } else {
+                        Text(
+                            state.chatIncoming.ifBlank { item.spanishText },
+                            color = TextPrimary,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
+            }
+        }
+
+        // User reply bubble (right).
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+            Surface(
+                color = if (selected != null) AccentSecondary.copy(alpha = 0.18f) else SurfaceContainerLow,
+                shape = RoundedCornerShape(topStart = 16.dp, topEnd = 4.dp, bottomEnd = 16.dp, bottomStart = 16.dp),
+                border = BorderStroke(1.dp, if (selected != null) AccentSecondary.copy(alpha = 0.55f) else OutlineSubtle),
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    selected?.spanish ?: "Tap a reply below…",
+                    color = if (selected != null) TextPrimary else MutedText,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                )
+            }
+            ChatAvatar(face = "👨🏽", accent = AccentPrimary)
+        }
+
+        if (state.chatError != null) {
+            FeedbackText(state.chatError ?: "", DangerRed)
+            OutlinedButton(onClick = onRetry, modifier = Modifier.heightIn(min = 44.dp)) { Text("Retry chat") }
+        }
+
+        // Two stacked Spanish choices.
+        state.chatChoices.forEachIndexed { index, choice ->
+            val isSelected = state.chatSelectedIndex == index
+            Surface(
+                onClick = { onSelect(index) },
+                enabled = state.chatSelectedIndex == null,
+                shape = RoundedCornerShape(14.dp),
+                color = when {
+                    isSelected && choice.correct -> SuccessEmerald.copy(alpha = 0.18f)
+                    isSelected -> DangerRed.copy(alpha = 0.16f)
+                    else -> SurfaceContainerHigh
+                },
+                border = BorderStroke(
+                    1.dp,
+                    when {
+                        isSelected && choice.correct -> SuccessEmerald
+                        isSelected -> DangerRed
+                        else -> OutlineSubtle
+                    }
+                ),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+            ) {
+                Text(
+                    choice.spanish,
+                    color = TextPrimary,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                )
+            }
+        }
+
+        // Feedback drawer + meaning + bookmark.
+        if (selected != null) {
+            Surface(
+                color = Color(0xFF0E2B1E),
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(1.dp, SuccessEmerald.copy(alpha = 0.5f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                if (selected.correct) "Nicely done." else "Not quite - here's the meaning:",
+                                color = SuccessEmerald,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text("Meaning: ${selected.english}", color = TextPrimary, style = MaterialTheme.typography.bodySmall)
+                        }
+                        Surface(
+                            onClick = onBookmark,
+                            shape = CircleShape,
+                            color = if (state.chatBookmarked) AccentPrimary.copy(alpha = 0.25f) else SurfaceContainerHigh,
+                            border = BorderStroke(1.dp, if (state.chatBookmarked) AccentPrimary else OutlineSubtle),
+                            modifier = Modifier.size(44.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(if (state.chatBookmarked) "🔖" else "☆", fontSize = 18.sp, color = if (state.chatBookmarked) AccentPrimary else TextSecondary)
+                            }
+                        }
+                    }
+                    TactileButton(
+                        onClick = onContinue,
+                        accent = SuccessEmerald,
+                        accentLip = SuccessEmeraldLip,
+                        contentColor = CanvasBackground,
+                        minHeight = 50.dp,
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text("CONTINUE", fontWeight = FontWeight.Bold) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChatAvatar(face: String, accent: Color) {
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .clip(CircleShape)
+            .background(accent.copy(alpha = 0.2f))
+            .border(1.dp, accent.copy(alpha = 0.6f), CircleShape),
+        contentAlignment = Alignment.Center
+    ) { Text(face, fontSize = 18.sp) }
+}
+
+/** Dotted-underline Spanish words; tapping speaks the word. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FlowRowWords(text: String, color: Color, onWordTap: (String) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        com.localspanish.accelerator.domain.lesson.SpanishTokenization.wordTokens(text).forEach { token ->
+            Text(
+                token.text,
+                color = color,
+                style = MaterialTheme.typography.bodyMedium,
+                textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
+                modifier = Modifier
+                    .clickable { onWordTap(token.text) }
+                    .padding(horizontal = 1.dp, vertical = 2.dp)
+            )
+        }
+    }
+}
 
 @Composable
 private fun StageCard(title: String, accent: Color, content: @Composable () -> Unit) {
