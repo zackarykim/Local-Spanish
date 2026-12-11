@@ -75,51 +75,53 @@ The "sentences" array must contain exactly $count items. Required per item: "spa
         val focusCsv = focusWords.take(8).joinToString(", ") { "${it.spanish}=${it.english}" }.ifBlank { "(choose from known words)" }
         val topic = topicHint?.trim()?.takeIf { it.isNotEmpty() } ?: PODCAST_SCENARIOS.random()
         return """
-Write a short, interesting STORY in Spanish for two people, as a dialogue for an offline podcast. The two speakers ("female" and "male") are CHARACTERS in the story - give them names, a place, and a goal - not hosts explaining words.
+Write a fun, coherent mini-STORY in Spanish for two characters, as an interactive story episode for an offline app. The characters talk to each other; a narrator sets the scene between moments.
 
-THE TOPIC / STORY SUBJECT (this is the heart of the story; stay on it from the first line to the last):
+THE TOPIC (the story must be about this from the first line to the last):
 $topic
 
+CAST:
+- "speaker_a": one character (female voice)
+- "speaker_b": the other character (male voice)
+- "narrator": short scene-setting lines (1-2 sentences)
+
 STORY SHAPE (must have all of these):
-- Opening: who they are, where they are, and what they want today.
-- Middle: something goes wrong or an unexpected detail appears. They react with real emotion (surprise, worry, laughter).
-- Resolution: they solve it together in a satisfying way, and end with a warm closing line.
+- The narrator opens with the place and the mood.
+- speaker_a and speaker_b talk: they want something, a small problem appears, they react with real emotion, and they solve it together.
+- The narrator may set a new beat once or twice ("Más tarde…", "De repente…").
+- A warm closing line at the end.
 
 COHERENCE RULES (most important):
-- Every turn must directly answer or react to the PREVIOUS turn: question -> answer, statement -> reaction, problem -> solution. If A asks something, B answers that exact thing.
-- Keep the same place, the same two people, and the same problem from the first line to the last. Never jump to a new topic.
-- Make it interesting: concrete details (what they see, hear, hold), small surprises, humor, and stakes. No surreal twists, no shocking news, no invented facts about real people or politics.
-- Never say "la palabra X significa Y" and never read a vocabulary list.
+- Every turn must directly answer or react to the PREVIOUS turn: question -> answer, problem -> solution.
+- Keep the same place, the same two people, and the same problem. Never jump to a new topic.
+- Concrete and interesting: what they see, hold, hear; small surprises; humor. No surreal twists, no news, no real people or politics.
+- Never explain vocabulary and never list words.
 - Re-read each turn before writing the next: it must make sense with the one before.
 
-FOCUS_WORDS (weave each one naturally into the story if it fits; never list them):
+LENGTH:
+- 6 to 10 turns total (4 is the absolute minimum for very small models).
+- Each turn is 8 to 20 Spanish words.
+- Every turn needs an accurate concise English translation.
+
+FOCUS_WORDS (use naturally if they fit):
 $focusCsv
 
-KNOWN_WORDS_CSV (85-92% of words should come from known words plus focus words; introduce few unknown words):
+KNOWN_WORDS_CSV (85-92% of words should come from known words plus focus words):
 $knownCsv
-
-LENGTH AND STRUCTURE (strict):
-- 10 to 16 alternating dialogue segments (4 is the absolute minimum for very small models).
-- Each segment is 12 to 24 Spanish words, a real conversational turn.
-- Alternate speaker labels strictly: "female", then "male", then "female", and so on.
-- Every Spanish segment needs an accurate concise English gloss.
-- estimatedDurationMinutes should be between 3.0 and 5.0.
-- Title and topicTag are short plain strings.
-- knownRatioPercent should be an integer estimate from 85 to 92.
 
 JSON schema:
 {
-  "title": "short title",
+  "title": "El misterio del wifi",
   "topicTag": "short-tag",
-  "estimatedDurationMinutes": 3.5,
   "knownRatioPercent": 88,
   "segments": [
-    {"speaker":"female","spanishText":"...","englishText":"..."},
-    {"speaker":"male","spanishText":"...","englishText":"..."}
+    {"role":"narrator","spanish":"...","english":"..."},
+    {"role":"speaker_a","spanish":"...","english":"..."},
+    {"role":"speaker_b","spanish":"...","english":"..."}
   ]
 }
 
-Required fields: title string, topicTag string, segments array. Each segment requires speaker string, spanishText string, englishText string. Optional numeric fields: estimatedDurationMinutes, knownRatioPercent.
+Required fields: title string, segments array. Each segment requires role ("narrator", "speaker_a" or "speaker_b"), spanish string, english string. Optional: topicTag, knownRatioPercent.
 """.trimIndent()
     }
 

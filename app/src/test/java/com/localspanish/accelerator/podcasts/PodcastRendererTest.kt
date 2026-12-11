@@ -47,7 +47,7 @@ class PodcastRendererTest {
         )
 
         assertEquals(listOf("female_sid", "male_sid", "female_sid"), requestedVoices.map { it.second })
-        assertEquals(listOf("female", "male", "female"), rendered.segments.map { it.speaker })
+        assertEquals(listOf("speaker_a", "speaker_b", "speaker_a"), rendered.segments.map { it.speaker })
 
         // Three 500ms segments + two 100ms silences.
         assertEquals(1700L, rendered.durationMs)
@@ -65,8 +65,9 @@ class PodcastRendererTest {
 
     @Test
     fun `speaker normalization and active segment lookup`() {
-        assertEquals("female", PodcastRenderer.normalizeSpeaker("F", 0))
-        assertEquals("male", PodcastRenderer.normalizeSpeaker("man", 0))
+        assertEquals("speaker_a", PodcastRenderer.normalizeSpeaker("F", 0))
+        assertEquals("speaker_b", PodcastRenderer.normalizeSpeaker("man", 0))
+        assertEquals("narrator", PodcastRenderer.normalizeSpeaker("narrator", 0))
         val segments = listOf(
             RenderedPodcastSegment("female", "a", "a", 0, 1000),
             RenderedPodcastSegment("male", "b", "b", 1200, 2000),

@@ -180,16 +180,18 @@ open class LocalAiRuntime(
             PodcastSegmentDto(speaker = speaker, spanishText = spanish, englishText = english)
 
         val built = listOf(
-            line("female", "¡Hola! Hoy caminamos por el mercado y hablamos de $topic. ¡Qué tarde tan bonita!", "Hi! Today we walk through the market and talk about $topic. What a beautiful afternoon!"),
-            line("male", "Sí, pero tengo un problema: no encuentro mi cartera. Creo que la dejé en casa sin querer.", "Yes, but I have a problem: I can't find my wallet. I think I left it at home by accident."),
-            line("female", "No te preocupes. ¿Qué necesitas comprar? Podemos compartir lo que tengo en mi bolsa.", "Don't worry. What do you need to buy? We can share what I have in my bag."),
-            line("male", "Quería manzanas y queso para la cena. Mi hermana viene a visitarme hoy y no quiero llegar sin nada.", "I wanted apples and cheese for dinner. My sister is visiting me today and I don't want to arrive with nothing."),
-            line("female", "¡Mira! Estas manzanas están perfectas. Y el queso de aquel puesto es muy bueno. Yo invito la primera ronda.", "Look! These apples are perfect. And the cheese at that stall is very good. I'll pay for the first round."),
-            line("male", "Gracias, eres muy amable. Oye… espera. ¿Esa cartera en el suelo, junto a la mesa, no es la tuya?", "Thanks, you're very kind. Hey… wait. That wallet on the floor, next to the table, isn't it yours?"),
-            line("female", "¡No puede ser! Es la tuya. La dejaste bajo la silla cuando te ataste el zapato.", "It can't be! It's yours. You left it under the chair when you tied your shoe."),
-            line("male", "¡Qué alegría! Se me cayó sin darme cuenta. Ahora sí puedo pagar la cena y el postre.", "What a relief! It fell without me noticing. Now I can pay for dinner and dessert."),
-            line("female", "Entonces compra tú las manzanas, y yo elijo algo dulce para el café de después.", "Then you buy the apples, and I'll pick something sweet for coffee afterwards."),
-            line("male", "Trato hecho. Y al final, un café juntos: esta tarde terminó mucho mejor de lo que empezó.", "Deal. And at the end, a coffee together: this afternoon ended much better than it started.")
+            line("narrator", "Es una tarde tranquila en el mercado del barrio. Dos amigos, Ana y Luis, caminan y hablan de $topic.", "It's a quiet afternoon at the neighborhood market. Two friends, Ana and Luis, walk and talk about $topic."),
+            line("speaker_a", "¡Hola! Hoy caminamos por el mercado y hablamos de $topic. ¡Qué tarde tan bonita!", "Hi! Today we walk through the market and talk about $topic. What a beautiful afternoon!"),
+            line("speaker_b", "Sí, pero tengo un problema: no encuentro mi cartera. Creo que la dejé en casa sin querer.", "Yes, but I have a problem: I can't find my wallet. I think I left it at home by accident."),
+            line("speaker_a", "No te preocupes. ¿Qué necesitas comprar? Podemos compartir lo que tengo en mi bolsa.", "Don't worry. What do you need to buy? We can share what I have in my bag."),
+            line("speaker_b", "Quería manzanas y queso para la cena. Mi hermana viene a visitarme hoy y no quiero llegar sin nada.", "I wanted apples and cheese for dinner. My sister is visiting me today and I don't want to arrive with nothing."),
+            line("narrator", "Caminan entre puestos de fruta y flores. De repente, Ana se detiene y mira el suelo.", "They walk between fruit and flower stalls. Suddenly, Ana stops and looks at the floor."),
+            line("speaker_a", "¡Mira! Estas manzanas están perfectas. Y el queso de aquel puesto es muy bueno. Yo invito la primera ronda.", "Look! These apples are perfect. And the cheese at that stall is very good. I'll pay for the first round."),
+            line("speaker_b", "Gracias, eres muy amable. Oye… espera. ¿Esa cartera en el suelo, junto a la mesa, no es la tuya?", "Thanks, you're very kind. Hey… wait. That wallet on the floor, next to the table, isn't it yours?"),
+            line("speaker_a", "¡No puede ser! Es la tuya. La dejaste bajo la silla cuando te ataste el zapato.", "It can't be! It's yours. You left it under the chair when you tied your shoe."),
+            line("speaker_b", "¡Qué alegría! Se me cayó sin darme cuenta. Ahora sí puedo pagar la cena y el postre.", "What a relief! It fell without me noticing. Now I can pay for dinner and dessert."),
+            line("narrator", "Los dos ríen. Compran la fruta, el queso, y un café para el camino.", "Both laugh. They buy the fruit, the cheese, and a coffee for the road."),
+            line("speaker_a", "Al final, un café juntos: esta tarde terminó mucho mejor de lo que empezó.", "In the end, a coffee together: this afternoon ended much better than it started.")
         )
         return PodcastScriptDto(
             title = "Historia de dos amigos · $topic",
@@ -1037,8 +1039,8 @@ $schemaInstructions
             "Reply ONLY with valid JSON, no <think> tags: {\"sentences\":[{\"spanish\":\"...\",\"english\":\"...\",\"grammarNote\":\"...\",\"knownRatioPercent\":90,\"targetWordUsed\":true}]}. Required fields are spanish and english strings."
 
         private const val PODCAST_SCHEMA_REMINDER =
-            "Reply ONLY with valid JSON, no <think> tags: {\"title\":\"...\",\"topicTag\":\"...\",\"estimatedDurationMinutes\":3.0,\"knownRatioPercent\":88,\"segments\":[{\"speaker\":\"female\",\"spanishText\":\"...\",\"englishText\":\"...\"}]}. " +
-                "segments must contain 10-16 alternating female/male turns, each 12-24 Spanish words. It is a coherent story between two characters: every turn must answer or react to the previous turn, stay in the same place and problem, and never list vocabulary words."
+            "Reply ONLY with valid JSON, no  thinking tags: {\"title\":\"...\",\"topicTag\":\"...\",\"segments\":[{\"role\":\"narrator\",\"spanish\":\"...\",\"english\":\"...\"},{\"role\":\"speaker_a\",\"spanish\":\"...\",\"english\":\"...\"},{\"role\":\"speaker_b\",\"spanish\":\"...\",\"english\":\"...\"}]}. " +
+                "6-10 turns (4 minimum). It is a coherent story: the narrator sets the scene, then speaker_a and speaker_b talk. Every turn must answer or react to the previous turn, stay in the same place and problem, and never list vocabulary words."
 
         private const val TUTOR_SCHEMA_REMINDER =
             "Reply ONLY with valid JSON, no <think> tags: {\"replySpanish\":\"...\",\"correctionSpanish\":null,\"explanationShort\":null,\"englishGloss\":null}. replySpanish must have 1-2 sentences."

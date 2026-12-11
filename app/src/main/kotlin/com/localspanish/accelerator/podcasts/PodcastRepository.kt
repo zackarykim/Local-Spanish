@@ -25,7 +25,7 @@ class PodcastRepository(
         topicHint: String? = null,
         onProgress: (String) -> Unit = {}
     ): AiResult<PodcastEpisodeEntity> = runAi {
-        onProgress("1/2 Writing 10-14 line script…")
+        onProgress("1/2 Writing your story…")
         val wordDao = database.wordDao()
 
         val recentlyLearned = wordDao.getRecentlyLearned(12)
@@ -41,31 +41,22 @@ class PodcastRepository(
         )
         val script = when (scriptResult) {
             is AiResult.Success -> scriptResult.value
-            is AiResult.Failure -> throw LocalAiException(scriptResult.message ?: "Podcast script generation failed", scriptResult.cause)
+            is AiResult.Failure -> throw LocalAiException(scriptResult.message ?: "Story generation failed", scriptResult.cause)
         }
-        onProgress("2/2 Rendering audio (0/${script.segments.size})…")
+        onProgress("2/2 Saving your story…")
 
-        val audioDir = (context.getExternalFilesDir("podcasts") ?: context.filesDir.resolve("podcasts")).apply { mkdirs() }
-        val outputFile = File(audioDir, "podcast_${System.currentTimeMillis()}.wav")
-
-        val rendered = PodcastRenderer.renderTwoVoicePcm16(
-            script = script,
-            outputFile = outputFile,
-            synthesizeSpeech = { text, voiceId, segmentOutput ->
-                val synthResult = runtime.synthesizeSpeech(text, voiceId, segmentOutput)
-                when (synthResult) {
-                    is AiResult.Success -> synthResult.value
-                    is AiResult.Failure -> throw LocalAiException(synthResult.message ?: "TTS synthesis failed", synthResult.cause)
-                }
-            },
-            femaleVoiceId = prefs.getString(KEY_FEMALE_VOICE, "female").orEmpty().ifBlank { "female" },
-            maleVoiceId = prefs.getString(KEY_MALE_VOICE, "male").orEmpty().ifBlank { "male" },
-            onSegmentProgress = { current, total ->
-                onProgress("2/2 Rendering audio ($current/$total)…")
-            }
-        )
-
-        val spanishText = rendered.segments.joinToString(" ") { it.spanishText }
+        // The story player synthesizes each line on demand with the right
+        // character voice, so generation no longer pre-renders a full WAV.
+        val segments = script.segments.mapIndexed { index, segment ->
+            RenderedPodcastSegment(
+                speaker = segment.speaker,
+                spanishText = segment.spanishText,
+                englishText = segment.englishText,
+                startMs = index * ESTIMATED_MS_PER_LINE,
+                endMs = (index + 1) * ESTIMATED_MS_PER_LINE
+            )
+        }
+        val spanishText = segments.joinToString(" ") { it.spanishText }
         val knownRatio = script.knownRatioPercent
             ?: KnownWordMatcher.knownRatioPercent(
                 spanishText = spanishText,
@@ -74,13 +65,13 @@ class PodcastRepository(
             ).coerceIn(0, 100)
 
         val episode = PodcastEpisodeEntity(
-            title = script.title.trim().ifEmpty { "Episodio local" },
+            title = script.title.trim().ifEmpty { "Historia local" },
             topicTag = script.topicTag.trim().ifEmpty { topicHint?.trim().orEmpty().ifBlank { "everyday" } },
             focusWordIdsJson = gson.toJson(focusWords.map { it.id }),
             knownRatioPercent = knownRatio,
-            durationMs = rendered.durationMs,
-            audioFilePath = rendered.audioFile.absolutePath,
-            segmentsJson = gson.toJson(rendered.segments),
+            durationMs = segments.size * ESTIMATED_MS_PER_LINE,
+            audioFilePath = "",
+            segmentsJson = gson.toJson(segments),
             createdAt = System.currentTimeMillis()
         )
 
@@ -165,8 +156,9 @@ class PodcastRepository(
         const val AUTO_GENERATE_WORDS_ADVANCED = 10
         private const val PREFS_NAME = "podcast_generation"
         private const val KEY_LAST_AUTO_KNOWN_COUNT = "last_auto_known_count"
-        private const val KEY_FEMALE_VOICE = "female_voice_id"
-        private const val KEY_MALE_VOICE = "male_voice_id"
+
+        /** Rough per-line duration used for the saved episode estimate. */
+        private const val ESTIMATED_MS_PER_LINE = 4_000L
     }
 }
 

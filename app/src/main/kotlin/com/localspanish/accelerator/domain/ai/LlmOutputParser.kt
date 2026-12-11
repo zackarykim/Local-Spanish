@@ -42,7 +42,8 @@ object LlmOutputParser {
     fun parsePodcastScript(raw: String): PodcastScriptDto {
         val root = JsonPayload.parseOutermostObject(raw)
         val title = JsonPayload.requireString(root, "title").trim()
-        val topicTag = JsonPayload.requireString(root, "topicTag").trim()
+        // Stories don't require a topic tag; default to the title's tag later.
+        val topicTag = JsonPayload.optionalString(root, "topicTag")?.trim().orEmpty()
         val segmentsArray = JsonPayload.requireArray(root, "segments")
         if (segmentsArray.size() == 0) throw MalformedAiOutputException("Required array 'segments' is empty")
 
@@ -50,14 +51,22 @@ object LlmOutputParser {
         for ((index, element) in segmentsArray.withIndex()) {
             if (!element.isJsonObject) throw MalformedAiOutputException("segments[$index] must be an object")
             val item: JsonObject = element.asJsonObject
-            val speakerRaw = JsonPayload.requireString(item, "speaker").trim().lowercase()
-            val speaker = when (speakerRaw) {
-                "female", "f", "woman", "speaker_female", "speaker1", "host_female" -> "female"
-                "male", "m", "man", "speaker_male", "speaker2", "host_male" -> "male"
-                else -> throw MalformedAiOutputException("segments[$index].speaker must be 'female' or 'male'")
+            val roleRaw = (JsonPayload.optionalString(item, "role")
+                ?: JsonPayload.optionalString(item, "speaker") ?: "").trim().lowercase()
+            val speaker = when (roleRaw) {
+                "narrator", "narrador", "narrative", "host_narrator" -> "narrator"
+                "speaker_a", "speaker a", "host_a", "a", "female", "f", "woman", "speaker1", "host_female" -> "speaker_a"
+                "speaker_b", "speaker b", "host_b", "b", "male", "m", "man", "speaker2", "host_male" -> "speaker_b"
+                else -> if (index % 2 == 0) "speaker_a" else "speaker_b"
             }
-            val spanishText = sanitizePodcastLine(JsonPayload.requireString(item, "spanishText"))
-            val englishText = sanitizePodcastLine(JsonPayload.requireString(item, "englishText"))
+            val spanishRaw = JsonPayload.optionalString(item, "spanish")
+                ?: JsonPayload.optionalString(item, "spanishText")
+                ?: throw MalformedAiOutputException("segments[$index] requires 'spanish'")
+            val englishRaw = JsonPayload.optionalString(item, "english")
+                ?: JsonPayload.optionalString(item, "englishText")
+                ?: ""
+            val spanishText = sanitizePodcastLine(spanishRaw)
+            val englishText = sanitizePodcastLine(englishRaw)
             val startMs = JsonPayload.optionalNumber(item, "startMs")?.toLong()
             val endMs = JsonPayload.optionalNumber(item, "endMs")?.toLong()
             if (startMs != null && startMs < 0) throw MalformedAiOutputException("startMs must be non-negative")
@@ -65,6 +74,7 @@ object LlmOutputParser {
             if (startMs != null && endMs != null && endMs < startMs) {
                 throw MalformedAiOutputException("endMs must not precede startMs")
             }
+            if (spanishText.isBlank()) continue
             segments.add(
                 PodcastSegmentDto(
                     speaker = speaker,
@@ -114,8 +124,15 @@ object LlmOutputParser {
             val duplicate = recentKeys.any { previous -> previous == key || similarPodcastLine(previous, key) }
             if (duplicate) continue
 
-            val adjusted = if (kept.isNotEmpty() && kept.last().speaker == segment.speaker) {
-                segment.copy(speaker = if (segment.speaker == "female") "male" else "female")
+            val flipped = when (segment.speaker) {
+                "speaker_a" -> "speaker_b"
+                "speaker_b" -> "speaker_a"
+                "female" -> "male"
+                "male" -> "female"
+                else -> segment.speaker // narrator may speak twice in a row
+            }
+            val adjusted = if (kept.isNotEmpty() && kept.last().speaker == segment.speaker && flipped != segment.speaker) {
+                segment.copy(speaker = flipped)
             } else {
                 segment
             }

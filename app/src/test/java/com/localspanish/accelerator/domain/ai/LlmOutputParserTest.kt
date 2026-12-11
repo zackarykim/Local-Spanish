@@ -67,9 +67,26 @@ class LlmOutputParserTest {
         assertEquals("Un café sencillo", script.title)
         assertEquals("everyday", script.topicTag)
         assertEquals(2, script.segments.size)
-        assertEquals("female", script.segments[0].speaker)
-        assertEquals("male", script.segments[1].speaker)
+        assertEquals("speaker_a", script.segments[0].speaker)
+        assertEquals("speaker_b", script.segments[1].speaker)
         assertEquals(3.0, script.estimatedDurationMinutes ?: 0.0, 0.001)
+    }
+
+    @Test
+    fun `parses story roles narrator and speakers`() {
+        val raw = """
+            {"title":"El misterio del wifi","segments":[
+              {"role":"narrator","spanish":"Era una tarde tranquila.","english":"It was a quiet afternoon."},
+              {"role":"speaker_a","spanish":"¿Dónde está el wifi?","english":"Where is the wifi?"},
+              {"role":"speaker_b","spanish":"No lo sé, pero lo busco.","english":"I don't know, but I'll look for it."}
+            ]}
+        """.trimIndent()
+        val script = LlmOutputParser.parsePodcastScript(raw)
+        assertEquals(3, script.segments.size)
+        assertEquals("narrator", script.segments[0].speaker)
+        assertEquals("speaker_a", script.segments[1].speaker)
+        assertEquals("speaker_b", script.segments[2].speaker)
+        assertEquals("It was a quiet afternoon.", script.segments[0].englishText)
     }
 
     @Test

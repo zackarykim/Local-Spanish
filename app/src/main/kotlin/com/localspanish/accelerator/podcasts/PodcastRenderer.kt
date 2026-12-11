@@ -53,7 +53,7 @@ object PodcastRenderer {
                 for ((index, segment) in script.segments.withIndex()) {
                     runCatching { onSegmentProgress(index + 1, script.segments.size) }
                     val speaker = normalizeSpeaker(segment.speaker, index)
-                    val voiceId = if (speaker == "female") femaleVoiceId else maleVoiceId
+                    val voiceId = if (speaker == "speaker_b") maleVoiceId else femaleVoiceId
                     val spanish = segment.spanishText.trim()
                     if (spanish.isEmpty()) continue
 
@@ -189,9 +189,10 @@ object PodcastRenderer {
     fun normalizeSpeaker(rawSpeaker: String, index: Int): String {
         val normalized = rawSpeaker.trim().lowercase()
         return when (normalized) {
-            "female", "f", "woman", "speaker_female", "speaker1", "host_female" -> "female"
-            "male", "m", "man", "speaker_male", "speaker2", "host_male" -> "male"
-            else -> if (index % 2 == 0) "female" else "male"
+            "narrator", "narrador", "narrative" -> "narrator"
+            "speaker_a", "speaker a", "host_a", "a", "female", "f", "woman", "speaker_female", "speaker1", "host_female" -> "speaker_a"
+            "speaker_b", "speaker b", "host_b", "b", "male", "m", "man", "speaker_male", "speaker2", "host_male" -> "speaker_b"
+            else -> if (index % 2 == 0) "speaker_a" else "speaker_b"
         }
     }
 }
