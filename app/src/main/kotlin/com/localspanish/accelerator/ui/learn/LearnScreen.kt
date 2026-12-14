@@ -340,10 +340,10 @@ fun LearnScreen(onOpenMistakes: () -> Unit = {}, onOpenSettings: () -> Unit = {}
             onTranslatePlace = viewModel::translatePlace,
             onTranslateRemove = viewModel::translateRemove,
             onTranslateCheck = viewModel::translateCheck,
-            onTranslateContinue = { viewModel.launch { viewModel.advanceFromClozeForUi() } },
+            onTranslateContinue = { viewModel.launch { viewModel.advanceFromCurrentExerciseForUi() } },
             onChatSelect = viewModel::chatSelect,
             onChatBookmark = viewModel::bookmarkChatPhrase,
-            onChatContinue = { viewModel.launch { viewModel.advanceFromMicroResponseForUi() } },
+            onChatContinue = { viewModel.launch { viewModel.advanceFromCurrentExerciseForUi() } },
             onSpeak = { text ->
                 if (text.isNotBlank()) {
                     audioPlayer.stop()

@@ -144,16 +144,20 @@ data class LearnUiState(
         get() = if (slowMode && currentStage == LessonPlanner.LessonStage.BLIND_LISTENING) 0.75f else 1.0f
 
     /**
-     * Exercise style for the current item. The new interactive styles appear
-     * once per lesson: the word-bank translation in the cloze block and the
-     * chat reply in the micro-response block.
+     * Exercise style for the current item. The interactive styles are woven
+     * through the main lesson: word-bank translation and a chat reply in the
+     * cloze block, voice reply in the micro-response block.
      */
     val activeExercise: LearnExercise
         get() = when (currentStage) {
             LessonPlanner.LessonStage.BLIND_LISTENING -> LearnExercise.LISTEN
             LessonPlanner.LessonStage.SHADOWING -> LearnExercise.SHADOW
-            LessonPlanner.LessonStage.CLOZE_RECALL -> if (itemIndex == 8) LearnExercise.TRANSLATE else LearnExercise.CLOZE
-            LessonPlanner.LessonStage.MICRO_RESPONSE -> if (itemIndex == 10) LearnExercise.CHAT else LearnExercise.SPEECH
+            LessonPlanner.LessonStage.CLOZE_RECALL -> when (itemIndex) {
+                7 -> LearnExercise.TRANSLATE
+                9 -> LearnExercise.CHAT
+                else -> LearnExercise.CLOZE
+            }
+            LessonPlanner.LessonStage.MICRO_RESPONSE -> LearnExercise.SPEECH
         }
 }
 
@@ -216,7 +220,7 @@ class LearnViewModel(
     private val microPrefetchScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     suspend fun startSession() {
-        _state.update { it.copy(loading = true, error = null, audioError = null, sessionCompleted = false, sessionSummary = null) }
+        _state.update { it.copy(loading = true, error = null, audioError = null, sessionCompleted = false, sessionSummary = null, comboStreak = 0) }
         resetSessionAccumulators()
         val session = try {
             lessonRepository.loadNextSession()
@@ -830,6 +834,9 @@ class LearnViewModel(
     suspend fun advanceFromClozeForUi() = advanceFromStageIfCurrent(LessonPlanner.LessonStage.CLOZE_RECALL)
 
     suspend fun advanceFromMicroResponseForUi() = advanceFromStageIfCurrent(LessonPlanner.LessonStage.MICRO_RESPONSE)
+
+    /** Advances from whatever exercise is currently shown (used by translate/chat). */
+    suspend fun advanceFromCurrentExerciseForUi() = advanceFromStageIfCurrent(_state.value.currentStage)
 
     suspend fun retryMicroResponse() {
         _state.update {
